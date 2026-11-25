@@ -315,6 +315,11 @@ class LLM:
             session=self._session, sleep=self._sleep,
         )
 
+    def with_seed(self, seed: int) -> "LLM":
+        c = self.with_model(self.model)
+        c.seed = seed
+        return c
+
     # -- low level ------------------------------------------------------------
     def _post(self, url: str, payload: dict, headers: dict | None = None) -> dict:
         last = ""

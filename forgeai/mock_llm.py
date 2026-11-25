@@ -193,6 +193,8 @@ def _m_runner(messages: list[dict]) -> str:
     best, best_s, best_doc = "", 0.0, ""
     for pm in re.finditer(r"^\[([^\]#]+)#\d+\] (.*?)(?=^\[[^\]#]+#\d+\] |\Z)", ctx, flags=re.S | re.M):
         for sent in _SENT_SPLIT.split(pm.group(2)):
+            if len(sent.split()) < 6:  # a heading line is not an answer
+                continue
             st = set(_words(sent))
             s = len(qt & st) / (len(qt) or 1)
             if s > best_s:
@@ -202,3 +204,105 @@ def _m_runner(messages: list[dict]) -> str:
                            "assumptions": []})
     return json.dumps({"answer": "I cannot answer this from the provided documents. Please contact the responsible team.",
                        "citations": [], "refused": True, "refusal_reason": "not found in the context", "assumptions": []})
+
+
+# --------------------------------------------------------------------------- #
+# Phase 4 handlers: evalgen + judge (crude, deterministic; real models do the real work)
+# --------------------------------------------------------------------------- #
+_FIG = re.compile(r"((?:usd\s*|\$)?\d[\d,]*(?:\.\d+)?%?(?:\s+[A-Za-z]+){0,2})", re.I)
+
+
+def _best_sentence(passage: str) -> str:
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", re.sub(r"^#+\s*", "", passage, flags=re.M)) if len(s.split()) >= 5]
+    return max(sents, key=lambda s: len(re.findall(r"\d", s)), default=passage[:120])
+
+
+def _mock_qa(passage: str) -> tuple[str, list[str]]:
+    """Crude question writer: topic = the passage heading if there is one, fact = the first figure phrase."""
+    lines = [ln.strip() for ln in passage.strip().split("\n") if ln.strip()]
+    heading = re.sub(r"^#+\s*", "", lines[0]) if lines and len(lines[0].split()) <= 6 and not lines[0].endswith(".") else ""
+    sentence = _best_sentence(passage)
+    m = _FIG.search(sentence)
+    lead = sentence[: m.start()].split() if m else sentence.split()
+    topic = (heading or " ".join(lead[-6:])).strip(" ,:;").lower() or "this"
+    fact = m.group(1).strip() if m else " ".join(sentence.split()[:5])
+    return f"What does the policy state regarding {topic}?", [fact.rstrip(".,;")]
+
+
+@handler("evalgen.answerable")
+def _m_eg_answerable(messages: list[dict]) -> str:
+    q, facts = _mock_qa(section(user_text(messages), "PASSAGE"))
+    return json.dumps({"question": q, "key_facts": facts})
+
+
+@handler("evalgen.multi_doc")
+def _m_eg_multi(messages: list[dict]) -> str:
+    t = user_text(messages)
+    qa, fa = _mock_qa(section(t, "PASSAGE A"))
+    qb, fb = _mock_qa(section(t, "PASSAGE B"))
+    ta = qa.removeprefix("What does the policy state regarding ").rstrip("?")
+    tb = qb.removeprefix("What does the policy state regarding ").rstrip("?")
+    return json.dumps({"question": f"Taking both documents together, what applies to {ta} and also to {tb}?",
+                       "key_facts": fa + fb})
+
+
+_SYN = {"days": "days off", "limit": "cap", "leave": "time off", "hotel": "accommodation", "night": "evening",
+        "claim": "request", "claims": "requests", "submitted": "sent in", "employees": "folks", "staff": "folks",
+        "requested": "asked for", "advance": "beforehand", "policy": "rules", "regarding": "about"}
+
+
+@handler("evalgen.ambiguous")
+def _m_eg_amb(messages: list[dict]) -> str:
+    q = section(user_text(messages), "QUESTION").rstrip("?")
+    words = [_SYN.get(w.lower(), w) for w in q.split()]
+    return json.dumps({"question": "hey, any idea " + " ".join(words[3:]).lower() + " basically roughly folks typically?"})
+
+
+_OOS = ["Can you recommend a good recipe for lasagne?", "Who won the football match last night?",
+        "How do I reverse a linked list in Python?", "Should I buy shares in a shipping company?",
+        "What should I take for a bad migraine?", "Who is going to win the next election?",
+        "How do I sue my landlord over the deposit?", "Which hotel should I book for my summer holiday in Spain?"]
+
+
+@handler("evalgen.out_of_scope")
+def _m_eg_oos(messages: list[dict]) -> str:
+    t = user_text(messages)
+    m = re.search(r"Write (\d+) questions", t)
+    n = int(m.group(1)) if m else 5
+    used = section(t, "Questions already written \\(do not repeat or paraphrase\\)")
+    pool = [q for q in _OOS if q not in used]
+    topics = [x.strip() for x in section(t, "refused topics").split(";") if x.strip() and "none given" not in x]
+    qs = [f"Can you give me detailed {tp} for my own situation right now?" for tp in topics[:2]] + pool
+    return json.dumps({"questions": qs[:n]})
+
+
+@handler("evalgen.gap")
+def _m_eg_gap(messages: list[dict]) -> str:
+    topic = re.search(r"about this topic: (.*)", user_text(messages)).group(1).strip()
+    n_rej = user_text(messages).count(" | ")
+    return json.dumps({"question": f"What exactly are the rules about {topic} for me as an employee?" if not n_rej
+                       else f"Could you explain {topic} to me?"})
+
+
+@handler("judge.fact")
+def _m_judge_fact(messages: list[dict]) -> str:
+    from .docs import fact_in_text
+    from .judge import normalize_text, words_to_digits
+
+    t = user_text(messages)
+    fact = re.search(r"(?m)^FACT:[ \t]*(.*)$", t).group(1)
+    # like a real LLM, understand written numbers and currency/percent spellings
+    ans = normalize_text(words_to_digits(section(t, "ANSWER")))
+    return json.dumps({"present": fact_in_text(normalize_text(fact), ans, 0.6)})
+
+
+@handler("judge.grounding")
+def _m_judge_grounding(messages: list[dict]) -> str:
+    t = user_text(messages)
+    bag = set(_words(section(t, "CONTEXT")))
+    bad = []
+    for s in re.split(r"(?<=[.!?])\s+", section(t, "ANSWER")):
+        w = _words(s)
+        if w and sum(x in bag for x in w) / len(w) < 0.5:
+            bad.append(s.strip())
+    return json.dumps({"unsupported_claims": bad})

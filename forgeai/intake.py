@@ -303,7 +303,8 @@ def lexical_coverage(topic: str, passages: list[str]) -> dict:
             "missing_terms": [t for t in terms if t not in bag]}
 
 
-def _llm_verdict(llm: LLM, topic: str, passages: list[str]) -> dict:
+def _llm_verdict(llm: LLM, topic: str, passages: list[str], chunk_ids: list[str] | None = None) -> dict:
+    ids = chunk_ids or [f"passage{i + 1}" for i in range(len(passages))]
     text = "\n".join(f"[{i + 1}] {p}" for i, p in enumerate(passages[:3])) or "(no passages were retrieved)"
 
     def valid(o: Any) -> Any:
@@ -316,11 +317,14 @@ def _llm_verdict(llm: LLM, topic: str, passages: list[str]) -> dict:
     verdict = str(o["verdict"]).strip().lower()
     evidence = str(o.get("evidence", "") or "").strip()
     verified = bool(evidence) and fact_in_text(evidence, " ".join(passages[:3]), threshold=0.8)
+    # which single passage (of the top 3) contains the quote?  A rescue needs it in the top 2.
+    matched = next((cid for cid, p in zip(ids[:3], passages[:3]) if evidence and fact_in_text(evidence, p, 0.8)), None)
+    extra = {"evidence_matched_chunk": matched, "evidence_in_top2": matched in ids[:2] if matched else False}
     if verdict == "yes" and not verified:
         # a "yes" with no quotable evidence in the passages is optimism, not support
         return {"verdict": "partial", "raw_verdict": "yes", "evidence": evidence, "evidence_verified": False,
-                "note": "downgraded: evidence not found in the passages"}
-    return {"verdict": verdict, "raw_verdict": verdict, "evidence": evidence, "evidence_verified": verified}
+                "note": "downgraded: evidence not found in the passages", **extra}
+    return {"verdict": verdict, "raw_verdict": verdict, "evidence": evidence, "evidence_verified": verified, **extra}
 
 
 def profile_terms_for(topic: str, profiles: list[dict] | None, limit: int = 3) -> list[str]:
@@ -354,8 +358,9 @@ def check_groundability(llm: LLM, topics: list[str], index: BM25Index, *, top_k:
 
     ``final``: supported | partial | gap.  Rule: ``min(lexical, llm)`` - a topic
     is a gap if either signal says "no" - with ONE exception: lexical "no" +
-    LLM "yes" whose evidence quote is verified verbatim-ish in the passages
-    (``fact_in_text``) is a *vocabulary mismatch* and becomes "partial", not a
+    LLM "yes" whose evidence quote is verified (``fact_in_text``) against one of
+    the TOP 2 passages of the expanded query is a *vocabulary mismatch* and
+    becomes "partial" (the matched chunk is logged), not a
     gap (a false gap would make the agent refuse a supported topic).  An
     unverified "yes" is downgraded by ``_llm_verdict`` and stays a gap.
     ``signals_disagree`` flags every topic where the two signals differ.
@@ -371,7 +376,7 @@ def check_groundability(llm: LLM, topics: list[str], index: BM25Index, *, top_k:
         lex = lexical_coverage(topic, passages)
         llm_res: dict[str, Any]
         try:
-            llm_res = _llm_verdict(llm, topic, passages) if passages else {
+            llm_res = _llm_verdict(llm, topic, passages, [h.chunk.chunk_id for h in hits]) if passages else {
                 "verdict": "no", "raw_verdict": "no", "evidence": "", "evidence_verified": False,
                 "note": "no passages retrieved; model not consulted"}
         except BudgetExceeded:
@@ -385,7 +390,10 @@ def check_groundability(llm: LLM, topics: list[str], index: BM25Index, *, top_k:
         final = {"yes": "supported", "partial": "partial", "no": "gap"}[combined]
         reason = ""
         if lex["verdict"] == "no" and llm_res["verdict"] == "yes" and llm_res.get("evidence_verified"):
-            final, reason = "partial", RESCUE_NOTE
+            if llm_res.get("evidence_in_top2"):
+                final, reason = "partial", RESCUE_NOTE
+            else:  # a real sentence, but from a low-ranked passage: could be unrelated to the topic
+                reason = "rescue refused: quote verified only outside the top-2 passages"
         results.append({
             "topic": topic, "final": final, "reason": reason, "lexical": lex, "llm": llm_res,
             "signals_disagree": lex["verdict"] != llm_res["verdict"],

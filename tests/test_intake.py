@@ -132,6 +132,8 @@ def test_vocab_mismatch_is_rescued_by_a_verified_quote():
     assert t["profile_terms_added"] == ["annual leave entitlement"] and "annual leave entitlement" in t["query_used"]
     assert t["lexical"]["verdict"] == "no" and t["llm"]["verdict"] == "yes" and t["llm"]["evidence_verified"]
     assert t["final"] == "partial" and t["reason"] == "vocab mismatch, rescued by verified quote"
+    assert t["llm"]["evidence_matched_chunk"] in [p["chunk_id"] for p in t["passages"][:2]]
+    assert t["llm"]["evidence_in_top2"] is True
     assert t["signals_disagree"] is True and g["gaps"] == [] and g["partial"] == [topic]
 
 
@@ -233,3 +235,52 @@ def test_bad_llm_never_crashes_intake():
 def test_missing_answers_file_is_recorded_not_fatal(tmp_path):
     req = run_intake(LLM("mock"), BRIEF, docs(), answers_path=tmp_path / "nope.json", interactive=False)
     assert any(e["stage"] == "intake.answers_file" for e in req["errors"])
+
+
+def test_real_but_unrelated_quote_from_a_low_ranked_passage_does_not_rescue():
+    """A verbatim sentence from the 3rd-ranked passage proves nothing about the topic: stays a gap."""
+    docs_ = [Doc("a.md", "a.md", "md", "# A\n\nAnnual leave entitlement: staff receive 25 working days of annual leave."),
+             Doc("b.md", "b.md", "md", "# B\n\nLeave entitlement exceptions: annual leave entitlement is reduced for contractors."),
+             Doc("c.md", "c.md", "md", "# C\n\nLeave of absence entitlement for jury duty is paid. The canteen opens at seven in the morning.")]
+    idx = BM25Index(chunk_documents(docs_, chunk_size=60, overlap=0))
+    profiles = [{"doc_id": "a.md", "topics": ["annual leave entitlement"]}]
+    topic = "holiday allowance entitlement"      # only 1 of 3 terms occurs in the passages -> lexical "no"
+    query = topic + " annual leave entitlement"
+    hits = idx.search(query, top_k=5)
+    assert len(hits) >= 3
+    third = hits[2].chunk
+    quote = "The canteen opens at seven in the morning."
+    assert quote in third.text and all(quote not in h.chunk.text for h in hits[:2])
+    g = check_groundability(scripted("yes", quote), [topic], idx, profiles=profiles)
+    t = g["topics"][0]
+    assert t["llm"]["evidence_verified"] is True and t["llm"]["evidence_matched_chunk"] == third.chunk_id
+    assert t["llm"]["evidence_in_top2"] is False
+    assert t["final"] == "gap" and "rescue refused" in t["reason"] and g["gaps"] == [topic]
+
+
+def test_generation_seed_in_definition_reaches_the_backend(kb_dir, tmp_path):
+    import json as _json
+    from forgeai.generator import generate_agent, save_agent
+    from forgeai.docs import load_documents
+    from forgeai.runner import Agent
+    from conftest import REQ, GROUND
+
+    agent = generate_agent(LLM("mock"), REQ, GROUND, load_documents(kb_dir), tmp_path / "run")
+    agent["generation"]["seed"] = 99
+    save_agent(agent, tmp_path / "run" / "agent.json")
+    seen = {}
+
+    class S:
+        def post(self, url, json=None, **kw):
+            seen.update(json["options"])
+
+            class R:
+                status_code = 200
+                headers = {}
+
+                def json(self_):
+                    return {"message": {"content": _json.dumps({"answer": "x", "citations": ["leave.md"], "refused": False,
+                                                                "refusal_reason": None, "assumptions": []})}}
+            return R()
+    Agent.load(tmp_path / "run" / "agent.json", LLM("ollama", "m", session=S(), seed=7)).ask("annual leave?")
+    assert seen["seed"] == 99

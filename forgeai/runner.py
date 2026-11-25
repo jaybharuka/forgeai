@@ -143,7 +143,8 @@ class Agent:
             raise ValueError(f"agent definition is missing required keys: {missing}")
         self.d = definition
         self.base = Path(base_dir)
-        self.llm = llm
+        seed = (definition.get("generation") or {}).get("seed")
+        self.llm = llm.with_seed(seed) if isinstance(seed, int) and seed != llm.seed else llm  # definition's seed wins
         self.knowledge = self.base / definition["knowledge_dir"]
         if not self.knowledge.is_dir():
             raise FileNotFoundError(f"knowledge folder not found: {self.knowledge}")
