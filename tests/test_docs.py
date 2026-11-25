@@ -159,3 +159,30 @@ def test_jaccard():
     assert jaccard("annual leave is 25 days", "annual leave is 25 days") == 1.0
     assert jaccard("annual leave days", "hotel expense limit") == 0.0
     assert 0.5 < jaccard("how many days of annual leave", "how many annual leave days do I get") < 1.0
+
+
+def test_heading_path_keeps_the_document_title_in_every_chunk():
+    """An H1 immediately followed by an H2 used to lose the H1: 'code of conduct' matched nothing."""
+    text = "# Code of Conduct\n\n## Gifts\n\nStaff must declare any gift worth more than USD 50 within 7 days.\n\n## Bribery\n\nBribes are never permitted."
+    chunks = chunk_document(mk("c.md", text), chunk_size=40, overlap=0)
+    assert [c.heading for c in chunks] == ["Code of Conduct > Gifts", "Code of Conduct > Bribery"]
+    assert all("Code of Conduct" in c.text for c in chunks)
+    idx = BM25Index(chunks)
+    assert idx.search("what does the code of conduct say", top_k=2)          # the title vocabulary now retrieves
+    flat = chunk_document(mk("p.pdf", "Annual Leave\nStaff get 25 days.\nSick Leave\nCall your manager.", "pdf"), 40, 0)
+    assert all(" > " not in c.heading for c in flat)                           # no level info outside markdown: flat
+
+
+def test_heading_path_pops_to_the_right_level():
+    a1 = " ".join(f"alpha{i}" for i in range(15)) + "."
+    b = " ".join(f"beta{i}" for i in range(15)) + "."
+    text = f"# Policy\n\n## A\n\n### A1\n\n{a1}\n\n## B\n\n{b}"
+    hs = [c.heading for c in chunk_document(mk("p.md", text), chunk_size=40, overlap=0)]
+    assert hs == ["Policy > A > A1", "Policy > B"]
+
+
+def test_tiny_sections_merged_into_one_chunk_keep_their_own_heading_words():
+    text = "# Policy\n\n## Gifts\n\nDeclare gifts within 7 days.\n\n## Bribery\n\nBribes are never permitted."
+    chunks = chunk_document(mk("p.md", text), chunk_size=80, overlap=0)
+    assert len(chunks) == 1 and "Policy > Bribery" in chunks[0].text
+    assert BM25Index(chunks).search("bribery", top_k=1)

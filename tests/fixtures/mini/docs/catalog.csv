@@ -1,0 +1,9 @@
+part_no,description,unit_price_usd,lead_time_days,supplier
+P-1000,Part number 0 filter,10.5,3,Supplier0
+P-1001,Part number 1 filter,17.5,4,Supplier1
+P-1002,Part number 2 filter,24.5,5,Supplier2
+P-1003,Part number 3 filter,31.5,6,Supplier0
+P-1004,Part number 4 filter,38.5,7,Supplier1
+P-1005,Part number 5 filter,45.5,8,Supplier2
+P-1006,Part number 6 filter,52.5,9,Supplier0
+P-1007,Part number 7 filter,59.5,10,Supplier1

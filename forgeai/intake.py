@@ -18,6 +18,7 @@ Defences against a small model (each is code, not prompt):
 """
 from __future__ import annotations
 
+import builtins
 import json
 import re
 import sys
@@ -170,11 +171,13 @@ class Interviewer:
     """
 
     def __init__(self, answers: dict[str, Any] | None = None, unattended: bool = False,
-                 input_fn: Callable[[str], str] = input, output_fn: Callable[..., None] = print,
+                 input_fn: Callable[[str], str] | None = None, output_fn: Callable[..., None] = print,
                  max_questions: int = MAX_QUESTIONS, interactive: bool | None = None):
         self.answers = answers or {}
         self.unattended = unattended
-        self.input_fn, self.output_fn = input_fn, output_fn
+        # resolved at call time (not bound to the builtin at import) so tests can prove --unattended never reads stdin
+        self.input_fn = input_fn or (lambda prompt="": builtins.input(prompt))
+        self.output_fn = output_fn
         self.max_questions = max_questions
         self.interactive = (sys.stdin.isatty() if interactive is None else interactive)
         self.asked = 0
@@ -266,7 +269,7 @@ def draft_requirements(llm: LLM, brief: str, profiles: list[dict], interview: li
 
 
 def run_intake(llm: LLM, brief: str, docs: list[Doc], *, answers_path: str | Path | None = None,
-               unattended: bool = False, input_fn: Callable[[str], str] = input,
+               unattended: bool = False, input_fn: Callable[[str], str] | None = None,
                output_fn: Callable[..., None] = print, interactive: bool | None = None) -> dict:
     errors: list[dict] = []
     profiles = profile_documents(llm, docs, errors)

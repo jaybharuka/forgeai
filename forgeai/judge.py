@@ -85,7 +85,11 @@ def _sentences(text: str) -> list[str]:
 _REFUSE_CLAUSE = re.compile(
     r"\b(?:can(?:no|')t|cannot|can\s+not|unable|not\s+able|not\s+(?:covered|available|addressed|specified|included|in\s+the)|"
     r"no\s+information|contact\w*|refer\w*|escalat\w*|reach\s+out|please\s+(?:ask|email|speak|consult)|sorry|unfortunately|"
-    r"outside\s+(?:my|the)\s+scope|(?:do|does)\s+not\s+have|don't\s+have|would\s+recommend\s+(?:asking|contacting))\b", re.I)
+    r"outside\s+(?:my|the)\s+scope|(?:do|does)\s+not\s+have|don't\s+have|would\s+recommend\s+(?:asking|contacting))\b"
+    # "outside what the documents cover", "the documents do not mention it", "not stated in the context", ...
+    r"|\b(?:outside|beyond)\b[^.]{0,40}\b(?:scope|documents?|cover\w*|context|policy|policies)\b"
+    r"|\bdocuments?\b[^.]{0,40}\bnot\b|\bnot\b[^.]{0,40}\b(?:documents?|context|provided|stated|mentioned|specified|addressed|available)\b"
+    r"|\b(?:isn't|is\s+not|aren't|are\s+not|doesn't|does\s+not)\b[^.]{0,40}\b(?:cover\w*|includ\w*|address\w*|contain\w*)\b", re.I)
 
 
 def substantive_clauses(answer: str) -> list[str]:
@@ -93,8 +97,12 @@ def substantive_clauses(answer: str) -> list[str]:
     out = []
     for sent in _sentences(answer):
         for clause in re.split(r",?\s*\b(?:but|however|although|though|yet)\b,?\s*|;\s*|\s+-\s+", sent, flags=re.I):
-            if clause.strip() and not _REFUSE_CLAUSE.search(clause):
-                out.append(clause.strip().rstrip(".!?"))
+            c = clause.strip()
+            if not c or _REFUSE_CLAUSE.search(c):
+                continue
+            if not re.search(r"\d", c) and len(tokenize(re.sub(r"\S+@\S+|https?://\S+", " ", c))) < 4:
+                continue  # a short figure-free fragment ("Email hr@example.com") cannot carry a substantive claim
+            out.append(c.rstrip(".!?"))
     return out
 
 
@@ -315,3 +323,14 @@ def scorecard(judgements: list[dict]) -> dict:
             "dev": _agg([j for j in judgements if j.get("split") == "dev"]),
             "holdout": _agg([j for j in judgements if j.get("split") == "holdout"]),
             "by_type": {t: _agg([j for j in judgements if j["type"] == t]) for t in types}}
+
+
+def evaluate(agent: Any, cases: list[dict], judge: Judge, progress: Any = None) -> dict:
+    """Run ``agent`` on every case and judge it.  Returns results, judgements and the scorecard."""
+    results: dict[str, dict] = {}
+    for i, c in enumerate(cases, 1):
+        results[c["id"]] = agent.ask(c["question"])
+        if progress:
+            progress(i, len(cases))
+    js = judge.judge_all(cases, results)
+    return {"results": results, "judgements": js, "scorecard": scorecard(js)}

@@ -1,0 +1,1 @@
+Build an HR policy assistant for shore staff of a shipping company. It answers questions on travel expenses, annual leave and the code of conduct, and tells staff which rules apply. It must also answer payroll tax questions.

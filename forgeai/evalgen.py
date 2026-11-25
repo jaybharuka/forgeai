@@ -90,16 +90,52 @@ def csv_cases(doc: Doc, chunks: list[Chunk], n: int, rng: random.Random, skip_id
 # --------------------------------------------------------------------------- #
 # stratified split
 # --------------------------------------------------------------------------- #
+def _quota(n: int, frac: float) -> int:
+    """Holdout size for a group of n: 0 below 3 cases, else >=1 and always leaving >=1 in dev."""
+    return 0 if n < 3 else min(n - 1, max(1, math.floor(frac * n + 0.5)))
+
+
 def stratified_split(cases: list[dict], seed: int = 7, holdout_frac: float = HOLDOUT_FRAC) -> dict:
-    """Assign case['split'] = dev|holdout per type.  Types with >=3 cases get >=1 holdout (and >=1 dev)."""
+    """Assign case['split'] = dev|holdout, stratified by type and *group-aware*.
+
+    A case with ``derived_from`` (an ambiguous rephrasing) always lands in the
+    same split as its parent, so the optimiser can never see in DEV the facts
+    of a HOLDOUT case.  Types with >=3 cases get >=1 holdout and >=1 dev; to
+    honour that for ``ambiguous`` the parents that hold the holdout slots are
+    chosen so enough children come along.
+    """
     rng = random.Random(seed)
+    ids = {c["id"] for c in cases}
+    children: dict[str, list[dict]] = {}
+    for c in cases:
+        if c.get("derived_from") in ids:
+            children.setdefault(c["derived_from"], []).append(c)
+    derived = {c["id"] for kids in children.values() for c in kids}
     for t in TYPES:
-        group = [c for c in cases if c["type"] == t]
+        group = [c for c in cases if c["type"] == t and c["id"] not in derived]
         rng.shuffle(group)
-        n = len(group)
-        n_hold = 0 if n < 3 else min(n - 1, max(1, math.floor(holdout_frac * n + 0.5)))
-        for i, c in enumerate(group):
-            c["split"] = "holdout" if i < n_hold else "dev"
+        hold: list[dict] = []
+        if t == "answerable" and children:
+            n_hold = _quota(len(group), holdout_frac)
+            want_children = _quota(sum(len(k) for k in children.values()), holdout_frac)
+            with_kids = [c for c in group if c["id"] in children]
+            without = [c for c in group if c["id"] not in children]
+            n_kids = 0
+            for c in with_kids:  # parents that carry children into the holdout, until the child quota is met
+                if len(hold) < n_hold and n_kids < want_children:
+                    hold.append(c)
+                    n_kids += len(children[c["id"]])
+            rest = [c for c in without + with_kids if c not in hold]
+            hold += rest[: max(0, n_hold - len(hold))]
+        else:
+            hold = group[: _quota(len(group), holdout_frac)]
+        hold_ids = {c["id"] for c in hold}
+        for c in group:
+            c["split"] = "holdout" if c["id"] in hold_ids else "dev"
+    by_id = {c["id"]: c for c in cases}
+    for pid, kids in children.items():
+        for k in kids:
+            k["split"] = by_id[pid]["split"]  # the group moves together
     return {"dev": [c["id"] for c in cases if c["split"] == "dev"],
             "holdout": [c["id"] for c in cases if c["split"] == "holdout"]}
 
@@ -289,11 +325,11 @@ class EvalGenerator:
                           lambda o: None if isinstance(o, dict) and str(o.get("question", "")).strip() else "need {'question': str}",
                           question=p["question"], avoid=", ".join(avoid))
             if o is None:
-                self._drop({"type": "ambiguous", "question": None, "parent_id": p["id"],
+                self._drop({"type": "ambiguous", "question": None, "derived_from": p["id"],
                             "generated_by": "evalgen_ambiguous", "source_chunk_ids": p["source_chunk_ids"]},
                            "LLM returned no valid JSON")
                 continue
-            self._try_add({"type": "ambiguous", "question": str(o["question"]).strip(), "parent_id": p["id"],
+            self._try_add({"type": "ambiguous", "question": str(o["question"]).strip(), "derived_from": p["id"],
                            "key_facts": list(p["key_facts"]), "expected_sources": list(p["expected_sources"]),
                            "source_chunk_ids": list(p["source_chunk_ids"]), "source_passages": list(p["source_passages"]),
                            "generated_by": "evalgen_ambiguous", "must_refuse": False})

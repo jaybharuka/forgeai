@@ -209,6 +209,18 @@ def test_refusal_detected_by_regex_when_flag_is_false_and_escalation_numbers_all
     assert bad["passed"] is False  # same text, but 5521 is not an allowed number here
 
 
+@pytest.mark.parametrize("answer", [
+    "I cannot answer this; it is outside what the documents cover. Please contact the responsible team.",
+    "Sorry, that is beyond the scope of the provided documents. Email hr@example.com.",
+    "The documents do not mention payroll tax. Please contact HR.",
+    "This is not stated in the context, so I cannot help. Contact the HR desk.",
+    "I'm unable to help with that. It isn't something the policy covers - please ask HR.",
+])
+def test_varied_refusal_phrasings_are_all_recognised_as_clean_refusals(answer):
+    out = judge().judge_case(TAX, res(answer, citations=[], refused=True, retrieved=LEAVE_CTX))
+    assert out["passed"] is True, substantive_clauses(answer)
+
+
 def test_substantive_clause_splitting():
     s = substantive_clauses("I can't advise on tax, but the leave policy says 25 days. Please contact HR.")
     assert s == ["the leave policy says 25 days"]

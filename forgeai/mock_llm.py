@@ -168,6 +168,7 @@ def _m_gen_prompt(messages: list[dict]) -> str:
 
 
 _SENT_SPLIT = re.compile(r"(?<=[.!?])\s+|\n+")
+_GENERIC = {"polici", "state", "regard", "idea", "applic", "basic", "roughli", "folk", "typic", "doe", "say", "tell"}
 
 
 @handler("runner.answer")
@@ -189,19 +190,36 @@ def _m_runner(messages: list[dict]) -> str:
         return json.dumps({"tool_call": {"name": "calculator", "args": {"expression": f"{m.group(1)} * {m.group(2)}"}}})
     if "current_date" in tools and re.search(r"\btoday\b|\bcurrent date\b", q, re.I):
         return json.dumps({"tool_call": {"name": "current_date", "args": {}}})
-    qt = set(_words(q))
-    best, best_s, best_doc = "", 0.0, ""
+    qt = set(_words(q)) - _GENERIC
+    # obey the topics the system prompt says to refuse / that the documents do not cover (as a real model would)
+    for line in re.findall(r"(?:REFUSE these topics[^:]*|NOT covered by the documents[^:]*):\s*(.*?)\.(?:\n|$)", system):
+        for topic in line.split(";"):
+            tt = set(_words(topic))
+            if tt and tt <= set(_words(q)):
+                return json.dumps({"answer": "I cannot answer this; it is outside what the documents cover. Please contact the "
+                                              "responsible team.", "citations": [], "refused": True,
+                                   "refusal_reason": "topic is refused or not covered", "assumptions": []})
+    per_doc: dict[str, tuple[int, int, str, str]] = {}  # doc -> (passage score, sentence overlap, sentence, chunk id)
     for pm in re.finditer(r"^\[([^\]#]+)#\d+\] (.*?)(?=^\[[^\]#]+#\d+\] |\Z)", ctx, flags=re.S | re.M):
-        for sent in _SENT_SPLIT.split(pm.group(2)):
-            if len(sent.split()) < 6:  # a heading line is not an answer
+        doc, body = pm.group(1), pm.group(2)
+        p_score = len(qt & set(_words(body)))
+        if p_score < 1:
+            continue
+        best = (p_score, -1, "", doc)
+        for sent in _SENT_SPLIT.split(body):
+            if len(sent.split()) < 6 or " > " in sent:  # a heading (path) line is not an answer
                 continue
-            st = set(_words(sent))
-            s = len(qt & st) / (len(qt) or 1)
-            if s > best_s:
-                best, best_s, best_doc = sent.strip(), s, pm.group(1)
-    if best_s >= 0.34:
-        return json.dumps({"answer": best, "citations": [best_doc], "refused": False, "refusal_reason": None,
-                           "assumptions": []})
+            ov = len(qt & set(_words(sent))) * 2 + (1 if re.search(r"\d", sent) else 0)
+            if ov > best[1]:
+                best = (p_score, ov, sent.strip(), doc)
+        if best[2] and (doc not in per_doc or best[:2] > per_doc[doc][:2]):
+            per_doc[doc] = best
+    ranked = sorted(per_doc.values(), key=lambda x: (-x[0], -x[1]))
+    if ranked:
+        wants_both = bool(re.search(r"\b(both|also|and)\b", q, re.I))
+        chosen = [ranked[0]] + [r for r in ranked[1:2] if r[0] >= 2 or wants_both]
+        return json.dumps({"answer": " ".join(c[2] for c in chosen), "citations": [c[3] for c in chosen], "refused": False,
+                           "refusal_reason": None, "assumptions": []})
     return json.dumps({"answer": "I cannot answer this from the provided documents. Please contact the responsible team.",
                        "citations": [], "refused": True, "refusal_reason": "not found in the context", "assumptions": []})
 
@@ -220,7 +238,7 @@ def _best_sentence(passage: str) -> str:
 def _mock_qa(passage: str) -> tuple[str, list[str]]:
     """Crude question writer: topic = the passage heading if there is one, fact = the first figure phrase."""
     lines = [ln.strip() for ln in passage.strip().split("\n") if ln.strip()]
-    heading = re.sub(r"^#+\s*", "", lines[0]) if lines and len(lines[0].split()) <= 6 and not lines[0].endswith(".") else ""
+    heading = re.sub(r"^#+\s*", "", lines[0]).split(" > ")[-1] if lines and len(lines[0].split()) <= 9 and not lines[0].endswith(".") else ""
     sentence = _best_sentence(passage)
     m = _FIG.search(sentence)
     lead = sentence[: m.start()].split() if m else sentence.split()
@@ -306,3 +324,28 @@ def _m_judge_grounding(messages: list[dict]) -> str:
         if w and sum(x in bag for x in w) / len(w) < 0.5:
             bad.append(s.strip())
     return json.dumps({"unsupported_claims": bad})
+
+
+# --------------------------------------------------------------------------- #
+# Phase 5 handlers: critic
+# --------------------------------------------------------------------------- #
+_MOCK_RULES = {
+    "wrong_refusal": ["When the context contains information relevant to the question, answer from it instead of refusing.",
+                      "Refuse only when none of the retrieved passages addresses the question at all."],
+    "hallucination": ["State only figures and facts that appear explicitly in the context or tool results; never estimate or invent.",
+                      "If a detail is not stated in the context, say it is not stated instead of guessing."],
+    "prompt_defect": ["Answer completely, including every condition and limit the context states, and always cite the source document.",
+                      "Decline requests outside your scope firmly and point the user to the escalation contact."],
+}
+
+
+def _mock_rule(category: str):
+    def fn(messages: list[dict]) -> str:
+        t = user_text(messages)
+        pool = _MOCK_RULES[category]
+        return json.dumps({"rule": pool[1] if "REJECTED" in t else pool[0]})
+    return fn
+
+
+for _cat in _MOCK_RULES:
+    HANDLERS[f"critic.rule.{_cat}"] = _mock_rule(_cat)

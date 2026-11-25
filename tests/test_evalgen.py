@@ -217,3 +217,41 @@ def test_prompt_templates_are_committed_files():
              "judge_fact", "judge_grounding"]
     for n in names:
         assert (Path(__file__).parent.parent / "forgeai" / "prompts" / f"{n}.md").read_text().strip()
+
+
+# ---- group-aware split ------------------------------------------------------------------
+def _answerable_with_children(n_parents=10, n_children=4):
+    cases = [{"id": f"ans-{i:02d}", "type": "answerable"} for i in range(n_parents)]
+    cases += [{"id": f"amb-{i:02d}", "type": "ambiguous", "derived_from": f"ans-{i:02d}"} for i in range(n_children)]
+    cases += [{"id": f"oos-{i}", "type": "out_of_scope"} for i in range(5)]
+    return cases
+
+
+@pytest.mark.parametrize("seed", range(12))
+def test_ambiguous_child_always_shares_its_parents_split(seed):
+    cases = _answerable_with_children()
+    stratified_split(cases, seed)
+    sp = {c["id"]: c["split"] for c in cases}
+    for c in cases:
+        if c["type"] == "ambiguous":
+            assert sp[c["id"]] == sp[c["derived_from"]], (seed, c["id"])
+    amb = [sp[c["id"]] for c in cases if c["type"] == "ambiguous"]
+    assert "holdout" in amb and "dev" in amb                    # still stratified: >=3 ambiguous -> both splits
+    ans = [sp[c["id"]] for c in cases if c["type"] == "answerable"]
+    assert ans.count("holdout") == 3 and ans.count("dev") == 7  # answerable quota unchanged
+
+
+def test_group_split_on_a_real_generated_evalset_has_no_cross_split_leak(big_corpus):
+    ev = run(big_corpus)
+    sp = {c["id"]: c["split"] for c in ev["cases"]}
+    kids = [c for c in ev["cases"] if c["type"] == "ambiguous"]
+    assert kids and all(c["derived_from"] in sp and sp[c["id"]] == sp[c["derived_from"]] for c in kids)
+    assert "parent_id" not in kids[0]
+
+
+def test_split_without_children_is_unchanged_and_orphans_are_independent():
+    cases = [{"id": f"ans-{i}", "type": "answerable"} for i in range(10)]
+    cases += [{"id": "amb-0", "type": "ambiguous", "derived_from": "does-not-exist"}]
+    stratified_split(cases, 3)
+    assert sum(c["split"] == "holdout" for c in cases if c["type"] == "answerable") == 3
+    assert next(c for c in cases if c["type"] == "ambiguous")["split"] == "dev"

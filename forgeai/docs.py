@@ -281,14 +281,16 @@ def _is_heading(line: str, md: bool) -> str | None:
     return None
 
 
-def _blocks(text: str, kind: str) -> list[tuple[str, str]]:
-    """Split text into ('h', heading) / ('p', paragraph-or-bullet) blocks."""
-    blocks: list[tuple[str, str]] = []
+def _blocks(text: str, kind: str) -> list[tuple[str, str, int]]:
+    """Split text into ('h', heading, level) / ('p', paragraph-or-bullet, 0) blocks.
+
+    ``level`` is the markdown depth (``##`` -> 2); 0 when unknown (PDF / txt heuristics)."""
+    blocks: list[tuple[str, str, int]] = []
     cur: list[str] = []
 
     def flush() -> None:
         if cur:
-            blocks.append(("p", " ".join(cur).strip()))
+            blocks.append(("p", " ".join(cur).strip(), 0))
             cur.clear()
 
     for line in text.split("\n"):
@@ -299,7 +301,8 @@ def _blocks(text: str, kind: str) -> list[tuple[str, str]]:
         h = _is_heading(s, md=kind in {"md", "docx"})
         if h is not None:
             flush()
-            blocks.append(("h", h))
+            level = len(s) - len(s.lstrip("#")) if kind in {"md", "docx"} and s.startswith("#") else 0
+            blocks.append(("h", h, level))
         elif _BULLET.match(s):
             flush()
             cur.append(s)
@@ -313,7 +316,7 @@ def paragraph_word_counts(doc: Doc) -> list[int]:
     """Word counts of the paragraph blocks of a text document (used to derive chunk size)."""
     if doc.kind == "csv":
         return []
-    return [len(b.split()) for typ, b in _blocks(doc.text, doc.kind) if typ == "p"]
+    return [len(b.split()) for typ, b, _ in _blocks(doc.text, doc.kind) if typ == "p"]
 
 
 _SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(])")
@@ -352,6 +355,7 @@ def chunk_document(doc: Doc, chunk_size: int = 180, overlap: int = 30) -> list[C
         return _chunk_csv(doc)
     chunks: list[Chunk] = []
     heading, cur_heading = "", ""
+    stack: list[tuple[int, str]] = []  # markdown heading path, so the H1 title stays in every chunk below it
     cur: list[str] = []
     cur_w = 0
 
@@ -365,13 +369,23 @@ def chunk_document(doc: Doc, chunk_size: int = 180, overlap: int = 30) -> list[C
         tail = " ".join(body.split()[-overlap:]) if (carry and overlap > 0) else ""
         cur, cur_w = ([tail] if tail else []), (len(tail.split()) if tail else 0)
 
-    for typ, txt in _blocks(doc.text, doc.kind):
+    for typ, txt, level in _blocks(doc.text, doc.kind):
         if typ == "h":
+            if level:
+                while stack and stack[-1][0] >= level:
+                    stack.pop()
+                stack.append((level, txt))
+            else:
+                stack = [(1, txt)]
+            path = " > ".join(t for _, t in stack)
             if cur_w >= 0.3 * chunk_size or not cur:
                 emit(carry=False)
                 cur, cur_w = [], 0
-                cur_heading = txt
-            heading = txt
+                cur_heading = path
+            else:  # tiny section merged into the current chunk: keep its heading words next to its text
+                cur.append(path)
+                cur_w += len(path.split())
+            heading = path
             continue
         for unit in _split_long(txt, chunk_size):
             w = len(unit.split())
@@ -483,3 +497,14 @@ class BM25Index:
             if i == idx:
                 return r
         return None
+
+    def rank_and_score(self, query: str, chunk_id: str,
+                       expansions: dict[str, list[str]] | None = None) -> tuple[int | None, float]:
+        """(1-based rank or None if it does not match at all, its BM25 score) - used by the critic's diagnosis."""
+        idx = self._pos.get(chunk_id)
+        if idx is None:
+            return None, 0.0
+        for r, (i, sc) in enumerate(self.ranking(query, expansions), start=1):
+            if i == idx:
+                return r, sc
+        return None, 0.0
