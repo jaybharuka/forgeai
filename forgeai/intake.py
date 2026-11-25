@@ -323,17 +323,50 @@ def _llm_verdict(llm: LLM, topic: str, passages: list[str]) -> dict:
     return {"verdict": verdict, "raw_verdict": verdict, "evidence": evidence, "evidence_verified": verified}
 
 
-def check_groundability(llm: LLM, topics: list[str], index: BM25Index, *, top_k: int = 5,
-                        expansions: dict | None = None, errors: list[dict] | None = None) -> dict:
-    """Per topic: retrieve, compute both signals, combine as min(lexical, llm).
+def profile_terms_for(topic: str, profiles: list[dict] | None, limit: int = 3) -> list[str]:
+    """Document-profile topic phrases that share at least one content stem with ``topic``.
 
-    ``final``: supported (yes) | partial | gap (no).  A topic is a gap if either
-    signal says "no".  ``signals_disagree`` flags topics where the two differ.
+    These carry the *documents'* vocabulary ("annual leave entitlement") so a
+    requester's wording ("holiday entitlement") can still retrieve the right passages.
+    """
+    tset = set(tokenize(topic))
+    scored = []
+    for p in profiles or []:
+        for phrase in p.get("topics", []):
+            overlap = len(tset & set(tokenize(phrase)))
+            if overlap and phrase.strip().lower() != topic.strip().lower():
+                scored.append((-overlap, phrase))
+    seen, out = set(), []
+    for _, phrase in sorted(scored):
+        if phrase.lower() not in seen:
+            seen.add(phrase.lower())
+            out.append(phrase)
+    return out[:limit]
+
+
+RESCUE_NOTE = "vocab mismatch, rescued by verified quote"
+
+
+def check_groundability(llm: LLM, topics: list[str], index: BM25Index, *, top_k: int = 5,
+                        expansions: dict | None = None, errors: list[dict] | None = None,
+                        profiles: list[dict] | None = None) -> dict:
+    """Per topic: retrieve, compute both signals, combine them.
+
+    ``final``: supported | partial | gap.  Rule: ``min(lexical, llm)`` - a topic
+    is a gap if either signal says "no" - with ONE exception: lexical "no" +
+    LLM "yes" whose evidence quote is verified verbatim-ish in the passages
+    (``fact_in_text``) is a *vocabulary mismatch* and becomes "partial", not a
+    gap (a false gap would make the agent refuse a supported topic).  An
+    unverified "yes" is downgraded by ``_llm_verdict`` and stays a gap.
+    ``signals_disagree`` flags every topic where the two signals differ.
+    Retrieval uses the topic plus overlapping document-profile phrases.
     """
     errors = errors if errors is not None else []
     results = []
     for topic in topics:
-        hits = index.search(topic, top_k=top_k, expansions=expansions)
+        added = profile_terms_for(topic, profiles)
+        query = " ".join([topic] + added)
+        hits = index.search(query, top_k=top_k, expansions=expansions)
         passages = [h.chunk.text for h in hits]
         lex = lexical_coverage(topic, passages)
         llm_res: dict[str, Any]
@@ -350,16 +383,21 @@ def check_groundability(llm: LLM, topics: list[str], index: BM25Index, *, top_k:
                        "evidence": "", "evidence_verified": False, "error": str(e)}
         combined = min(lex["verdict"], llm_res["verdict"], key=ORDER.__getitem__)
         final = {"yes": "supported", "partial": "partial", "no": "gap"}[combined]
+        reason = ""
+        if lex["verdict"] == "no" and llm_res["verdict"] == "yes" and llm_res.get("evidence_verified"):
+            final, reason = "partial", RESCUE_NOTE
         results.append({
-            "topic": topic, "final": final, "lexical": lex, "llm": llm_res,
+            "topic": topic, "final": final, "reason": reason, "lexical": lex, "llm": llm_res,
             "signals_disagree": lex["verdict"] != llm_res["verdict"],
+            "query_used": query, "profile_terms_added": added,
             "passages": [{"chunk_id": h.chunk.chunk_id, "score": round(h.score, 3), "text": h.chunk.text[:400]} for h in hits[:3]],
         })
     return {"topics": results, "gaps": [r["topic"] for r in results if r["final"] == "gap"],
             "partial": [r["topic"] for r in results if r["final"] == "partial"],
             "disagreements": [r["topic"] for r in results if r["signals_disagree"]],
             "thresholds": {"lexical_yes": LEX_YES, "lexical_partial": LEX_PARTIAL, "top_passages_for_lexical": 3,
-                           "rule": "final = min(lexical, llm); gap if either signal says no"}}
+                           "rule": "final = min(lexical, llm); gap if either signal says no; exception: lexical no + "
+                                   "LLM yes with a verified evidence quote -> partial (vocab mismatch)"}}
 
 
 # --------------------------------------------------------------------------- #
@@ -391,6 +429,8 @@ def render_requirements_md(req: dict, ground: dict | None = None) -> str:
                 s = status[item]
                 mark = {"supported": " - supported", "partial": " - partially supported",
                         "gap": " - **GAP - NOT IN DOCUMENTS**"}[s["final"]]
+                if s.get("reason"):
+                    mark += f" ({s['reason']})"
                 if s["signals_disagree"]:
                     mark += " (signals disagree: lexical=%s, llm=%s)" % (s["lexical"]["verdict"], s["llm"]["verdict"])
             L.append(f"- {item}{mark}")

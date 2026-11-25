@@ -426,9 +426,10 @@ class LLM:
 
     def json(
         self,
-        prompt: str,
+        prompt: str | None = None,
         system: str | None = None,
         *,
+        messages: list[dict] | None = None,
         task: str = "llm.json",
         validate: Callable[[Any], Any] | None = None,
         retries: int = 2,
@@ -440,7 +441,8 @@ class LLM:
         ``validate(obj)`` returns None/True when fine, or a string (the error
         message to show the model) / False when not.
         """
-        messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
+        if messages is None:
+            messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt or ""}]
         last_err = "no attempt made"
         for attempt in range(retries + 1):
             text = self.complete(messages=messages, task=task, json_mode=True,

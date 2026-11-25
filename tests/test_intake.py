@@ -108,11 +108,49 @@ def test_lexical_coverage():
 def test_deterministic_signal_vetoes_optimistic_model():
     # "expense" matches, "tax" and "reimbursement" do not: passages are retrieved but only weakly related
     topic = "expense tax reimbursement"
-    g = check_groundability(scripted("yes", "Hotel stays are reimbursed up to USD 180 per night"), [topic], index())
+    g = check_groundability(scripted("yes", "tax is deducted from every hotel reimbursement"), [topic], index())
     t = g["topics"][0]
-    assert t["passages"] and t["lexical"]["verdict"] == "no" and t["llm"]["verdict"] == "yes"
+    assert t["passages"] and t["lexical"]["verdict"] == "no"
+    assert t["llm"]["raw_verdict"] == "yes" and t["llm"]["verdict"] == "partial"  # unverifiable quote -> downgraded
     assert t["final"] == "gap" and t["signals_disagree"] is True
     assert g["gaps"] == [topic] and g["disagreements"] == [topic]
+
+
+PROFILES = [{"doc_id": "leave.md", "topics": ["annual leave entitlement", "sick leave"]},
+            {"doc_id": "travel.md", "topics": ["hotel limits", "expense claims"]}]
+
+
+def test_vocab_mismatch_is_rescued_by_a_verified_quote():
+    """'holiday entitlement' vs docs saying 'annual leave': lexical=no, model=yes with a REAL quote -> partial."""
+    topic = "holiday entitlement"
+    # without profile terms nothing is even retrieved (no shared stems) ...
+    assert index().search(topic, top_k=5) == []
+    # ... with them, the document vocabulary gets a chance
+    g = check_groundability(scripted("yes", "entitled to 25 working days of paid annual leave"), [topic], index(),
+                            profiles=PROFILES)
+    t = g["topics"][0]
+    assert t["profile_terms_added"] == ["annual leave entitlement"] and "annual leave entitlement" in t["query_used"]
+    assert t["lexical"]["verdict"] == "no" and t["llm"]["verdict"] == "yes" and t["llm"]["evidence_verified"]
+    assert t["final"] == "partial" and t["reason"] == "vocab mismatch, rescued by verified quote"
+    assert t["signals_disagree"] is True and g["gaps"] == [] and g["partial"] == [topic]
+
+
+def test_unverified_yes_is_still_a_gap_on_vocab_mismatch():
+    topic = "holiday entitlement"
+    g = check_groundability(scripted("yes", "staff receive 400 days of holiday and a company pony"), [topic], index(),
+                            profiles=PROFILES)
+    t = g["topics"][0]
+    assert t["lexical"]["verdict"] == "no" and not t["llm"]["evidence_verified"]
+    assert t["final"] == "gap" and t["reason"] == "" and t["signals_disagree"] is True
+    assert g["gaps"] == [topic]
+
+
+def test_profile_terms_only_overlapping_phrases():
+    from forgeai.intake import profile_terms_for
+    assert profile_terms_for("holiday entitlement", PROFILES) == ["annual leave entitlement"]
+    assert profile_terms_for("payroll tax", PROFILES) == []
+    # the identical phrase is never added; a different phrase sharing a stem ("leave") is
+    assert profile_terms_for("annual leave entitlement", PROFILES) == ["sick leave"]
 
 
 def test_no_retrieved_passages_is_a_gap_without_asking_the_model():

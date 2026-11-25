@@ -132,3 +132,73 @@ def _m_verdict(messages: list[dict]) -> str:
     best = max(passages, key=lambda p: sum(w in set(_words(p)) for w in terms), default="")
     verdict = "yes" if cov >= 0.8 else "partial" if cov >= 0.5 else "no"
     return json.dumps({"verdict": verdict, "evidence": best[:200] if verdict != "no" else ""})
+
+
+# --------------------------------------------------------------------------- #
+# Phase 3 handlers: generator + runner
+# --------------------------------------------------------------------------- #
+@handler("generator.tools")
+def _m_gen_tools(messages: list[dict]) -> str:
+    """Naive proposer (deliberately a bit over-eager, so the gate has work to do)."""
+    t = user_text(messages)
+    brief = (section(t, "BRIEF") + " " + section(t, "CAPABILITIES REQUESTED")).lower()
+    props = []
+    if "csv" in section(t, "DOCUMENT FILES").lower() and re.search(r"price|catalog|part|lead", brief):
+        props.append({"name": "csv_lookup", "reason": "brief mentions catalogue lookups"})
+    if re.search(r"total|calculat|comput|discount", brief):
+        props.append({"name": "calculator", "reason": "brief asks for totals"})
+    if re.search(r"weather|forecast", brief):
+        props.append({"name": "weather", "reason": "brief mentions weather"})
+    if re.search(r"deliver|today|date", brief):
+        props.append({"name": "current_date", "reason": "brief mentions dates"})
+    return json.dumps({"tools": props})
+
+
+@handler("generator.prompt.strict")
+@handler("generator.prompt.helpful")
+@handler("generator.prompt.concise")
+def _m_gen_prompt(messages: list[dict]) -> str:
+    t = user_text(messages)
+    style = section(t, "STYLE OF THIS PROMPT")
+    scope = re.search(r"- Scope: (.*)", t).group(1)
+    aud = re.search(r"- Audience: (.*)", t).group(1)
+    tone = re.search(r"- Tone: (.*)", t).group(1)
+    return json.dumps({"system_prompt": f"You are an assistant for the following scope: {scope} Your audience is {aud}. "
+                                        f"Your tone is: {tone}. Style: {style[:80]} Use the provided context to answer."})
+
+
+_SENT_SPLIT = re.compile(r"(?<=[.!?])\s+|\n+")
+
+
+@handler("runner.answer")
+def _m_runner(messages: list[dict]) -> str:
+    system = messages[0]["content"] if messages[0]["role"] == "system" else ""
+    last = user_text(messages)
+    tools = set(re.findall(r"^- (\w+): ", system, flags=re.M))
+    if last.startswith("TOOL RESULT"):
+        name = re.match(r"TOOL RESULT \((\w+)\)", last).group(1)
+        body = last.split("): ", 1)[1]
+        files = re.findall(r'"file": "([^"]+)"', body)
+        return json.dumps({"answer": f"Result from {name}: {body[:300]}", "citations": files[:1], "refused": False,
+                           "refusal_reason": None, "assumptions": []})
+    q = re.search(r"QUESTION: (.*)", last).group(1)
+    ctx = last.split("QUESTION:")[0]
+    if "csv_lookup" in tools and (m := re.search(r"\b([A-Z]{1,4}-\d{2,}[A-Z0-9-]*)\b", q)):
+        return json.dumps({"tool_call": {"name": "csv_lookup", "args": {"column": "part_no", "value": m.group(1)}}})
+    if "calculator" in tools and (m := re.search(r"(\d[\d.,]*)\s*(?:x|\*|times)\s*(\d[\d.,]*)", q)):
+        return json.dumps({"tool_call": {"name": "calculator", "args": {"expression": f"{m.group(1)} * {m.group(2)}"}}})
+    if "current_date" in tools and re.search(r"\btoday\b|\bcurrent date\b", q, re.I):
+        return json.dumps({"tool_call": {"name": "current_date", "args": {}}})
+    qt = set(_words(q))
+    best, best_s, best_doc = "", 0.0, ""
+    for pm in re.finditer(r"^\[([^\]#]+)#\d+\] (.*?)(?=^\[[^\]#]+#\d+\] |\Z)", ctx, flags=re.S | re.M):
+        for sent in _SENT_SPLIT.split(pm.group(2)):
+            st = set(_words(sent))
+            s = len(qt & st) / (len(qt) or 1)
+            if s > best_s:
+                best, best_s, best_doc = sent.strip(), s, pm.group(1)
+    if best_s >= 0.34:
+        return json.dumps({"answer": best, "citations": [best_doc], "refused": False, "refusal_reason": None,
+                           "assumptions": []})
+    return json.dumps({"answer": "I cannot answer this from the provided documents. Please contact the responsible team.",
+                       "citations": [], "refused": True, "refusal_reason": "not found in the context", "assumptions": []})

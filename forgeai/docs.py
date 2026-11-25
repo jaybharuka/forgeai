@@ -309,6 +309,13 @@ def _blocks(text: str, kind: str) -> list[tuple[str, str]]:
     return blocks
 
 
+def paragraph_word_counts(doc: Doc) -> list[int]:
+    """Word counts of the paragraph blocks of a text document (used to derive chunk size)."""
+    if doc.kind == "csv":
+        return []
+    return [len(b.split()) for typ, b in _blocks(doc.text, doc.kind) if typ == "p"]
+
+
 _SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(])")
 
 
