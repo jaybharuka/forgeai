@@ -3,7 +3,7 @@ from datetime import date
 import pytest
 
 from forgeai.tools import (CalcError, ToolContext, build_requester_fields, call_tool, corpus_info,
-                           gate_tools, safe_calculate)
+                           gate_overrides, gate_tools, safe_calculate)
 
 
 # ---- calculator safety ------------------------------------------------------
@@ -108,9 +108,44 @@ def test_assumed_interview_answers_are_not_requester_words():
     assert "weather" in names  # but if the requester really said it, it is a legitimate need
 
 
-def test_not_proposed_means_not_attached_by_default():
-    names, _ = attached(PROC_BRIEF, docs_csv=True, proposals=[])
-    assert names == []
+def test_override_attaches_tools_the_llm_missed():
+    """(a) LLM proposes nothing for a procurement brief -> csv_lookup + calculator attached by override."""
+    names, log = attached(PROC_BRIEF, docs_csv=True, proposals=[])
+    assert {"csv_lookup", "calculator"} <= set(names)
+    d = next(x for x in log if x["tool"] == "csv_lookup")
+    assert d["decision"] == "attached: gate override (not proposed by LLM)" and d["override"] and not d["proposed_by_llm"]
+    assert {x["tool"] for x in gate_overrides(log)} == set(names)
+    assert "weather" not in names
+
+
+def test_override_still_respects_precondition():
+    names, log = attached(PROC_BRIEF, docs_csv=False, proposals=[])
+    assert "csv_lookup" not in names and not next(x for x in log if x["tool"] == "csv_lookup")["override"]
+
+
+def test_hr_brief_with_llm_proposed_weather_still_rejected():
+    """(b) proposal without any requester signal is rejected, with or without override logic."""
+    names, log = attached(HR_BRIEF, docs_csv=False, proposals=[{"name": "weather", "reason": "staff travel"}])
+    assert "weather" not in names
+    assert not next(x for x in log if x["tool"] == "weather")["override"]
+
+
+def test_single_weak_signal_not_proposed_is_not_attached():
+    """(c) one signal term (repeated or not) is not enough for an override."""
+    brief = "HR assistant. Staff ask what the total leave entitlement is; the total depends on grade."
+    names, log = attached(brief, docs_csv=False, proposals=[])
+    assert "calculator" not in names
+    d = next(x for x in log if x["tool"] == "calculator")
+    assert len(d["need_signals"]) == 1 and not d["attached"] and "override needs" in d["decision"]
+    # ... but the same single signal is enough when the LLM did propose the tool
+    names, _ = attached(brief, docs_csv=False, proposals=[{"name": "calculator", "reason": "x"}])
+    assert "calculator" in names
+
+
+def test_distinct_signals_counted_across_fields():
+    fields = build_requester_fields("Needs a quote.", capabilities=["compute totals"])
+    names, _ = gate_tools([], {"csv_files": []}, fields)
+    assert "calculator" in names  # 'quote'... + 'totals'/'compute' from a different field
 
 
 def test_unknown_tool_rejected():

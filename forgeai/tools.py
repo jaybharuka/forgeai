@@ -315,15 +315,25 @@ def build_requester_fields(brief: str, must_answer_topics: list[str] | None = No
     return fields
 
 
+OVERRIDE_MIN_SIGNALS = 2  # distinct need terms required to attach a tool the LLM did not propose
+
+
 def _signals(tool: Tool, fields: dict[str, str]) -> list[dict]:
-    found = []
+    """Every distinct need-signal term found in the requester's fields (with where it was found)."""
+    found, seen = [], set()
     for fname, text in fields.items():
         for pat in tool.need_signals:
-            m = re.search(pat, text or "", flags=re.I)
-            if m:
-                found.append({"field": fname, "match": m.group(0).strip()})
-                break
+            for m in re.finditer(pat, text or "", flags=re.I):
+                term = re.sub(r"\s+", " ", m.group(0).strip().lower())
+                if term and term not in seen:
+                    seen.add(term)
+                    found.append({"field": fname, "match": term})
     return found
+
+
+def gate_overrides(decisions: list[dict]) -> list[dict]:
+    """Decisions where the gate attached a tool the LLM failed to propose (listed separately in the report)."""
+    return [d for d in decisions if d.get("override")]
 
 
 def gate_tools(proposals: list[dict] | dict | None, corpus: dict, requester_fields: dict[str, str],
@@ -331,6 +341,10 @@ def gate_tools(proposals: list[dict] | dict | None, corpus: dict, requester_fiel
     """Deterministic attach decision for every registry tool.
 
     ``proposals``: LLM output, a list of {"name", "reason"} (or {name: reason}).
+    A tool the LLM did NOT propose is still attached (``override``) when its
+    precondition holds and >= 2 distinct need terms appear in the requester's
+    words - a small model forgetting a tool the brief plainly needs is a defect
+    too.  Overrides are flagged so the report shows the model missed them.
     Returns (attached tool names, decision log).  The LLM's ``reason`` is stored
     for the audit trail but is never used to justify attachment.
     """
@@ -348,8 +362,12 @@ def gate_tools(proposals: list[dict] | dict | None, corpus: dict, requester_fiel
         pre_ok, pre_detail = tool.precondition(corpus)
         sig = _signals(tool, requester_fields)
         proposed = name in prop
-        ok = pre_ok and bool(sig) and (proposed or not require_proposal)
-        if ok:
+        override = pre_ok and not proposed and len(sig) >= OVERRIDE_MIN_SIGNALS
+        ok = pre_ok and bool(sig) and (proposed or override or not require_proposal)
+        if ok and override:
+            why = "attached: gate override (not proposed by LLM)"
+            attached.append(name)
+        elif ok:
             why = "attached: precondition holds and the requester's own words mention a need"
             attached.append(name)
         elif not pre_ok:
@@ -357,13 +375,14 @@ def gate_tools(proposals: list[dict] | dict | None, corpus: dict, requester_fiel
         elif not sig:
             why = "rejected: no need signal in the requester's own words" + (" (LLM proposed it, ignored)" if proposed else "")
         else:
-            why = "rejected: need signal present but the LLM did not propose it"
+            why = (f"rejected: only {len(sig)} need signal and the LLM did not propose it "
+                   f"(override needs >= {OVERRIDE_MIN_SIGNALS})")
         decisions.append({"tool": name, "proposed_by_llm": proposed, "llm_reason": prop.get(name, ""),
                           "precondition_ok": pre_ok, "precondition_detail": pre_detail,
-                          "need_signals": sig, "attached": ok, "decision": why})
+                          "need_signals": sig, "attached": ok, "override": bool(ok and override), "decision": why})
     for name, reason in prop.items():
         if name not in TOOLS:
             decisions.append({"tool": name, "proposed_by_llm": True, "llm_reason": reason, "precondition_ok": False,
                               "precondition_detail": "not in registry", "need_signals": [], "attached": False,
-                              "decision": "rejected: unknown tool"})
+                              "override": False, "decision": "rejected: unknown tool"})
     return attached, decisions
