@@ -225,6 +225,21 @@ def test_script_mock_run_is_labelled_unattended_resumable_and_timed(tmp_path):
     assert r2.returncode == 0 and "resumed" in r2.stdout
 
 
+def test_quick_runs_only_the_rehearsal_demo_with_explicit_three_iterations_and_three_prompts(tmp_path):
+    import os
+    out = tmp_path / "q"
+    env = {**os.environ, "PYTHON": sys.executable, "BACKEND": "mock", "OUT_ROOT": str(out)}
+    r = subprocess.run(["bash", str(ROOT / "scripts" / "run_demos.sh"), "quick"], capture_output=True, text=True, env=env, cwd=ROOT, timeout=180)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert [p.name for p in out.iterdir()] == ["rehearsal_it"] and "################ hr" not in r.stdout
+    sc = json.loads((out / "rehearsal_it" / "scorecard.json").read_text())
+    assert sc["run"]["max_iters"] == 3 and sc["tournament"]["ran"] and len(sc["tournament"]["table"]) == 3
+    assert "--max-iters 3 --candidates 3" in (ROOT / "scripts" / "run_demos.sh").read_text()
+    assert run_script({"BACKEND": "mock", "OUT_ROOT": str(tmp_path / "x")}.copy() | {"DEMOS": "none"}).returncode == 0
+    bad = subprocess.run(["bash", str(ROOT / "scripts" / "run_demos.sh"), "bogus"], capture_output=True, text=True, cwd=ROOT)
+    assert bad.returncode == 2
+
+
 # ---- committed runs: mock output can never pass as a result ---------------------------------------------------------------------
 def test_committed_runs_are_labelled_and_real_runs_are_not_mock():
     runs = ROOT / "runs"
@@ -236,3 +251,5 @@ def test_committed_runs_are_labelled_and_real_runs_are_not_mock():
                 assert json.loads((sub / "scorecard.json").read_text())["run"]["backend"] == "mock"
         elif sc:
             assert sc["run"]["backend"] != "mock", f"{d} was produced by the mock backend and must live under runs/_smoke_mock/"
+            assert sc["run"]["git_commit"] != "unknown" and sc["run"]["git_dirty"] is False, \
+                f"{d} must be tied to a commit and produced from a clean tree"

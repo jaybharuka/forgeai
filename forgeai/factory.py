@@ -13,12 +13,15 @@ from __future__ import annotations
 
 import json
 import shutil
+import subprocess
 import sys
 import time
 import traceback
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
+
+from . import __version__
 
 from .critic import classify_failures, optimise
 from .docs import BM25Index, chunk_documents, load_documents
@@ -28,15 +31,37 @@ from .intake import check_groundability, run_intake, write_intake_artifacts
 from .judge import Judge
 from .llm import LLM, BudgetExceeded
 from .report import build_caveats, render_report
+from .tournament import run_tournament
 from .runner import Agent
 
-ARTIFACTS = ["requirements.json", "requirements.md", "groundability.json", "knowledge", "agent_v*.json", "agent.json",
+ARTIFACTS = ["provenance.json", "tournament.json", "requirements.json", "requirements.md", "groundability.json", "knowledge", "agent_v*.json", "agent.json",
              "evalset.json", "calibration.json", "results_iter*.json", "iterations.jsonl", "scorecard.json", "report.md",
              "llm_calls.jsonl", "run.log"]
 
 
 class FactoryError(RuntimeError):
     pass
+
+
+def provenance(repo: str | Path | None = None) -> dict:
+    """Which code produced this run: git commit (+ whether the tree was clean), version, timestamp.
+
+    ``git_dirty`` ignores ``runs/`` (a run's own artifacts live in the repo and must not make it look modified).
+    Outside a git checkout the commit is "unknown" - and the report says so."""
+    root = Path(repo) if repo else Path(__file__).resolve().parent.parent
+
+    def git(*args: str) -> str | None:
+        try:
+            r = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, timeout=15)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return r.stdout.strip() if r.returncode == 0 else None
+
+    commit = git("rev-parse", "HEAD")
+    status = git("status", "--porcelain", "--", ".", ":(exclude)runs") if commit else None
+    return {"git_commit": commit or "unknown", "git_branch": git("rev-parse", "--abbrev-ref", "HEAD") if commit else None,
+            "git_dirty": (bool(status) if status is not None else None), "forgeai_version": __version__,
+            "timestamp": datetime.now().astimezone().isoformat(timespec="seconds")}
 
 
 def _usage(llm: LLM) -> dict:
@@ -47,7 +72,7 @@ def _usage(llm: LLM) -> dict:
 class Factory:
     def __init__(self, brief_path: str | Path, docs_dir: str | Path, out_dir: str | Path, llm: LLM, *,
                  answers_path: str | Path | None = None, unattended: bool = False, checkpoint: bool = False,
-                 max_iters: int = 3, resume: bool = False, force: bool = False, candidates: int = 1, seed: int = 7,
+                 max_iters: int = 3, resume: bool = False, force: bool = False, candidates: int = 3, seed: int = 7,
                  out: Callable[[str], None] | None = None, input_fn: Callable[[str], str] | None = None):
         self.brief_path, self.docs_dir, self.run = Path(brief_path), Path(docs_dir), Path(out_dir)
         self.llm, self.answers_path = llm, answers_path
@@ -67,6 +92,8 @@ class Factory:
         self.opt: dict | None = None
         self.docs: list = []
         self.stop_reason = ""
+        self.prov = provenance()
+        self.tournament: dict | None = None
 
     # -- logging -----------------------------------------------------------------------
     def log(self, msg: str) -> None:
@@ -79,6 +106,17 @@ class Factory:
             pass
 
     # -- run folder ------------------------------------------------------------------------
+    def _record_provenance(self) -> list[dict]:
+        """Append this invocation to provenance.json; a run resumed on different code is visible afterwards."""
+        path = self.run / "provenance.json"
+        try:
+            hist = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+        except ValueError:
+            hist = []
+        hist.append({**self.prov, "resumed": self.resume})
+        path.write_text(json.dumps(hist, indent=2), encoding="utf-8")
+        return hist
+
     def _prepare(self) -> None:
         self.run.mkdir(parents=True, exist_ok=True)
         existing = [p for pat in ARTIFACTS for p in self.run.glob(pat)]
@@ -88,6 +126,7 @@ class Factory:
         if existing and self.force and not self.resume:
             for p in existing:
                 shutil.rmtree(p) if p.is_dir() else p.unlink()
+        self.prov_history = self._record_provenance()
 
     # -- stage wrapper ------------------------------------------------------------------------
     def stage(self, name: str, fn: Callable[[], str | None]) -> bool:
@@ -206,6 +245,21 @@ class Factory:
             self.log("WARNING: judge calibration below threshold - the report will mark this run's scores unreliable")
         return None
 
+    def s_tournament(self) -> str | None:
+        cached = self._cached(self.run / "tournament.json")
+        if cached:
+            self.tournament = cached
+            return "resumed"
+        result, winner_def = run_tournament(self.llm, self.run, self.agent0, self.evalset["cases"], self._judge(),
+                                            self.candidates, self.log)
+        self.tournament = result
+        if result["winner"] != self.agent0.get("prompt_variant"):  # the winner becomes the baseline (agent_v0)
+            self.agent0 = winner_def
+            save_agent(self.agent0, self.run / "agent_v0.json")
+            save_agent(self.agent0, self.run / "agent.json")
+        self.log(f"  tournament winner: '{result['winner']}'" + (" (tie -> strict)" if result["tie"] and result["winner"] == "strict" else ""))
+        return None
+
     def s_optimise(self) -> str | None:
         self.opt = optimise(self.llm, self.run, self.agent0, self.evalset, self._judge(), max_iters=self.max_iters,
                             log=self.log, resume=self.resume)
@@ -217,10 +271,15 @@ class Factory:
         llm, req, ev, opt = self.llm, self.req or {}, self.evalset, self.opt
         sc: dict[str, Any] = {
             "run": {"name": (self.agent0 or {}).get("name") or self.brief_path.stem, "backend": llm.backend, "model": llm.model,
-                    "judge_model": llm.judge_variant().model, "seed": self.seed, "created": datetime.now().strftime("%Y-%m-%d %H:%M"),
+                    "judge_model": llm.judge_variant().model, "seed": self.seed, "created": self.prov["timestamp"],
+                    "git_commit": self.prov["git_commit"], "git_branch": self.prov["git_branch"], "git_dirty": self.prov["git_dirty"],
+                    "forgeai_version": self.prov["forgeai_version"],
+                    "code_commits_seen": sorted({h["git_commit"] for h in getattr(self, "prov_history", [self.prov])}),
                     "max_iters": self.max_iters, "unattended": self.unattended, "resumed": self.resume,
                     "wall_seconds": round(time.time() - self.t_start, 1)},
-            "tournament": {"requested": self.candidates, "ran": False, "note": "prompt tournament not run; default 'strict' prompt used"},
+            "tournament": ({**self.tournament, "requested": self.candidates, "ran": True} if self.tournament else
+                           {"requested": self.candidates, "ran": False,
+                            "note": "prompt tournament not run (disabled, failed, or no DEV cases); the default 'strict' prompt was used"}),
             "errors": self.errors, "warnings": self.warnings, "stages": self.stages,
             "budget": llm.budget.snapshot(), "escalation": req.get("escalation"),
             "groundability": self.ground, "calibration": self.calibration,
@@ -273,6 +332,8 @@ class Factory:
     # -- orchestration -----------------------------------------------------------------------------------
     def execute(self) -> dict:
         self._prepare()
+        self.log(f"code: git {self.prov['git_commit'][:10]}{' (UNCOMMITTED CHANGES)' if self.prov['git_dirty'] else ''} "
+                 f"| forgeai {__version__}")
         self.log(f"ForgeAI build -> {self.run} (backend {self.llm.backend}:{self.llm.model}, "
                  f"{'unattended' if self.unattended else 'interactive'}{', resume' if self.resume else ''})")
         ok = self.stage("load_documents", self.s_load)
@@ -292,9 +353,14 @@ class Factory:
             ok = False
         if ok:
             self.stage("calibrate_judge", self.s_calibrate)
+            if self.candidates > 1:
+                self.stage("prompt_tournament", self.s_tournament)  # a failure here just keeps the default prompt
+            else:
+                self.skip("prompt_tournament", "--candidates 1")
             self.stage("baseline_and_optimise", self.s_optimise)
         else:
             self.skip("calibrate_judge", "no eval set")
+            self.skip("prompt_tournament", "no eval set")
             self.skip("baseline_and_optimise", "no eval set")
         sc = self.finish()
         self.log(self.summary_line(sc))

@@ -5,7 +5,7 @@ from conftest import REQ
 
 from forgeai import mock_llm
 from forgeai.docs import BM25Index, chunk_documents, fact_in_text, jaccard, load_documents, numbers_in
-from forgeai.evalgen import (EvalGenerator, TARGET, csv_cases, generate_evalset, stratified_split)
+from forgeai.evalgen import (EvalGenerator, TARGET, csv_cases, fact_overlap, generate_evalset, stratified_split)
 from forgeai.llm import LLM
 
 GAPS = ["payroll tax"]
@@ -75,7 +75,7 @@ def test_drops_near_duplicates(big_corpus, monkeypatch):
     only(monkeypatch, "evalgen.answerable", lambda m: json.dumps(
         {"question": "How many working days of leave do shore staff receive each year?", "key_facts": ["manager approval is mandatory"]}))
     ev = run(big_corpus)
-    assert sum(1 for c in ev["cases"] if c["type"] == "answerable") == 1
+    assert sum(1 for c in ev["cases"] if c["type"] == "answerable" and not c.get("second_of")) == 1
     assert any(d["reason"].startswith("near-duplicate of ans-01") for d in ev["audit"]["dropped"])
 
 
@@ -274,3 +274,132 @@ def test_clause_number_facts_are_dropped_with_a_reason(big_corpus, monkeypatch):
     ev = run(big_corpus)
     assert any("has no word, only numbers or a clause number" in d["reason"] for d in ev["audit"]["dropped"])
     assert all(c["type"] != "answerable" for c in ev["cases"])
+
+
+# ---- small-corpus adaptation ----------------------------------------------------------------------------------------
+TINY_A = """# Laptop Policy
+
+## Requests
+
+Laptop requests must be submitted in the portal and are approved by the line manager within 3 working days of submission. Delivery of a standard laptop takes 5 working days after approval.
+
+## Replacement
+
+Every laptop is refreshed after 4 years of use. A faulty laptop is replaced once the fault has been confirmed, and a loan laptop is available for up to 10 working days.
+
+## Leavers
+
+A leaver must return all equipment within 5 working days of the last working day. Equipment that is returned late is reported to the finance team after 14 days.
+"""
+TINY_B = """# Password Policy
+
+## Rules
+
+A password must contain at least 14 characters and must not repeat any of the last 12 passwords. After 5 failed sign-in attempts an account is locked for 15 minutes.
+
+## Remote access
+
+The VPN must be connected on every network outside the office and a session ends automatically after 12 hours. Personal devices may never connect, and the helpdesk answers on extension 4000.
+
+## Incidents
+
+A suspected phishing email must be reported within 1 hour using the report button. A lost phone must be reported to the helpdesk within 24 hours so that the codes can be reset.
+"""
+
+
+@pytest.fixture
+def tiny_corpus(tmp_path):
+    d = tmp_path / "tiny"
+    d.mkdir()
+    (d / "laptops.md").write_text(TINY_A)
+    (d / "passwords.md").write_text(TINY_B)
+    docs = load_documents(d)
+    return docs, chunk_documents(docs, 60, 0)
+
+
+def run_tiny(tiny, **kw):
+    docs, chunks = tiny
+    return generate_evalset(LLM("mock"), {**REQ, "documents": []}, [], docs, chunks, **kw)
+
+
+def test_two_short_documents_still_reach_twenty_cases_through_second_cases(tiny_corpus):
+    docs, chunks = tiny_corpus
+    assert sum(1 for c in chunks if c.kind == "text") <= 8                       # genuinely a tiny corpus
+    ev = run_tiny(tiny_corpus)
+    cases, c = ev["cases"], ev["counts_by_type"]
+    assert ev["total"] >= 20 and ev["audit"]["shortfall"] == 0, (ev["total"], c, ev["audit"]["rounds"])
+    second = [x for x in cases if x.get("second_of")]
+    assert second and len(second) <= sum(1 for x in cases if x["type"] == "answerable" and not x.get("second_of"))
+    by_id = {x["id"]: x for x in cases}
+    for s in second:                                                              # different facts, same passage, same split
+        first = by_id[s["second_of"]]
+        assert first["source_chunk_ids"] == s["source_chunk_ids"] and s["generated_by"] == "evalgen_answerable_second"
+        assert not any(fact_overlap(f, g) for f in s["key_facts"] for g in first["key_facts"])
+        assert s["split"] == first["split"]
+        assert all(fact_in_text(f, " ".join(s["source_passages"])) for f in s["key_facts"])
+    assert 5 < c["out_of_scope"] <= 8                                              # raised towards 8, hard-capped
+    assert 2 <= c["ambiguous"] <= 5
+    assert [r["round"] for r in ev["audit"]["rounds"]][0] == "initial" and len(ev["audit"]["rounds"]) <= 3
+    for x in cases:                                                               # every self-check still held
+        if not x["must_refuse"]:
+            assert all(fact_in_text(f, " ".join(x["source_passages"])) for f in x["key_facts"]) and x["key_facts"]
+
+
+def test_second_cases_never_overlap_the_first_cases_facts_and_ambiguous_follows_its_parent(tiny_corpus):
+    ev = run_tiny(tiny_corpus)
+    by_id = {x["id"]: x for x in ev["cases"]}
+    for x in ev["cases"]:
+        link = x.get("derived_from") or x.get("second_of")
+        if link:
+            assert by_id[link]["split"] == x["split"], x["id"]                      # also through chains (ambiguous of a second case)
+    amb_of_second = [x for x in ev["cases"] if x["type"] == "ambiguous" and by_id[x["derived_from"]].get("second_of")]
+    for x in amb_of_second:
+        root = by_id[by_id[x["derived_from"]]["second_of"]]
+        assert x["split"] == root["split"]
+
+
+def test_second_cases_that_repeat_the_first_facts_are_dropped_and_never_padded(tiny_corpus, monkeypatch):
+    only(monkeypatch, "evalgen.answerable_second", lambda m: json.dumps(
+        {"question": "Which laptop rule applies when something else happens here?", "key_facts": ["3 working days"]}))
+    ev = run_tiny(tiny_corpus)
+    assert any("overlaps the first case's fact" in d["reason"] for d in ev["audit"]["dropped"])
+    assert not any(x.get("second_of") for x in ev["cases"])                         # the bad second cases were NOT kept
+    assert ev["total"] < 20 and ev["audit"]["shortfall"] == 20 - ev["total"]        # honest shortfall, no padding
+    assert "no weak cases were added" in ev["audit"]["shortfall_note"]
+
+
+def test_a_second_case_needs_a_real_new_fact_so_empty_replies_leave_a_shortfall(tiny_corpus, monkeypatch):
+    only(monkeypatch, "evalgen.answerable_second", lambda m: json.dumps({"question": "", "key_facts": []}))
+    ev = run_tiny(tiny_corpus)
+    assert not any(x.get("second_of") for x in ev["cases"]) and ev["audit"]["shortfall"] > 0
+
+
+def test_second_cases_are_not_generated_when_prose_chunks_are_plentiful(big_corpus):
+    ev = run(big_corpus)
+    assert ev["total"] >= 20 and not any(x.get("second_of") for x in ev["cases"])  # only used once the prose chunks run out
+    assert ev["counts_by_type"]["out_of_scope"] <= 7
+
+
+def test_fact_overlap_rules():
+    assert fact_overlap("5 working days", "5 days") and fact_overlap("USD 180 per night", "USD 180 a night")
+    assert fact_overlap("receipts are mandatory", "receipts are mandatory for claims")
+    assert not fact_overlap("14 days in advance", "25 working days") and not fact_overlap("laptop refresh every 4 years", "10 working days loan")
+
+
+def test_split_groups_follow_chains_and_keep_quotas():
+    cases = [{"id": f"ans-{i:02d}", "type": "answerable"} for i in range(8)]
+    cases += [{"id": f"ans-{8 + i:02d}", "type": "answerable", "second_of": f"ans-{i:02d}"} for i in range(5)]
+    cases += [{"id": f"amb-{i:02d}", "type": "ambiguous", "derived_from": f"ans-{8 + i:02d}"} for i in range(4)]
+    cases += [{"id": f"oos-{i}", "type": "out_of_scope"} for i in range(6)]
+    for seed in range(10):
+        cs = [dict(c) for c in cases]
+        stratified_split(cs, seed)
+        sp = {c["id"]: c["split"] for c in cs}
+        for c in cs:
+            link = c.get("derived_from") or c.get("second_of")
+            if link:
+                assert sp[c["id"]] == sp[link], (seed, c["id"])
+        amb = [sp[c["id"]] for c in cs if c["type"] == "ambiguous"]
+        assert "holdout" in amb and "dev" in amb, seed
+        ans = [sp[c["id"]] for c in cs if c["type"] == "answerable"]
+        assert 1 <= ans.count("holdout") <= len(ans) - 1, seed

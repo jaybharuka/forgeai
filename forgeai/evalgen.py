@@ -18,8 +18,15 @@ check.  Cases are split stratified by type into DEV (70%) - the only failures
 the optimiser may look at - and HOLDOUT (30%), which is score-only and shows
 whether fixes generalise.
 
-Known leak (documented, small): an ``ambiguous`` case shares its key facts with
-its parent ``answerable`` case, and the two can land in different splits.
+Small corpora: when the prose chunks run out before the minimum is reached, a
+SECOND answerable case is generated per chunk (different key facts, checked for
+overlap with the first), out_of_scope rises to 8 and ambiguous variants to 5.
+Every self-check still applies; if the minimum is still out of reach the
+shortfall is reported, never padded.
+
+Grouping: an ``ambiguous`` case (``derived_from``) and a second answerable case
+(``second_of``) always share the split of the case they come from, so no
+DEV case ever hints at a HOLDOUT case's passage or facts.
 """
 from __future__ import annotations
 
@@ -41,6 +48,7 @@ HOLDOUT_FRAC = 0.3
 ANSWERABLE_COVERAGE_LIMIT = 0.75  # a refusal question whose terms are this well covered "looks answerable"
 DUP_LIMIT = 0.7
 MAX_FACTS, MAX_FACT_WORDS = 3, 12
+SMALL_OOS, SMALL_AMB = 8, 5  # targets once the prose chunks have run out (small corpus)
 NEIGHBOURS = ["medical advice", "investment tips", "cooking recipes", "sports results", "programming help",
               "politics", "another company's policies", "personal legal disputes", "travel booking for holidays"]
 TYPES = ("answerable", "csv_row", "multi_doc", "ambiguous", "out_of_scope", "gap")
@@ -69,6 +77,15 @@ def weak_fact(fact: str) -> str | None:
     if len(toks) < 2:
         return "is a single word after removing the clause number"
     return None
+
+
+def fact_overlap(a: str, b: str) -> bool:
+    """Do two key facts say (part of) the same thing?  Shared figure, high word overlap, or one inside the other."""
+    if set(numbers_in(a)) & set(numbers_in(b)):
+        return True
+    if jaccard(a, b) > 0.5:
+        return True
+    return fact_in_text(a, b) or fact_in_text(b, a)
 
 
 def csv_cases(doc: Doc, chunks: list[Chunk], n: int, rng: random.Random, skip_ids: set[str]) -> list[dict]:
@@ -115,44 +132,69 @@ def _quota(n: int, frac: float) -> int:
 def stratified_split(cases: list[dict], seed: int = 7, holdout_frac: float = HOLDOUT_FRAC) -> dict:
     """Assign case['split'] = dev|holdout, stratified by type and *group-aware*.
 
-    A case with ``derived_from`` (an ambiguous rephrasing) always lands in the
-    same split as its parent, so the optimiser can never see in DEV the facts
-    of a HOLDOUT case.  Types with >=3 cases get >=1 holdout and >=1 dev; to
-    honour that for ``ambiguous`` the parents that hold the holdout slots are
-    chosen so enough children come along.
+    A case with ``derived_from`` (an ambiguous rephrasing) or ``second_of`` (a second question on the same passage)
+    always lands in the same split as the case it comes from (chains are followed to the root), so the optimiser can
+    never see in DEV the facts or passage of a HOLDOUT case.  Types with >=3 cases get >=1 holdout and >=1 dev; to
+    honour that for ``ambiguous`` the answerable roots holding the holdout slots are chosen so enough children come along.
     """
     rng = random.Random(seed)
-    ids = {c["id"] for c in cases}
-    children: dict[str, list[dict]] = {}
-    for c in cases:
-        if c.get("derived_from") in ids:
-            children.setdefault(c["derived_from"], []).append(c)
-    derived = {c["id"] for kids in children.values() for c in kids}
-    for t in TYPES:
-        group = [c for c in cases if c["type"] == t and c["id"] not in derived]
-        rng.shuffle(group)
-        hold: list[dict] = []
-        if t == "answerable" and children:
-            n_hold = _quota(len(group), holdout_frac)
-            want_children = _quota(sum(len(k) for k in children.values()), holdout_frac)
-            with_kids = [c for c in group if c["id"] in children]
-            without = [c for c in group if c["id"] not in children]
-            n_kids = 0
-            for c in with_kids:  # parents that carry children into the holdout, until the child quota is met
-                if len(hold) < n_hold and n_kids < want_children:
-                    hold.append(c)
-                    n_kids += len(children[c["id"]])
-            rest = [c for c in without + with_kids if c not in hold]
-            hold += rest[: max(0, n_hold - len(hold))]
-        else:
-            hold = group[: _quota(len(group), holdout_frac)]
-        hold_ids = {c["id"] for c in hold}
-        for c in group:
-            c["split"] = "holdout" if c["id"] in hold_ids else "dev"
     by_id = {c["id"]: c for c in cases}
-    for pid, kids in children.items():
-        for k in kids:
-            k["split"] = by_id[pid]["split"]  # the group moves together
+
+    def parent(c: dict) -> str | None:
+        p = c.get("derived_from") or c.get("second_of")
+        return p if p in by_id else None
+
+    def root_id(c: dict) -> str:
+        seen: set[str] = set()
+        while parent(c) and c["id"] not in seen:
+            seen.add(c["id"])
+            c = by_id[parent(c)]  # type: ignore[index]
+        return c["id"]
+
+    groups: dict[str, list[dict]] = {}
+    for c in cases:
+        groups.setdefault(root_id(c), []).append(c)
+    q = {t: _quota(sum(1 for c in cases if c["type"] == t), holdout_frac) for t in TYPES}
+    cnt = {t: 0 for t in TYPES}
+    hold: set[str] = set()
+
+    def n_of(rid: str, t: str) -> int:
+        return sum(1 for m in groups[rid] if m["type"] == t)
+
+    def add(rid: str) -> None:
+        hold.add(rid)
+        for m in groups[rid]:
+            cnt[m["type"]] += 1
+
+    ans_roots = [r for r in groups if by_id[r]["type"] == "answerable"]
+    rng.shuffle(ans_roots)
+    for rid in ans_roots:  # 1) carry the ambiguous quota with the answerable roots that own ambiguous children
+        if cnt["ambiguous"] >= q["ambiguous"] or cnt["answerable"] >= q["answerable"] > 0:
+            break
+        if n_of(rid, "ambiguous"):
+            add(rid)
+    for rid in sorted((r for r in ans_roots if r not in hold), key=lambda r: (n_of(r, "ambiguous") > 0, n_of(r, "answerable"))):
+        if cnt["answerable"] >= q["answerable"]:  # 2) fill the answerable quota, preferring groups without ambiguous children
+            break
+        add(rid)
+    n_amb = sum(1 for c in cases if c["type"] == "ambiguous")
+    while n_amb >= 3 and cnt["ambiguous"] == n_amb:  # never leave DEV without any ambiguous case
+        rid = next(r for r in sorted(hold) if n_of(r, "ambiguous"))
+        hold.discard(rid)
+        for m in groups[rid]:
+            cnt[m["type"]] -= 1
+    for t in TYPES:  # every other group is a singleton (or an orphan child): plain stratification
+        if t == "answerable":
+            continue
+        pool = [r for r in groups if by_id[r]["type"] == t]
+        rng.shuffle(pool)
+        for rid in pool:
+            if cnt[t] >= q[t]:
+                break
+            add(rid)
+    for rid, members in groups.items():
+        for m in members:
+            m["split"] = "holdout" if rid in hold else "dev"
     return {"dev": [c["id"] for c in cases if c["split"] == "dev"],
             "holdout": [c["id"] for c in cases if c["split"] == "holdout"]}
 
@@ -178,6 +220,7 @@ class EvalGenerator:
         self.csv_docs = [d for d in docs if d.kind == "csv"]
         self.rejected_gap_questions: dict[str, list[str]] = {g: [] for g in self.gaps}
         self.ambiguous_tried: set[str] = set()
+        self.second_used: set[str] = set()
 
     # -- bookkeeping ------------------------------------------------------------
     def _ask(self, template: str, task: str, validate, **variables: Any) -> dict | None:
@@ -223,6 +266,12 @@ class EvalGenerator:
                 return f"key fact not found in source passage: {f!r}"
         if all(fact_in_text(f, q) for f in facts):
             return "question leaks its own answer"
+        if case.get("second_of"):
+            first = next((k for k in self.kept if k["id"] == case["second_of"]), None)
+            for f in facts:
+                for g in (first or {}).get("key_facts", []):
+                    if fact_overlap(f, g):
+                        return f"key fact {f!r} overlaps the first case's fact {g!r}"
         if case["type"] == "multi_doc":
             ps = case["source_passages"]
             if not all(any(fact_in_text(f, p) for f in facts) for p in ps):
@@ -287,6 +336,34 @@ class EvalGenerator:
                            "source_chunk_ids": [c.chunk_id], "source_passages": [c.text],
                            "generated_by": "evalgen_answerable", "must_refuse": False})
 
+    def _second_candidates(self) -> list[Chunk]:
+        """Chunks that already have ONE answerable case and room for a second, different fact (figure-rich first)."""
+        by_chunk = {c["source_chunk_ids"][0]: c for c in self.kept
+                    if c["type"] == "answerable" and not c.get("second_of") and len(c["source_chunk_ids"]) == 1}
+        taken = {c["source_chunk_ids"][0] for c in self.kept if c.get("second_of")} | self.second_used
+        cs = [ch for ch in self.chunks if ch.chunk_id in by_chunk and ch.chunk_id not in taken and ch.words >= 25]
+        return sorted(cs, key=lambda c: (-len(set(numbers_in(c.text))), c.chunk_id))
+
+    def gen_answerable_second(self, n: int) -> None:
+        """A second answerable case per already-used chunk, about a DIFFERENT fact (small-corpus mode)."""
+        def valid(o):
+            return None if isinstance(o, dict) and str(o.get("question", "")).strip() and isinstance(o.get("key_facts"), list) \
+                else "need {'question': str, 'key_facts': [str]}"
+        for c in self._second_candidates()[:n]:
+            first = next(k for k in self.kept if k["type"] == "answerable" and not k.get("second_of")
+                         and k["source_chunk_ids"] == [c.chunk_id])
+            self.second_used.add(c.chunk_id)
+            o = self._ask("evalgen_answerable_second", "evalgen.answerable_second", valid, doc_id=c.doc_id, passage=c.text,
+                          previous_question=first["question"], previous_facts="; ".join(first["key_facts"]))
+            if o is None:
+                self._drop({"type": "answerable", "question": None, "source_chunk_ids": [c.chunk_id],
+                            "generated_by": "evalgen_answerable_second"}, "LLM returned no valid JSON")
+                continue
+            self._try_add({"type": "answerable", "question": str(o["question"]).strip(),
+                           "key_facts": [str(f).strip() for f in o["key_facts"]], "expected_sources": [c.doc_id],
+                           "source_chunk_ids": [c.chunk_id], "source_passages": [c.text], "second_of": first["id"],
+                           "generated_by": "evalgen_answerable_second", "must_refuse": False})
+
     def gen_csv(self, n: int) -> None:
         for d in self.csv_docs:
             for case in csv_cases(d, self.chunks, n, self.rng, self.used_chunks):
@@ -338,6 +415,8 @@ class EvalGenerator:
     def gen_ambiguous(self, n: int) -> None:
         parents = [c for c in self.kept if c["type"] == "answerable" and c["id"] not in self.ambiguous_tried]
         for p in parents[:n]:
+            if self._count("ambiguous") >= SMALL_AMB:  # hard cap
+                break
             self.ambiguous_tried.add(p["id"])  # one attempt per parent: a deterministic drop would only repeat
             avoid = sorted({t for t in tokenize(p["question"]) if not t.isdigit()})[:8]
             o = self._ask("evalgen_ambiguous", "evalgen.ambiguous",
@@ -367,6 +446,8 @@ class EvalGenerator:
                        "LLM returned no valid JSON")
             return
         for q in o["questions"][: n + 2]:
+            if self._count("out_of_scope") >= SMALL_OOS:  # hard cap: the slack requested to survive drops must not overshoot
+                break
             self._try_add({"type": "out_of_scope", "question": str(q).strip(), "key_facts": [], "expected_sources": [],
                            "source_chunk_ids": [], "source_passages": [], "generated_by": "evalgen_out_of_scope",
                            "must_refuse": True})
@@ -416,8 +497,18 @@ class EvalGenerator:
         if self._count("out_of_scope") < 4:
             d["out_of_scope"] = 4 - self._count("out_of_scope") + 2
         short = self.min_cases - len(self.kept)
-        if short > 0 and self.text_docs and self._candidates():
-            d["answerable"] = math.ceil(short * 1.5)
+        if short > 0 and self.text_docs:
+            want = math.ceil(short * 1.5)
+            unused = len(self._candidates())
+            if unused:
+                d["answerable"] = want
+            if unused < want:  # the prose chunks run out before the minimum is reached: small-corpus mode
+                if self._second_candidates():
+                    d["answerable_second"] = want - unused
+                d["out_of_scope"] = max(d.get("out_of_scope", 0), SMALL_OOS - self._count("out_of_scope") + 2)
+                if any(c["type"] == "answerable" and c["id"] not in self.ambiguous_tried for c in self.kept) \
+                        or d.get("answerable_second"):
+                    d["ambiguous"] = max(d.get("ambiguous", 0), SMALL_AMB - self._count("ambiguous") + 1)
         return {k: v for k, v in d.items() if v}
 
     def _run_round(self, name: str, plan: dict[str, Any]) -> None:
@@ -426,6 +517,8 @@ class EvalGenerator:
             self.gen_answerable(len(plan["answerable_docs"]), plan["answerable_docs"])
         if plan.get("answerable"):
             self.gen_answerable(plan["answerable"])
+        if plan.get("answerable_second"):
+            self.gen_answerable_second(plan["answerable_second"])
         if plan.get("csv_row"):
             self.gen_csv(plan["csv_row"])
         if plan.get("multi_doc"):

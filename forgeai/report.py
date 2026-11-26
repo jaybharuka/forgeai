@@ -36,8 +36,18 @@ def render_report(sc: dict) -> str:
     L: list[str] = []
     run, final = sc.get("run", {}), sc.get("final") or {}
     L += [f"# ForgeAI report: {run.get('name') or 'agent'}", ""]
+    commit = str(run.get("git_commit") or "unknown")
+    code = (f"code: git `{commit[:10]}`" + (f" ({run.get('git_branch')})" if run.get("git_branch") else "")
+            + (" **with uncommitted changes**" if run.get("git_dirty") else "") + f", forgeai {run.get('forgeai_version')}")
     L += [f"_Backend `{run.get('backend')}` / model `{run.get('model')}` (judge: `{run.get('judge_model')}`), seed {run.get('seed')}, "
-          f"{run.get('created')}_", ""]
+          f"{run.get('created')} | {code}_", ""]
+    if run.get("git_dirty"):
+        L += ["> **This run was produced from uncommitted code**: the commit hash above does not identify the code that ran.", ""]
+    if commit == "unknown":
+        L += ["> The code version is **unknown** (not a git checkout), so this run cannot be tied to a commit.", ""]
+    if len(run.get("code_commits_seen") or []) > 1:
+        L += [f"> **This run was resumed across different code versions** ({', '.join(c[:10] for c in run['code_commits_seen'])}): "
+              "parts of it were produced by different code.", ""]
     if run.get("backend") == "mock":
         L += ["> **MOCK BACKEND - smoke run only.** The model is a deterministic heuristic stub. These numbers show that the "
               "pipeline runs end to end; they say nothing about model quality.", ""]
@@ -81,6 +91,18 @@ def render_report(sc: dict) -> str:
 
     # 2. iterations
     L += ["## 2. Per-iteration scorecard", ""]
+    tn = sc.get("tournament") or {}
+    if tn.get("ran"):
+        L += [f"### Prompt tournament (chosen before iteration 0)", "",
+              f"{len(tn['table'])} prompt variants were scored on the {tn['n_dev']} DEV cases only (holdout untouched). "
+              f"Winner: **{tn['winner']}**" + (f" - a tie between {', '.join(tn['tied_variants'])}, which goes to strict." if tn["tie"] else "."), ""]
+        L += _table(["variant", "DEV mean score", "DEV pass rate", "prompt words", "rules appended by code", "winner"],
+                    [[r["variant"], _f(r["dev_mean_score"]), f"{round((r['dev_pass_rate'] or 0) * r['n_dev'])}/{r['n_dev']}",
+                      r["prompt_words"], r["appended_by_code"], "**yes**" if r["winner"] else ""] for r in tn["table"]])
+        L += [f"_One DEV case moves a variant's score by up to {1 / max(1, tn['n_dev']):.2f}, so close scores are not a meaningful "
+              "difference between prompts. Rule: " + tn["rule"] + "._", "", "### Critic iterations", ""]
+    elif tn.get("requested", 1) > 1:
+        L += [f"_Prompt tournament: not run. {tn.get('note', '')}_", ""]
     its = sc.get("iterations") or []
     types_present = [t for t in TYPES_ORDER if any(t in ((r.get("after") or {}).get("by_type") or {}) for r in its)]
     rows = []

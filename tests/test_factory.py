@@ -2,6 +2,7 @@ import builtins
 import copy
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -15,7 +16,7 @@ from forgeai.report import render_report
 from forgeai.runner import Agent
 
 FIX = Path(__file__).parent / "fixtures" / "mini"
-ARTIFACTS = ["requirements.json", "requirements.md", "groundability.json", "agent_v0.json", "agent.json", "evalset.json",
+ARTIFACTS = ["provenance.json", "tournament.json", "requirements.json", "requirements.md", "groundability.json", "agent_v0.json", "agent.json", "evalset.json",
              "calibration.json", "results_iter0.json", "iterations.jsonl", "scorecard.json", "report.md", "llm_calls.jsonl", "run.log"]
 
 
@@ -44,9 +45,9 @@ def test_end_to_end_mock_run_produces_every_artifact(e2e):
         assert (run / a).exists(), a
     assert (run / "knowledge" / "leave.md").exists() and (run / "knowledge" / "catalog.csv").exists()
     assert sc["errors"] == [] and sc["final"] and sc["stop_reason"]
-    assert sc["run"]["backend"] == "mock" and sc["tournament"]["ran"] is False
+    assert sc["run"]["backend"] == "mock" and sc["tournament"]["ran"] is True and sc["tournament"]["winner"] == "strict"
     assert set(sc["stages"]) == {"load_documents", "intake", "groundability", "generate", "evalgen", "calibrate_judge",
-                                 "baseline_and_optimise"}
+                                 "prompt_tournament", "baseline_and_optimise"}
     assert all(v["status"] == "ok" for v in sc["stages"].values())
     assert sc["evalset"]["total"] >= 20 and sc["calibration"]["reliable"] is True
     assert json.loads((run / "scorecard.json").read_text())["final"]["iteration"] == sc["final"]["iteration"]
@@ -150,7 +151,8 @@ def test_resume_skips_finished_stages_and_makes_no_llm_calls(tmp_path):
     second = f2.execute()
     assert llm2.budget.calls == 0
     assert {s: v["status"] for s, v in second["stages"].items() if s not in ("load_documents", "baseline_and_optimise")} == \
-           {"intake": "resumed", "groundability": "resumed", "generate": "resumed", "evalgen": "resumed", "calibrate_judge": "resumed"}
+           {"intake": "resumed", "groundability": "resumed", "generate": "resumed", "evalgen": "resumed", "calibrate_judge": "resumed",
+            "prompt_tournament": "resumed"}
     assert second["final"]["scorecard"] == first["final"]["scorecard"] and second["stop_reason"] == first["stop_reason"]
 
 
@@ -286,3 +288,155 @@ def test_factory_loop_diagnoses_and_fixes_a_weak_retrieval_baseline(tmp_path, mo
     md = (tmp_path / "run" / "report.md").read_text()
     assert "top_k 1 -> 3" in md and "retrieval_miss" in md and "(final agent)" in md
     assert sc["final"]["iteration"] == 1
+
+
+# ---- prompt tournament -------------------------------------------------------------------------------------------------
+def fake_scores(monkeypatch, by_variant, seen=None):
+    """Replace the tournament's evaluator: score depends on which prompt variant the agent runs."""
+    import forgeai.tournament as tm
+
+    def fake(agent, cases, judge, progress=None):
+        if seen is not None:
+            seen.append([c["split"] for c in cases])
+        s = by_variant[agent.d["prompt_variant"]]
+        js = [{"case_id": c["id"], "type": c["type"], "split": c["split"], "passed": s >= 0.9, "score": s} for c in cases]
+        from forgeai.judge import scorecard
+        return {"results": {}, "judgements": js, "scorecard": scorecard(js)}
+    monkeypatch.setattr(tm, "evaluate", fake)
+
+
+def tcases():
+    return [{"id": f"d{i}", "type": "answerable", "split": "dev"} for i in range(5)] + \
+           [{"id": f"h{i}", "type": "answerable", "split": "holdout"} for i in range(2)]
+
+
+def tdef(tmp_path):
+    from conftest import GROUND, REQ
+    from forgeai.generator import generate_agent
+    from forgeai.docs import load_documents
+    return generate_agent(LLM("mock"), REQ, GROUND, load_documents(FIX / "docs"), tmp_path)
+
+
+def test_tournament_picks_the_highest_dev_score_scores_dev_only_and_breaks_ties_to_strict(tmp_path, monkeypatch):
+    from forgeai.judge import Judge
+    from forgeai.tournament import run_tournament
+    d = tdef(tmp_path)
+    seen: list = []
+    fake_scores(monkeypatch, {"strict": 0.5, "helpful": 0.8, "concise": 0.6}, seen)
+    res, win = run_tournament(LLM("mock"), tmp_path, d, tcases(), Judge(LLM("mock")), 3, log=lambda m: None)
+    assert res["winner"] == "helpful" and not res["tie"] and win["prompt_variant"] == "helpful"
+    assert win["system_prompt"] == d["prompt_candidates"]["helpful"]["system_prompt"] and d["prompt_variant"] == "strict"  # input untouched
+    assert seen == [["dev"] * 5] * 3                                    # every variant scored on the DEV cases only, never holdout
+    assert [r["variant"] for r in res["table"]] == ["strict", "helpful", "concise"] and res["scored_on"] == "DEV only"
+    assert (tmp_path / "tournament.json").exists()
+    fake_scores(monkeypatch, {"strict": 0.7, "helpful": 0.7, "concise": 0.7})
+    assert run_tournament(LLM("mock"), tmp_path, d, tcases(), Judge(LLM("mock")), 3, log=lambda m: None)[0]["winner"] == "strict"
+    fake_scores(monkeypatch, {"strict": 0.4, "helpful": 0.7, "concise": 0.7})                       # tie between the other two
+    res, _ = run_tournament(LLM("mock"), tmp_path, d, tcases(), Judge(LLM("mock")), 3, log=lambda m: None)
+    assert res["winner"] == "helpful" and res["tie"] and res["tied_variants"] == ["helpful", "concise"]
+    fake_scores(monkeypatch, {"strict": 0.4, "helpful": 0.7, "concise": 0.9})                       # --candidates 2 never looks at concise
+    assert run_tournament(LLM("mock"), tmp_path, d, tcases(), Judge(LLM("mock")), 2, log=lambda m: None)[0]["winner"] == "helpful"
+
+
+def test_the_tournament_winner_becomes_the_baseline_and_is_reported(tmp_path, monkeypatch):
+    fake_scores(monkeypatch, {"strict": 0.2, "helpful": 0.9, "concise": 0.3})
+    sc = make(tmp_path).execute()
+    run = tmp_path / "run"
+    v0 = json.loads((run / "agent_v0.json").read_text())
+    assert v0["prompt_variant"] == "helpful" and v0["system_prompt"] == v0["prompt_candidates"]["helpful"]["system_prompt"]
+    assert json.loads((run / "agent.json").read_text())["prompt_variant"] in {"helpful"}
+    tn = sc["tournament"]
+    assert tn["ran"] and tn["winner"] == "helpful" and [r["variant"] for r in tn["table"]] == ["strict", "helpful", "concise"]
+    md = (run / "report.md").read_text()
+    assert "### Prompt tournament" in md and "| helpful |" in md and "**yes**" in md and "holdout untouched" in md
+    assert sc["stages"]["prompt_tournament"]["status"] == "ok" and sc["final"]
+
+
+def test_candidates_1_skips_the_tournament(tmp_path):
+    sc = make(tmp_path, candidates=1).execute()
+    assert sc["stages"]["prompt_tournament"]["status"].startswith("skipped") and sc["tournament"]["ran"] is False
+    assert not (tmp_path / "run" / "tournament.json").exists() and sc["final"]
+    assert json.loads((tmp_path / "run" / "agent_v0.json").read_text())["prompt_variant"] == "strict"
+
+
+def test_a_failing_tournament_keeps_the_default_prompt_and_the_run_continues(tmp_path, monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("tournament exploded")
+    monkeypatch.setattr(factory_mod, "run_tournament", boom)
+    sc = make(tmp_path).execute()
+    assert [e["stage"] for e in sc["errors"]] == ["prompt_tournament"] and sc["final"]
+    assert json.loads((tmp_path / "run" / "agent_v0.json").read_text())["prompt_variant"] == "strict"
+    assert "Prompt tournament: not run" in (tmp_path / "run" / "report.md").read_text()
+
+
+# ---- provenance ----------------------------------------------------------------------------------------------------------
+def _git(repo, *a):
+    return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, check=True).stdout.strip()
+
+
+@pytest.fixture
+def tmp_repo(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-q")
+    _git(repo, "config", "user.email", "t@example.com")
+    _git(repo, "config", "user.name", "t")
+    (repo / "a.py").write_text("x = 1\n")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "init")
+    return repo
+
+
+def test_provenance_reports_commit_and_ignores_the_runs_folder(tmp_repo):
+    from forgeai.factory import provenance
+    p = provenance(tmp_repo)
+    assert p["git_commit"] == _git(tmp_repo, "rev-parse", "HEAD") and len(p["git_commit"]) == 40 and p["git_dirty"] is False
+    assert p["timestamp"].count("-") >= 2 and p["forgeai_version"]
+    (tmp_repo / "runs" / "hr").mkdir(parents=True)
+    (tmp_repo / "runs" / "hr" / "report.md").write_text("a run's own artifacts")
+    assert provenance(tmp_repo)["git_dirty"] is False                     # a run's artifacts must not make the tree "dirty"
+    (tmp_repo / "a.py").write_text("x = 2\n")
+    assert provenance(tmp_repo)["git_dirty"] is True                      # changed code does
+    _git(tmp_repo, "checkout", "--", "a.py")
+    (tmp_repo / "new_module.py").write_text("y = 1\n")
+    assert provenance(tmp_repo)["git_dirty"] is True                      # so does an untracked source file
+
+
+def test_provenance_outside_git_is_unknown(tmp_path):
+    from forgeai.factory import provenance
+    p = provenance(tmp_path)
+    assert p["git_commit"] == "unknown" and p["git_dirty"] is None
+
+
+def test_scorecard_report_log_and_file_carry_the_commit_and_model(e2e):
+    from forgeai.factory import provenance
+    run, sc, f = e2e
+    head = provenance()["git_commit"]
+    assert sc["run"]["git_commit"] == head and sc["run"]["backend"] == "mock" and sc["run"]["created"][:4].isdigit()
+    md = (run / "report.md").read_text()
+    assert f"git `{head[:10]}`" in md and "Backend `mock`" in md
+    assert (run / "run.log").read_text().splitlines()[0].find(head[:10]) != -1
+    hist = json.loads((run / "provenance.json").read_text())
+    assert len(hist) == 1 and hist[0]["git_commit"] == head and hist[0]["resumed"] is False
+
+
+def test_report_flags_dirty_unknown_and_mixed_code_versions(e2e):
+    _, sc, _ = e2e
+    s = copy.deepcopy(sc)
+    s["run"].update(git_dirty=True)
+    assert "produced from uncommitted code" in render_report(s) and "with uncommitted changes" in render_report(s)
+    s["run"].update(git_dirty=False, git_commit="unknown")
+    assert "code version is **unknown**" in render_report(s)
+    s["run"].update(git_commit="a" * 40, code_commits_seen=["a" * 40, "b" * 40])
+    assert "resumed across different code versions" in render_report(s)
+
+
+def test_resuming_on_different_code_is_recorded(tmp_path, monkeypatch):
+    base = factory_mod.provenance()
+    monkeypatch.setattr(factory_mod, "provenance", lambda *a, **k: {**base, "git_commit": "1" * 40})
+    make(tmp_path).execute()
+    monkeypatch.setattr(factory_mod, "provenance", lambda *a, **k: {**base, "git_commit": "2" * 40})
+    sc = make(tmp_path, resume=True).execute()
+    assert sc["run"]["code_commits_seen"] == ["1" * 40, "2" * 40] and sc["run"]["git_commit"] == "2" * 40
+    assert "resumed across different code versions" in (tmp_path / "run" / "report.md").read_text()
+    assert [h["resumed"] for h in json.loads((tmp_path / "run" / "provenance.json").read_text())] == [False, True]

@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 # Regenerate the three demo runs.  Usage:
 #
+#   scripts/run_demos.sh quick                 # ONLY the rehearsal demo: time a real run before committing to all three
 #   scripts/run_demos.sh                       # Ollama (default), model qwen2.5:3b  -> runs/<demo>
 #   BACKEND=openai scripts/run_demos.sh        # OpenAI-compatible endpoint (Groq by default) -> runs/<demo>
 #   BACKEND=mock   scripts/run_demos.sh        # offline SMOKE test only (not model quality) -> runs/_smoke_mock/<demo>
 #
 # Environment:
 #   MODEL        model name (ollama: qwen2.5:3b; openai: llama-3.1-8b-instant)
-#   DEMOS        space-separated subset, default "hr procurement rehearsal_it"
+#   DEMOS        space-separated subset, default "hr procurement rehearsal_it" ("quick" = "rehearsal_it")
 #   OUT_ROOT     where runs go (default: runs, or runs/_smoke_mock for the mock backend)
-#   FORGE_ARGS   extra arguments for `forgeai build`, e.g. "--max-iters 3 --budget-tokens 400000"
+#   FORGE_ARGS   arguments for `forgeai build`; default "--max-iters 3 --candidates 3" (set explicitly on purpose:
+#                3 critic iterations, 3 prompt variants scored on DEV).  Override to change, e.g.
+#                FORGE_ARGS="--max-iters 3 --candidates 3 --budget-tokens 600000"
 #   OLLAMA_HOST  default http://localhost:11434;  OPENAI_API_KEY / GROQ_API_KEY and OPENAI_BASE_URL for BACKEND=openai
 #
 # Each demo runs --unattended --resume: nothing ever waits for input, and a crashed run continues where it stopped.
@@ -21,7 +24,12 @@ cd "$(dirname "$0")/.."
 BACKEND="${BACKEND:-ollama}"
 PY="${PYTHON:-python}"
 DEMOS="${DEMOS:-hr procurement rehearsal_it}"
-FORGE_ARGS="${FORGE_ARGS:-}"
+FORGE_ARGS="${FORGE_ARGS---max-iters 3 --candidates 3}"
+case "${1:-}" in
+  quick) DEMOS="rehearsal_it" ;;
+  ""|all) ;;
+  *) echo "unknown option '$1' (use: quick | all)" >&2; exit 2 ;;
+esac
 
 case "$BACKEND" in
   ollama) MODEL="${MODEL:-qwen2.5:3b}"; OUT_ROOT="${OUT_ROOT:-runs}" ;;

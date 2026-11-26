@@ -40,7 +40,8 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--unattended", action="store_true",
                    help="never read stdin: unanswered questions take their default (answers from --answers are still used)")
     b.add_argument("--checkpoint", action="store_true", help="pause so you can edit requirements.json (ignored if --unattended)")
-    b.add_argument("--candidates", type=int, default=1, help="prompt candidates for the tournament (stretch goal)")
+    b.add_argument("--candidates", type=int, default=3,
+                   help="prompt variants scored on DEV before the loop (strict/helpful/concise, first N); 1 = no tournament")
     b.add_argument("--max-iters", type=int, default=3)
     b.add_argument("--budget-tokens", type=int, default=None, help="stop optimising when tokens run out")
     b.add_argument("--budget-seconds", type=float, default=None)

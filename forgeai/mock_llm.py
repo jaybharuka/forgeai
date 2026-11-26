@@ -351,3 +351,21 @@ def _mock_rule(category: str):
 
 for _cat in _MOCK_RULES:
     HANDLERS[f"critic.rule.{_cat}"] = _mock_rule(_cat)
+
+
+@handler("evalgen.answerable_second")
+def _m_eg_second(messages: list[dict]) -> str:
+    """A second question on the same passage about a DIFFERENT figure than the existing one (or none, if there isn't one)."""
+    t = next(m["content"] for m in messages if m["role"] == "user")  # the ORIGINAL prompt (the last message may be retry feedback)
+    from .docs import numbers_in
+
+    prev = set(numbers_in(re.search(r"(?m)^EXISTING KEY FACTS[^:]*:[ \t]*(.*)$", t).group(1)))
+    passage = section(t, "PASSAGE")
+    for sent in re.split(r"(?<=[.!?])\s+|\n+", passage):
+        sent = re.sub(r"^\d+(?:\.\d+)+\.?\s*", "", sent.strip())
+        nums = set(numbers_in(sent))
+        m = _FIG.search(sent)
+        if m and nums and not (nums & prev) and len(sent.split()) >= 5 and " > " not in sent and "|" not in sent:
+            topic = " ".join(sent[: m.start()].split()[-6:]).strip(" ,:;").lower() or "this"
+            return json.dumps({"question": f"What is the rule concerning {topic}?", "key_facts": [m.group(1).strip().rstrip(".,;")]})
+    return json.dumps({"question": "", "key_facts": []})
