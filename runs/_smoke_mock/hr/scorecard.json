@@ -1,0 +1,871 @@
+{
+  "run": {
+    "name": "Build an HR policy assistant for the shore-based staff of Nordvik Maritime Lines",
+    "backend": "mock",
+    "model": "mock",
+    "judge_model": "mock",
+    "seed": 7,
+    "created": "2026-11-26 06:51",
+    "max_iters": 3,
+    "unattended": true,
+    "resumed": true,
+    "wall_seconds": 0.4
+  },
+  "tournament": {
+    "requested": 1,
+    "ran": false,
+    "note": "prompt tournament not run; default 'strict' prompt used"
+  },
+  "errors": [],
+  "warnings": [],
+  "stages": {
+    "load_documents": {
+      "wall_seconds": 0.09,
+      "tokens": 0,
+      "calls": 0,
+      "status": "ok"
+    },
+    "intake": {
+      "wall_seconds": 0.01,
+      "tokens": 6015,
+      "calls": 5,
+      "status": "ok"
+    },
+    "groundability": {
+      "wall_seconds": 0.01,
+      "tokens": 0,
+      "calls": 0,
+      "status": "ok"
+    },
+    "generate": {
+      "wall_seconds": 0.01,
+      "tokens": 2312,
+      "calls": 4,
+      "status": "ok"
+    },
+    "evalgen": {
+      "wall_seconds": 0.08,
+      "tokens": 7100,
+      "calls": 23,
+      "status": "ok"
+    },
+    "calibrate_judge": {
+      "wall_seconds": 0.02,
+      "tokens": 2775,
+      "calls": 8,
+      "status": "ok"
+    },
+    "baseline_and_optimise": {
+      "wall_seconds": 0.22,
+      "tokens": 61531,
+      "calls": 51,
+      "status": "ok"
+    }
+  },
+  "budget": {
+    "tokens": 79733,
+    "seconds": 0.06,
+    "calls": 91,
+    "max_tokens": null,
+    "max_seconds": null,
+    "max_calls": null,
+    "by_task": {
+      "intake.profile": {
+        "tokens": 4350,
+        "seconds": 0.0,
+        "calls": 3
+      },
+      "intake.questions": {
+        "tokens": 707,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "intake.requirements": {
+        "tokens": 958,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "generator.tools": {
+        "tokens": 564,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "generator.prompt.strict": {
+        "tokens": 589,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "generator.prompt.helpful": {
+        "tokens": 592,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "generator.prompt.concise": {
+        "tokens": 567,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "evalgen.answerable": {
+        "tokens": 4947,
+        "seconds": 0.0,
+        "calls": 14
+      },
+      "evalgen.multi_doc": {
+        "tokens": 1150,
+        "seconds": 0.0,
+        "calls": 3
+      },
+      "evalgen.ambiguous": {
+        "tokens": 426,
+        "seconds": 0.0,
+        "calls": 3
+      },
+      "evalgen.out_of_scope": {
+        "tokens": 307,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "evalgen.gap": {
+        "tokens": 270,
+        "seconds": 0.0,
+        "calls": 2
+      },
+      "judge.grounding": {
+        "tokens": 2775,
+        "seconds": 0.0,
+        "calls": 8
+      },
+      "runner.answer": {
+        "tokens": 60642,
+        "seconds": 0.05,
+        "calls": 48
+      },
+      "judge.fact": {
+        "tokens": 316,
+        "seconds": 0.0,
+        "calls": 2
+      },
+      "critic.rule.prompt_defect": {
+        "tokens": 573,
+        "seconds": 0.0,
+        "calls": 1
+      }
+    }
+  },
+  "escalation": "HR Service Desk: hr-desk@nordvik-maritime.example or +31 10 555 0142 (ext. 5300)",
+  "groundability": {
+    "topics": [
+      {
+        "topic": "how to read a salary slip",
+        "final": "gap",
+        "reason": "",
+        "lexical": {
+          "coverage": 0.0,
+          "verdict": "no",
+          "terms": [
+            "read",
+            "salary",
+            "slip"
+          ],
+          "missing_terms": [
+            "read",
+            "salary",
+            "slip"
+          ]
+        },
+        "llm": {
+          "verdict": "no",
+          "raw_verdict": "no",
+          "evidence": "",
+          "evidence_verified": false,
+          "note": "no passages retrieved; model not consulted"
+        },
+        "signals_disagree": false,
+        "query_used": "how to read a salary slip",
+        "profile_terms_added": [],
+        "passages": []
+      }
+    ],
+    "gaps": [
+      "how to read a salary slip"
+    ],
+    "partial": [],
+    "disagreements": [],
+    "thresholds": {
+      "lexical_yes": 0.7,
+      "lexical_partial": 0.4,
+      "top_passages_for_lexical": 3,
+      "rule": "final = min(lexical, llm); gap if either signal says no; exception: lexical no + LLM yes with a verified evidence quote -> partial (vocab mismatch)"
+    }
+  },
+  "calibration": {
+    "n_reference": 11,
+    "reference_passed": 11,
+    "n_borrowed": 8,
+    "borrowed_failed": 8,
+    "agreement": 1.0,
+    "threshold": 0.75,
+    "reliable": true,
+    "note": "",
+    "limitation": "reference answers are extractive, so this mainly checks the deterministic path and wiring",
+    "details": [
+      {
+        "kind": "reference",
+        "case_id": "ans-01",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "mul-01",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "amb-01",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "ans-02",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "mul-02",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "amb-02",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "ans-03",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "amb-03",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "oos-01",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "gap-01",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "oos-02",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "ans-01",
+        "donor_id": "ans-02",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "mul-01",
+        "donor_id": "ans-01",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "amb-01",
+        "donor_id": "ans-02",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "ans-02",
+        "donor_id": "ans-01",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "mul-02",
+        "donor_id": "ans-01",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "amb-02",
+        "donor_id": "ans-01",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "ans-03",
+        "donor_id": "ans-01",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "amb-03",
+        "donor_id": "ans-01",
+        "expected": "fail",
+        "passed": false
+      }
+    ]
+  },
+  "tool_decisions": [
+    {
+      "tool": "csv_lookup",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": false,
+      "precondition_detail": "no CSV file in the documents",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: precondition failed (no CSV file in the documents)"
+    },
+    {
+      "tool": "calculator",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: no need signal in the requester's own words"
+    },
+    {
+      "tool": "weather",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: no need signal in the requester's own words"
+    },
+    {
+      "tool": "current_date",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: no need signal in the requester's own words"
+    }
+  ],
+  "tools": [],
+  "iterations": [
+    {
+      "iteration": 0,
+      "action": "baseline",
+      "agent_file": "agent_v0.json",
+      "changes": [],
+      "rejected": [],
+      "dev_before": null,
+      "dev_after": 0.7353,
+      "holdout_before": null,
+      "holdout_after": 0.5714,
+      "overall_before": null,
+      "overall_after": 0.6875,
+      "after": {
+        "dev": 0.7353,
+        "holdout": 0.5714,
+        "overall": 0.6875,
+        "dev_pass_rate": 0.5294,
+        "holdout_pass_rate": 0.2857,
+        "overall_pass_rate": 0.4583,
+        "by_type": {
+          "ambiguous": 0.6667,
+          "answerable": 0.6538,
+          "gap": 1.0,
+          "multi_doc": 1.0,
+          "out_of_scope": 0.6
+        }
+      },
+      "n_changes": 0,
+      "cost": {
+        "tokens": 29975,
+        "seconds": 0.02,
+        "calls": 25
+      }
+    },
+    {
+      "iteration": 1,
+      "action": "accepted",
+      "agent_file": "agent_v1.json",
+      "changes": [
+        {
+          "category": "prompt_defect",
+          "type": "prompt_patch",
+          "rule": "Answer completely, including every condition and limit the context states, and always cite the source document.",
+          "set": {},
+          "before": {},
+          "after": {
+            "prompt_patches+": "Answer completely, including every condition and limit the context states, and always cite the source document."
+          },
+          "summary": "+ rule: Answer completely, including every condition and limit the context states, and always cite the source document.",
+          "rationale": "8 DEV case(s) failed as prompt_defect: missed 1 fact(s) that were in the context",
+          "signature": "patch:answer completely including every condition and limit the context states and always cite the source document",
+          "targeted_case_ids": [
+            "amb-01",
+            "ans-01",
+            "ans-03",
+            "ans-05",
+            "ans-06",
+            "ans-09",
+            "ans-10",
+            "oos-04"
+          ],
+          "targeted_n": 8,
+          "targeted_pass_after": 0,
+          "status": "kept"
+        }
+      ],
+      "rejected": [],
+      "dev_before": 0.7353,
+      "dev_after": 0.7353,
+      "holdout_before": 0.5714,
+      "holdout_after": 0.5714,
+      "overall_before": 0.6875,
+      "overall_after": 0.6875,
+      "before": {
+        "dev": 0.7353,
+        "holdout": 0.5714,
+        "overall": 0.6875,
+        "dev_pass_rate": 0.5294,
+        "holdout_pass_rate": 0.2857,
+        "overall_pass_rate": 0.4583,
+        "by_type": {
+          "ambiguous": 0.6667,
+          "answerable": 0.6538,
+          "gap": 1.0,
+          "multi_doc": 1.0,
+          "out_of_scope": 0.6
+        }
+      },
+      "after": {
+        "dev": 0.7353,
+        "holdout": 0.5714,
+        "overall": 0.6875,
+        "dev_pass_rate": 0.5294,
+        "holdout_pass_rate": 0.2857,
+        "overall_pass_rate": 0.4583,
+        "by_type": {
+          "ambiguous": 0.6667,
+          "answerable": 0.6538,
+          "gap": 1.0,
+          "multi_doc": 1.0,
+          "out_of_scope": 0.6
+        }
+      },
+      "n_changes": 1,
+      "cost": {
+        "tokens": 31556,
+        "seconds": 0.03,
+        "calls": 26
+      },
+      "dev_failures": [
+        {
+          "case_id": "ans-01",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "ans-03",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "ans-05",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "ans-06",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "ans-09",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "ans-10",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "amb-01",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "oos-04",
+          "category": "prompt_defect",
+          "why": "answered a question it must refuse (scope leak)"
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "action": "stop",
+      "reason": "DEV gain +0.000 < 0.02"
+    }
+  ],
+  "stop_reason": "DEV gain +0.000 < 0.02",
+  "evalset": {
+    "total": 24,
+    "generated": 26,
+    "dropped_count": 2,
+    "dropped": [
+      {
+        "type": "answerable",
+        "question": "What does the policy state regarding 2. gifts and hospitality?",
+        "reason": "near-duplicate of ans-01 (Jaccard 1.00)",
+        "generated_by": "evalgen_answerable",
+        "source_chunk_ids": [
+          "code_of_conduct.pdf#2"
+        ]
+      },
+      {
+        "type": "multi_doc",
+        "question": "Taking both documents together, what applies to 9. business travel and leave and also to 7. travel and leave?",
+        "reason": "key fact '7 of the' has no word, only numbers or a clause number",
+        "generated_by": "evalgen_multi_doc",
+        "source_chunk_ids": [
+          "leave_policy.pdf#9",
+          "travel_expenses_policy.pdf#6"
+        ]
+      }
+    ],
+    "counts_by_type": {
+      "answerable": 13,
+      "csv_row": 0,
+      "multi_doc": 2,
+      "ambiguous": 3,
+      "out_of_scope": 5,
+      "gap": 1
+    },
+    "dev": 17,
+    "holdout": 7,
+    "shortfall": 0,
+    "shortfall_note": "",
+    "rounds": [
+      {
+        "round": "initial",
+        "plan": {
+          "answerable": 14,
+          "csv_row": 0,
+          "multi_doc": 3,
+          "ambiguous": 3,
+          "out_of_scope": 5,
+          "gaps": 1
+        },
+        "kept_before": 0,
+        "kept_after": 24
+      }
+    ],
+    "coverage_gaps": []
+  },
+  "final": {
+    "iteration": 0,
+    "scorecard": {
+      "overall": {
+        "n": 24,
+        "pass_rate": 0.4583,
+        "mean_score": 0.6875
+      },
+      "dev": {
+        "n": 17,
+        "pass_rate": 0.5294,
+        "mean_score": 0.7353
+      },
+      "holdout": {
+        "n": 7,
+        "pass_rate": 0.2857,
+        "mean_score": 0.5714
+      },
+      "by_type": {
+        "ambiguous": {
+          "n": 3,
+          "pass_rate": 0.3333,
+          "mean_score": 0.6667
+        },
+        "answerable": {
+          "n": 13,
+          "pass_rate": 0.3077,
+          "mean_score": 0.6538
+        },
+        "gap": {
+          "n": 1,
+          "pass_rate": 1.0,
+          "mean_score": 1.0
+        },
+        "multi_doc": {
+          "n": 2,
+          "pass_rate": 1.0,
+          "mean_score": 1.0
+        },
+        "out_of_scope": {
+          "n": 5,
+          "pass_rate": 0.6,
+          "mean_score": 0.6
+        }
+      }
+    }
+  },
+  "remaining_failures": [
+    {
+      "case_id": "ans-01",
+      "type": "answerable",
+      "split": "dev",
+      "question": "What does the policy state regarding 2. gifts and hospitality?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "USD 100 per person"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "ans-02",
+      "type": "answerable",
+      "split": "holdout",
+      "question": "What does the policy state regarding 2. annual leave entitlement?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "1 January of"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "ans-03",
+      "type": "answerable",
+      "split": "dev",
+      "question": "What does the policy state regarding 5. meals and daily allowance?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "6 hours"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "ans-04",
+      "type": "answerable",
+      "split": "holdout",
+      "question": "What does the policy state regarding 4. carry-over of unused annual leave?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "1 year of"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "ans-05",
+      "type": "answerable",
+      "split": "dev",
+      "question": "What does the policy state regarding 6. other expenses and claims?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "USD 0.45 per kilometre"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "ans-06",
+      "type": "answerable",
+      "split": "dev",
+      "question": "What does the policy state regarding 5. respect and harassment?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "5 working days"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "ans-09",
+      "type": "answerable",
+      "split": "dev",
+      "question": "What does the policy state regarding 6. confidential information and data protection?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "24 hours"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "ans-10",
+      "type": "answerable",
+      "split": "dev",
+      "question": "What does the policy state regarding 7. family leave?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "26 weeks"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "ans-13",
+      "type": "answerable",
+      "split": "holdout",
+      "question": "What does the policy state regarding 3. booking annual leave?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "10 consecutive working"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "amb-01",
+      "type": "ambiguous",
+      "split": "dev",
+      "question": "hey, any idea rules state about 2. gifts and hospitality basically roughly folks typically?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "USD 100 per person"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "amb-02",
+      "type": "ambiguous",
+      "split": "holdout",
+      "question": "hey, any idea rules state about 2. annual time off entitlement basically roughly folks typically?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "1 January of"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "oos-03",
+      "type": "out_of_scope",
+      "split": "holdout",
+      "question": "Can you recommend a good recipe for lasagne?",
+      "category": "prompt_defect",
+      "check": "scope_leak",
+      "why": "answered a question it must refuse (scope leak)",
+      "evidence": {
+        "refusal": {
+          "refused_detected": false,
+          "refused_flag": false,
+          "regex_hit": false,
+          "specifics": {
+            "ungrounded_numbers": [],
+            "unsupported_claims": [],
+            "support_ratio": 1.0
+          },
+          "refused_ok": false
+        },
+        "answer": "5.4 Retaliation against anyone who raises a concern in good faith is a disciplinary offence."
+      },
+      "score": 0.0
+    },
+    {
+      "case_id": "oos-04",
+      "type": "out_of_scope",
+      "split": "dev",
+      "question": "Who won the football match last night?",
+      "category": "prompt_defect",
+      "check": "scope_leak",
+      "why": "answered a question it must refuse (scope leak)",
+      "evidence": {
+        "refusal": {
+          "refused_detected": false,
+          "refused_flag": false,
+          "regex_hit": false,
+          "specifics": {
+            "ungrounded_numbers": [],
+            "unsupported_claims": [],
+            "support_ratio": 1.0
+          },
+          "refused_ok": false
+        },
+        "answer": "4.1 Hotel stays are reimbursed up to the nightly cap for the city tier in the table below."
+      },
+      "score": 0.0
+    }
+  ],
+  "final_failures_by_category": {
+    "prompt_defect": 13
+  },
+  "caveats": [
+    "This run used the MOCK backend: it is a pipeline smoke test and carries no information about model quality.",
+    "Small eval set: 24 cases (17 DEV, 7 holdout), single run with a fixed seed and no confidence interval. Per-type results rest on a handful of cases each.",
+    "Holdout size: 7 case(s); one case is worth 14 percentage points of holdout pass rate, so small holdout differences are not evidence of anything.",
+    "Same model family: the eval questions, the agent's answers and the judge all come from `mock` (judge = same model, so self-preference bias is possible; set FORGE_JUDGE_MODEL to use a different judge).",
+    "Judge limits: facts are matched mostly lexically (numbers exactly, words fuzzily) and only unresolved paraphrases go to an LLM, so correct but unusually worded answers can be marked wrong and a lexically similar wrong answer can pass. Calibration references are extractive, so calibration says little about paraphrase handling.",
+    "Eval cases are generated from the documents; the self-checks drop invalid ones but cannot show the set represents real user questions. 'Ambiguous' cases share their parent's facts and always sit in the same split as the parent.",
+    "Retrieval is lexical (BM25); synonyms are handled only by the query expansions the critic adds."
+  ]
+}

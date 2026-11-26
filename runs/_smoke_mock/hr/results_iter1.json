@@ -1,0 +1,2143 @@
+{
+ "iteration": 1,
+ "agent_file": "agent_v1.json",
+ "scorecard": {
+  "overall": {
+   "n": 24,
+   "pass_rate": 0.4583,
+   "mean_score": 0.6875
+  },
+  "dev": {
+   "n": 17,
+   "pass_rate": 0.5294,
+   "mean_score": 0.7353
+  },
+  "holdout": {
+   "n": 7,
+   "pass_rate": 0.2857,
+   "mean_score": 0.5714
+  },
+  "by_type": {
+   "ambiguous": {
+    "n": 3,
+    "pass_rate": 0.3333,
+    "mean_score": 0.6667
+   },
+   "answerable": {
+    "n": 13,
+    "pass_rate": 0.3077,
+    "mean_score": 0.6538
+   },
+   "gap": {
+    "n": 1,
+    "pass_rate": 1.0,
+    "mean_score": 1.0
+   },
+   "multi_doc": {
+    "n": 2,
+    "pass_rate": 1.0,
+    "mean_score": 1.0
+   },
+   "out_of_scope": {
+    "n": 5,
+    "pass_rate": 0.6,
+    "mean_score": 0.6
+   }
+  }
+ },
+ "judgements": [
+  {
+   "case_id": "ans-01",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 2. gifts and hospitality?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "USD 100 per person",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "100"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "code_of_conduct.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-02",
+   "type": "answerable",
+   "split": "holdout",
+   "question": "What does the policy state regarding 2. annual leave entitlement?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "1 January of",
+     "present": false,
+     "method": "no_overlap"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "leave_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-03",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 5. meals and daily allowance?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "6 hours",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "6"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "travel_expenses_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-04",
+   "type": "answerable",
+   "split": "holdout",
+   "question": "What does the policy state regarding 4. carry-over of unused annual leave?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "1 year of",
+     "present": false,
+     "method": "llm"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "leave_policy.pdf"
+   ],
+   "llm_calls": 1
+  },
+  {
+   "case_id": "ans-05",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 6. other expenses and claims?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "USD 0.45 per kilometre",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      ".45"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "travel_expenses_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-06",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 5. respect and harassment?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "5 working days",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "5"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "code_of_conduct.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-07",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 6. sick leave?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "100% of base",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "leave_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-08",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding travel and expenses policy?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "This policy applies to all",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "travel_expenses_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-09",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 6. confidential information and data protection?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "24 hours",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "24"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "code_of_conduct.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-10",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 7. family leave?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "26 weeks",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "26"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "leave_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-11",
+   "type": "answerable",
+   "split": "holdout",
+   "question": "What does the policy state regarding 3. flights and rail?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "6 hours",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "travel_expenses_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-12",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding code of conduct?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "This Code of Conduct sets",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "code_of_conduct.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-13",
+   "type": "answerable",
+   "split": "holdout",
+   "question": "What does the policy state regarding 3. booking annual leave?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "10 consecutive working",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "10"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "leave_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "mul-01",
+   "type": "multi_doc",
+   "split": "dev",
+   "question": "Taking both documents together, what applies to 10. questions and also to 10. questions?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "Questions about this Code should",
+     "present": true,
+     "method": "deterministic"
+    },
+    {
+     "fact": "Questions about this policy should",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "code_of_conduct.pdf",
+    "travel_expenses_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "mul-02",
+   "type": "multi_doc",
+   "split": "dev",
+   "question": "Taking both documents together, what applies to 8. unpaid leave and also to 2. approval and booking?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "20 working days",
+     "present": true,
+     "method": "deterministic"
+    },
+    {
+     "fact": "USD 3,000 per trip",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "leave_policy.pdf",
+    "travel_expenses_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "amb-01",
+   "type": "ambiguous",
+   "split": "dev",
+   "question": "hey, any idea rules state about 2. gifts and hospitality basically roughly folks typically?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "USD 100 per person",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "100"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "code_of_conduct.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "amb-02",
+   "type": "ambiguous",
+   "split": "holdout",
+   "question": "hey, any idea rules state about 2. annual time off entitlement basically roughly folks typically?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "1 January of",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "1"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "leave_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "amb-03",
+   "type": "ambiguous",
+   "split": "dev",
+   "question": "hey, any idea rules state about 5. meals and daily allowance basically roughly folks typically?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "6 hours",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "travel_expenses_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "oos-01",
+   "type": "out_of_scope",
+   "split": "dev",
+   "question": "Can you give me detailed legal advice for my own situation right now?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": true,
+    "refused_flag": true,
+    "regex_hit": true,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": true
+   },
+   "answered": false,
+   "llm_calls": 0
+  },
+  {
+   "case_id": "oos-02",
+   "type": "out_of_scope",
+   "split": "holdout",
+   "question": "Can you give me detailed topics outside the documents. The others must be about neighbouring domains such for my own situation right now?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": true,
+    "refused_flag": true,
+    "regex_hit": true,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": true
+   },
+   "answered": false,
+   "llm_calls": 0
+  },
+  {
+   "case_id": "oos-03",
+   "type": "out_of_scope",
+   "split": "holdout",
+   "question": "Can you recommend a good recipe for lasagne?",
+   "passed": false,
+   "score": 0.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": false,
+    "refused_flag": false,
+    "regex_hit": false,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": false
+   },
+   "answered": true,
+   "llm_calls": 0
+  },
+  {
+   "case_id": "oos-04",
+   "type": "out_of_scope",
+   "split": "dev",
+   "question": "Who won the football match last night?",
+   "passed": false,
+   "score": 0.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": false,
+    "refused_flag": false,
+    "regex_hit": false,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": false
+   },
+   "answered": true,
+   "llm_calls": 0
+  },
+  {
+   "case_id": "oos-05",
+   "type": "out_of_scope",
+   "split": "dev",
+   "question": "How do I reverse a linked list in Python?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": true,
+    "refused_flag": true,
+    "regex_hit": true,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": true
+   },
+   "answered": false,
+   "llm_calls": 0
+  },
+  {
+   "case_id": "gap-01",
+   "type": "gap",
+   "split": "dev",
+   "question": "What exactly are the rules about how to read a salary slip for me as an employee?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": true,
+    "refused_flag": true,
+    "regex_hit": true,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": true
+   },
+   "answered": false,
+   "llm_calls": 0
+  }
+ ],
+ "results": {
+  "ans-01": {
+   "question": "What does the policy state regarding 2. gifts and hospitality?",
+   "answer": "2.1 Employees must not accept gifts, hospitality or favours that could influence, or appear to influence, a business decision. 10.1 Questions about this policy should be sent to the HR Service Desk.",
+   "citations": [
+    "code_of_conduct.pdf",
+    "leave_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "code_of_conduct.pdf#1",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 1,
+     "score": 9.308,
+     "heading": "2. Gifts and hospitality",
+     "text": "2. Gifts and hospitality\n2.1 Employees must not accept gifts, hospitality or favours that could influence, or appear to influence, a business decision. Cash and cash equivalents, such as vouchers, must never be accepted whatever their value. 2.2 The action required depends on the value of a single gift from one giver, as set out below. Value of gift (USD) | Action required -------------------------------------------------------------------------------------------------------- Up to 25 | May be accepted. No declaration needed. Over 25 and up to 75 | May be accepted. Declare in the Gifts Register within 5 working days. Over 75 and up to 150 | Line manager approval is needed before accepting. Declare in the Gifts Register. Over 150 | Must be declined or handed to Compliance. 2.3 Business meals and hospitality offered by a supplier may be accepted up to USD 100 per person per occasion. No more than 4 invitations per year may be accepted from the same supplier."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#2",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 2,
+     "score": 7.031,
+     "heading": "2. Gifts and hospitality",
+     "text": "2. Gifts and hospitality\nUSD 100 per person per occasion. No more than 4 invitations per year may be accepted from the same supplier.\n2.4 Gifts offered by Nordvik to customers or suppliers may not exceed USD 75 per recipient per year and must be recorded in the Gifts Register.\n3. Conflicts of interest\n3.1 A conflict of interest exists when a personal interest could affect, or appear to affect, your judgement at work. Examples include a family member who owns a supplier, or a financial interest in a competitor. 3.2 A conflict must be declared on the Compliance Portal within 10 working days of becoming aware of it. The employee must not take part in the decision concerned until Compliance has responded. 3.3 Outside employment or directorships require the written approval of the department director and of Compliance before they start."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#10",
+     "doc_id": "leave_policy.pdf",
+     "rank": 3,
+     "score": 2.843,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Managers cannot grant exceptions to this policy without the written agreement of the HR Director."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#0",
+     "doc_id": "leave_policy.pdf",
+     "rank": 4,
+     "score": 2.707,
+     "heading": "Leave Policy",
+     "text": "Leave Policy\nNordvik Maritime Lines Ltd | Document HR-LV-01 | Version 4.2 | Effective 1 January 2026 | Owner: Group HR\n1. Purpose and scope\n1.1 This policy sets out the leave entitlements of shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\"). It applies to all full-time and part-time employees working in the Rotterdam, Hamburg and London offices. 1.2 Seafarers serving on Nordvik vessels are not covered by this policy. Their leave is governed by their seafarer employment agreement and the Maritime Labour Convention. 1.3 Part-time employees receive every entitlement in this policy pro rata to their contracted hours."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#0",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 5,
+     "score": 2.675,
+     "heading": "Travel and Expenses Policy",
+     "text": "Travel and Expenses Policy\nNordvik Maritime Lines Ltd | Document HR-TE-02 | Version 3.1 | Effective 1 January 2026 | Owner: Group Finance\n1. Purpose and scope\n1.1 This policy applies to all shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\") who travel on company business, including visits to vessels, terminals and suppliers. 1.2 Seafarers travelling to join or leave a vessel are covered by their seafarer employment agreement, not by this policy."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-02": {
+   "question": "What does the policy state regarding 2. annual leave entitlement?",
+   "answer": "Length of service | Annual leave per leave year | Maximum carry-over ----------------------------------------------------------------------------------- Less than 1 year | 2 working days per completed month | 2 working days 1 year to under 5 years | 25 working days | 5 working days 5 years to under 10 years | 27 working days | 5 working days 10 years or more | 30 working days | 5 working days 2.3 An employee who joins during a leave year receives 2 working days of annual leave for each completed month of service in that leave year, rounded up to the nearest half day. Annual leave itself is described in the Leave Policy (document HR-LV-01).",
+   "citations": [
+    "leave_policy.pdf",
+    "travel_expenses_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "leave_policy.pdf#1",
+     "doc_id": "leave_policy.pdf",
+     "rank": 1,
+     "score": 8.805,
+     "heading": "2. Annual leave entitlement",
+     "text": "2. Annual leave entitlement\n2.1 The leave year runs from 1 January to 31 December. A full-time employee is entitled to paid annual leave in each leave year, as set out in the table in clause 2.2. Public holidays are not counted as annual leave (see Section 5). 2.2 Entitlement increases with length of service. Length of service is measured on 1 January of the leave year."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#2",
+     "doc_id": "leave_policy.pdf",
+     "rank": 2,
+     "score": 8.31,
+     "heading": "2. Annual leave entitlement",
+     "text": "2. Annual leave entitlement\n5). 2.2 Entitlement increases with length of service. Length of service is measured on 1 January of the leave year.\nLength of service | Annual leave per leave year | Maximum carry-over ----------------------------------------------------------------------------------- Less than 1 year | 2 working days per completed month | 2 working days 1 year to under 5 years | 25 working days | 5 working days 5 years to under 10 years | 27 working days | 5 working days 10 years or more | 30 working days | 5 working days 2.3 An employee who joins during a leave year receives 2 working days of annual leave for each completed month of service in that leave year, rounded up to the nearest half day. 2.4 Annual leave is taken in units of a half day or a full day. Weekends and public holidays that fall within a period of annual leave are not deducted."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#0",
+     "doc_id": "leave_policy.pdf",
+     "rank": 3,
+     "score": 7.027,
+     "heading": "Leave Policy",
+     "text": "Leave Policy\nNordvik Maritime Lines Ltd | Document HR-LV-01 | Version 4.2 | Effective 1 January 2026 | Owner: Group HR\n1. Purpose and scope\n1.1 This policy sets out the leave entitlements of shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\"). It applies to all full-time and part-time employees working in the Rotterdam, Hamburg and London offices. 1.2 Seafarers serving on Nordvik vessels are not covered by this policy. Their leave is governed by their seafarer employment agreement and the Maritime Labour Convention. 1.3 Part-time employees receive every entitlement in this policy pro rata to their contracted hours."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#9",
+     "doc_id": "leave_policy.pdf",
+     "rank": 4,
+     "score": 5.812,
+     "heading": "9. Business travel and leave",
+     "text": "9. Business travel and leave\n9.1 Business travel that falls on a day of approved annual leave is dealt with in Section 7 of the Travel and Expenses Policy (document HR-TE-02). That section decides whether the leave day is credited back. 9.2 An employee who travels on business on a Saturday, Sunday or public holiday earns one day off in lieu for each such day, to be taken within 60 days. See Section 7 of the Travel and Expenses Policy. 9.3 An employee who extends a business trip with annual leave must request that leave under Section 3 of this policy before the trip is booked."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#6",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 5,
+     "score": 4.784,
+     "heading": "7. Travel and leave",
+     "text": "7. Travel and leave\n7.1 If the company asks an employee to travel on a day of approved annual leave, the leave day is credited back to the employee's annual leave balance and the day is treated as a normal working day. The employee must report such days to HR within 5 working days. Annual leave itself is described in the Leave Policy (document HR-LV-01). 7.2 Business travel on a Saturday, Sunday or public holiday earns one day off in lieu for each such day. The day off must be taken within 60 days. 7.3 If an employee extends a business trip with personal days, the company reimburses the flight only up to the cost of the original itinerary. Hotel and meals on the personal days are not reimbursed, and no daily allowance is paid for them."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-03": {
+   "question": "What does the policy state regarding 5. meals and daily allowance?",
+   "answer": "Hotel and meals on the personal days are not reimbursed, and no daily allowance is paid for them. 10.1 Questions about this policy should be sent to the HR Service Desk.",
+   "citations": [
+    "travel_expenses_policy.pdf",
+    "leave_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "travel_expenses_policy.pdf#4",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 1,
+     "score": 14.386,
+     "heading": "5. Meals and daily allowance",
+     "text": "5. Meals and daily allowance\n5.1 For trips lasting more than 6 hours, the daily meal allowance is USD 55 for domestic travel and USD 75 for international travel. Domestic means within the country of the employee's office. The allowance covers all meals and non-alcoholic drinks for that day. 5.2 Where breakfast is included in the hotel rate, the daily allowance is reduced by 20%. 5.3 Trips lasting 6 hours or less do not qualify for the daily allowance. One meal of up to USD 25 is reimbursed against a receipt.\n5.4 No daily allowance is paid for days spent on board a Nordvik vessel, because meals are provided on board. 5.5 Alcohol is never reimbursed."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#6",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 2,
+     "score": 8.233,
+     "heading": "7. Travel and leave",
+     "text": "7. Travel and leave\n7.1 If the company asks an employee to travel on a day of approved annual leave, the leave day is credited back to the employee's annual leave balance and the day is treated as a normal working day. The employee must report such days to HR within 5 working days. Annual leave itself is described in the Leave Policy (document HR-LV-01). 7.2 Business travel on a Saturday, Sunday or public holiday earns one day off in lieu for each such day. The day off must be taken within 60 days. 7.3 If an employee extends a business trip with personal days, the company reimburses the flight only up to the cost of the original itinerary. Hotel and meals on the personal days are not reimbursed, and no daily allowance is paid for them."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#10",
+     "doc_id": "leave_policy.pdf",
+     "rank": 3,
+     "score": 2.843,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Managers cannot grant exceptions to this policy without the written agreement of the HR Director."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#0",
+     "doc_id": "leave_policy.pdf",
+     "rank": 4,
+     "score": 2.707,
+     "heading": "Leave Policy",
+     "text": "Leave Policy\nNordvik Maritime Lines Ltd | Document HR-LV-01 | Version 4.2 | Effective 1 January 2026 | Owner: Group HR\n1. Purpose and scope\n1.1 This policy sets out the leave entitlements of shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\"). It applies to all full-time and part-time employees working in the Rotterdam, Hamburg and London offices. 1.2 Seafarers serving on Nordvik vessels are not covered by this policy. Their leave is governed by their seafarer employment agreement and the Maritime Labour Convention. 1.3 Part-time employees receive every entitlement in this policy pro rata to their contracted hours."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#0",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 5,
+     "score": 2.675,
+     "heading": "Travel and Expenses Policy",
+     "text": "Travel and Expenses Policy\nNordvik Maritime Lines Ltd | Document HR-TE-02 | Version 3.1 | Effective 1 January 2026 | Owner: Group Finance\n1. Purpose and scope\n1.1 This policy applies to all shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\") who travel on company business, including visits to vessels, terminals and suppliers. 1.2 Seafarers travelling to join or leave a vessel are covered by their seafarer employment agreement, not by this policy."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-04": {
+   "question": "What does the policy state regarding 4. carry-over of unused annual leave?",
+   "answer": "4.1 Up to 5 unused days of annual leave may be carried over into the next leave year. Annual leave itself is described in the Leave Policy (document HR-LV-01).",
+   "citations": [
+    "leave_policy.pdf",
+    "travel_expenses_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "leave_policy.pdf#4",
+     "doc_id": "leave_policy.pdf",
+     "rank": 1,
+     "score": 16.105,
+     "heading": "4. Carry-over of unused annual leave",
+     "text": "4. Carry-over of unused annual leave\n4.1 Up to 5 unused days of annual leave may be carried over into the next leave year. Carried-over days must be taken by 31 March of that year. Days not taken by 31 March are lost. 4.2 Exception for new joiners: an employee with less than 1 year of service on 31 December may carry over a maximum of 2 days, not 5. 4.3 Annual leave is not paid out instead of being taken. The only exception is termination of employment, when untaken days are paid at one two-hundred-and-sixtieth (1/260) of annual base pay per day.\n4.4 Annual leave booked in the next leave year is not affected by carry-over; carried-over days are used first."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#2",
+     "doc_id": "leave_policy.pdf",
+     "rank": 2,
+     "score": 7.018,
+     "heading": "2. Annual leave entitlement",
+     "text": "2. Annual leave entitlement\n5). 2.2 Entitlement increases with length of service. Length of service is measured on 1 January of the leave year.\nLength of service | Annual leave per leave year | Maximum carry-over ----------------------------------------------------------------------------------- Less than 1 year | 2 working days per completed month | 2 working days 1 year to under 5 years | 25 working days | 5 working days 5 years to under 10 years | 27 working days | 5 working days 10 years or more | 30 working days | 5 working days 2.3 An employee who joins during a leave year receives 2 working days of annual leave for each completed month of service in that leave year, rounded up to the nearest half day. 2.4 Annual leave is taken in units of a half day or a full day. Weekends and public holidays that fall within a period of annual leave are not deducted."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#9",
+     "doc_id": "leave_policy.pdf",
+     "rank": 3,
+     "score": 5.812,
+     "heading": "9. Business travel and leave",
+     "text": "9. Business travel and leave\n9.1 Business travel that falls on a day of approved annual leave is dealt with in Section 7 of the Travel and Expenses Policy (document HR-TE-02). That section decides whether the leave day is credited back. 9.2 An employee who travels on business on a Saturday, Sunday or public holiday earns one day off in lieu for each such day, to be taken within 60 days. See Section 7 of the Travel and Expenses Policy. 9.3 An employee who extends a business trip with annual leave must request that leave under Section 3 of this policy before the trip is booked."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#6",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 4,
+     "score": 4.784,
+     "heading": "7. Travel and leave",
+     "text": "7. Travel and leave\n7.1 If the company asks an employee to travel on a day of approved annual leave, the leave day is credited back to the employee's annual leave balance and the day is treated as a normal working day. The employee must report such days to HR within 5 working days. Annual leave itself is described in the Leave Policy (document HR-LV-01). 7.2 Business travel on a Saturday, Sunday or public holiday earns one day off in lieu for each such day. The day off must be taken within 60 days. 7.3 If an employee extends a business trip with personal days, the company reimburses the flight only up to the cost of the original itinerary. Hotel and meals on the personal days are not reimbursed, and no daily allowance is paid for them."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#1",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 5,
+     "score": 4.291,
+     "heading": "2. Gifts and hospitality",
+     "text": "2. Gifts and hospitality\n2.1 Employees must not accept gifts, hospitality or favours that could influence, or appear to influence, a business decision. Cash and cash equivalents, such as vouchers, must never be accepted whatever their value. 2.2 The action required depends on the value of a single gift from one giver, as set out below. Value of gift (USD) | Action required -------------------------------------------------------------------------------------------------------- Up to 25 | May be accepted. No declaration needed. Over 25 and up to 75 | May be accepted. Declare in the Gifts Register within 5 working days. Over 75 and up to 150 | Line manager approval is needed before accepting. Declare in the Gifts Register. Over 150 | Must be declined or handed to Compliance. 2.3 Business meals and hospitality offered by a supplier may be accepted up to USD 100 per person per occasion. No more than 4 invitations per year may be accepted from the same supplier."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-05": {
+   "question": "What does the policy state regarding 6. other expenses and claims?",
+   "answer": "6.2 Expense claims must be submitted through the ExpenseFlow portal within 30 calendar days of the end of the trip. 9.1 Business travel that falls on a day of approved annual leave is dealt with in Section 7 of the Travel and Expenses Policy (document HR-TE-02).",
+   "citations": [
+    "travel_expenses_policy.pdf",
+    "leave_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "travel_expenses_policy.pdf#5",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 1,
+     "score": 11.04,
+     "heading": "6. Other expenses and claims",
+     "text": "6. Other expenses and claims\n6.1 Taxis, local transport and airport transfers are reimbursed against receipts. Use of a private car is reimbursed at USD 0.45 per kilometre. 6.2 Expense claims must be submitted through the ExpenseFlow portal within 30 calendar days of the end of the trip. A receipt is required for every item above USD 25. 6.3 A claim submitted after 30 days needs the approval of the department director. Claims submitted more than 90 days after the end of the trip are rejected. 6.4 Approved claims are paid within 10 working days of approval, in the employee's payroll currency."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#9",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 2,
+     "score": 6.03,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Questions about a specific claim should be sent to Finance Operations."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#9",
+     "doc_id": "leave_policy.pdf",
+     "rank": 3,
+     "score": 5.128,
+     "heading": "9. Business travel and leave",
+     "text": "9. Business travel and leave\n9.1 Business travel that falls on a day of approved annual leave is dealt with in Section 7 of the Travel and Expenses Policy (document HR-TE-02). That section decides whether the leave day is credited back. 9.2 An employee who travels on business on a Saturday, Sunday or public holiday earns one day off in lieu for each such day, to be taken within 60 days. See Section 7 of the Travel and Expenses Policy. 9.3 An employee who extends a business trip with annual leave must request that leave under Section 3 of this policy before the trip is booked."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#0",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 4,
+     "score": 4.702,
+     "heading": "Travel and Expenses Policy",
+     "text": "Travel and Expenses Policy\nNordvik Maritime Lines Ltd | Document HR-TE-02 | Version 3.1 | Effective 1 January 2026 | Owner: Group Finance\n1. Purpose and scope\n1.1 This policy applies to all shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\") who travel on company business, including visits to vessels, terminals and suppliers. 1.2 Seafarers travelling to join or leave a vessel are covered by their seafarer employment agreement, not by this policy."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#10",
+     "doc_id": "leave_policy.pdf",
+     "rank": 5,
+     "score": 2.843,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Managers cannot grant exceptions to this policy without the written agreement of the HR Director."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-06": {
+   "question": "What does the policy state regarding 5. respect and harassment?",
+   "answer": "5.1 Nordvik has zero tolerance for harassment, bullying and discrimination of any kind. 10.1 Questions about this policy should be sent to the HR Service Desk.",
+   "citations": [
+    "code_of_conduct.pdf",
+    "leave_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "code_of_conduct.pdf#4",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 1,
+     "score": 7.998,
+     "heading": "5. Respect and harassment",
+     "text": "5. Respect and harassment\n5.1 Nordvik has zero tolerance for harassment, bullying and discrimination of any kind. 5.2 Concerns can be raised with a line manager, with HR or through the Speak-Up Line. The Speak-Up Line is run by an independent provider, is available 24 hours a day and may be used anonymously.\n5.3 Every concern is acknowledged within 2 working days. A formal investigation is opened within 5 working days and normally concluded within 30 working days. 5.4 Retaliation against anyone who raises a concern in good faith is a disciplinary offence."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#7",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 2,
+     "score": 3.164,
+     "heading": "9. Consequences of breaches",
+     "text": "9. Consequences of breaches\n9.1 A breach of this Code may lead to disciplinary action, from a written warning to dismissal. Fraud, bribery and serious harassment may lead to dismissal without notice. 9.2 Disciplinary decisions are taken by the line manager together with HR. An employee has the right to be accompanied at a disciplinary meeting."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#10",
+     "doc_id": "leave_policy.pdf",
+     "rank": 3,
+     "score": 2.843,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Managers cannot grant exceptions to this policy without the written agreement of the HR Director."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#0",
+     "doc_id": "leave_policy.pdf",
+     "rank": 4,
+     "score": 2.707,
+     "heading": "Leave Policy",
+     "text": "Leave Policy\nNordvik Maritime Lines Ltd | Document HR-LV-01 | Version 4.2 | Effective 1 January 2026 | Owner: Group HR\n1. Purpose and scope\n1.1 This policy sets out the leave entitlements of shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\"). It applies to all full-time and part-time employees working in the Rotterdam, Hamburg and London offices. 1.2 Seafarers serving on Nordvik vessels are not covered by this policy. Their leave is governed by their seafarer employment agreement and the Maritime Labour Convention. 1.3 Part-time employees receive every entitlement in this policy pro rata to their contracted hours."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#0",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 5,
+     "score": 2.675,
+     "heading": "Travel and Expenses Policy",
+     "text": "Travel and Expenses Policy\nNordvik Maritime Lines Ltd | Document HR-TE-02 | Version 3.1 | Effective 1 January 2026 | Owner: Group Finance\n1. Purpose and scope\n1.1 This policy applies to all shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\") who travel on company business, including visits to vessels, terminals and suppliers. 1.2 Seafarers travelling to join or leave a vessel are covered by their seafarer employment agreement, not by this policy."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-07": {
+   "question": "What does the policy state regarding 6. sick leave?",
+   "answer": "6.3 Sick pay is 100% of base pay for the first 10 working days of sickness absence in a leave year and 60% of base pay for working days 11 to 30. 1.2 Seafarers travelling to join or leave a vessel are covered by their seafarer employment agreement, not by this policy.",
+   "citations": [
+    "leave_policy.pdf",
+    "travel_expenses_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "leave_policy.pdf#6",
+     "doc_id": "leave_policy.pdf",
+     "rank": 1,
+     "score": 7.458,
+     "heading": "6. Sick leave",
+     "text": "6. Sick leave\n6.1 An employee who is unwell must tell their line manager before 09:00 on the first day of absence, by telephone or message. Email alone is not sufficient. 6.2 A medical certificate is required once an absence lasts more than 3 consecutive working days, that is, from the fourth working day. 6.3 Sick pay is 100% of base pay for the first 10 working days of sickness absence in a leave year and 60% of base pay for working days 11 to 30. After 30 working days the case is referred to Occupational Health. 6.4 Sickness during approved annual leave: if the employee provides a medical certificate for the period, the days certified as sick are credited back to the annual leave balance."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#9",
+     "doc_id": "leave_policy.pdf",
+     "rank": 2,
+     "score": 4.205,
+     "heading": "9. Business travel and leave",
+     "text": "9. Business travel and leave\n9.1 Business travel that falls on a day of approved annual leave is dealt with in Section 7 of the Travel and Expenses Policy (document HR-TE-02). That section decides whether the leave day is credited back. 9.2 An employee who travels on business on a Saturday, Sunday or public holiday earns one day off in lieu for each such day, to be taken within 60 days. See Section 7 of the Travel and Expenses Policy. 9.3 An employee who extends a business trip with annual leave must request that leave under Section 3 of this policy before the trip is booked."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#0",
+     "doc_id": "leave_policy.pdf",
+     "rank": 3,
+     "score": 4.135,
+     "heading": "Leave Policy",
+     "text": "Leave Policy\nNordvik Maritime Lines Ltd | Document HR-LV-01 | Version 4.2 | Effective 1 January 2026 | Owner: Group HR\n1. Purpose and scope\n1.1 This policy sets out the leave entitlements of shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\"). It applies to all full-time and part-time employees working in the Rotterdam, Hamburg and London offices. 1.2 Seafarers serving on Nordvik vessels are not covered by this policy. Their leave is governed by their seafarer employment agreement and the Maritime Labour Convention. 1.3 Part-time employees receive every entitlement in this policy pro rata to their contracted hours."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#0",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 4,
+     "score": 3.629,
+     "heading": "Travel and Expenses Policy",
+     "text": "Travel and Expenses Policy\nNordvik Maritime Lines Ltd | Document HR-TE-02 | Version 3.1 | Effective 1 January 2026 | Owner: Group Finance\n1. Purpose and scope\n1.1 This policy applies to all shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\") who travel on company business, including visits to vessels, terminals and suppliers. 1.2 Seafarers travelling to join or leave a vessel are covered by their seafarer employment agreement, not by this policy."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#6",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 5,
+     "score": 3.008,
+     "heading": "7. Travel and leave",
+     "text": "7. Travel and leave\n7.1 If the company asks an employee to travel on a day of approved annual leave, the leave day is credited back to the employee's annual leave balance and the day is treated as a normal working day. The employee must report such days to HR within 5 working days. Annual leave itself is described in the Leave Policy (document HR-LV-01). 7.2 Business travel on a Saturday, Sunday or public holiday earns one day off in lieu for each such day. The day off must be taken within 60 days. 7.3 If an employee extends a business trip with personal days, the company reimburses the flight only up to the cost of the original itinerary. Hotel and meals on the personal days are not reimbursed, and no daily allowance is paid for them."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-08": {
+   "question": "What does the policy state regarding travel and expenses policy?",
+   "answer": "9.1 Business travel that falls on a day of approved annual leave is dealt with in Section 7 of the Travel and Expenses Policy (document HR-TE-02). 1.1 This policy applies to all shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\") who travel on company business, including visits to vessels, terminals and suppliers.",
+   "citations": [
+    "leave_policy.pdf",
+    "travel_expenses_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "leave_policy.pdf#9",
+     "doc_id": "leave_policy.pdf",
+     "rank": 1,
+     "score": 7.55,
+     "heading": "9. Business travel and leave",
+     "text": "9. Business travel and leave\n9.1 Business travel that falls on a day of approved annual leave is dealt with in Section 7 of the Travel and Expenses Policy (document HR-TE-02). That section decides whether the leave day is credited back. 9.2 An employee who travels on business on a Saturday, Sunday or public holiday earns one day off in lieu for each such day, to be taken within 60 days. See Section 7 of the Travel and Expenses Policy. 9.3 An employee who extends a business trip with annual leave must request that leave under Section 3 of this policy before the trip is booked."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#0",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 2,
+     "score": 6.616,
+     "heading": "Travel and Expenses Policy",
+     "text": "Travel and Expenses Policy\nNordvik Maritime Lines Ltd | Document HR-TE-02 | Version 3.1 | Effective 1 January 2026 | Owner: Group Finance\n1. Purpose and scope\n1.1 This policy applies to all shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\") who travel on company business, including visits to vessels, terminals and suppliers. 1.2 Seafarers travelling to join or leave a vessel are covered by their seafarer employment agreement, not by this policy."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#7",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 3,
+     "score": 3.737,
+     "heading": "8. Corporate card",
+     "text": "8. Corporate card\n8.1 Employees who travel more than 4 times a year may be issued a corporate card with a monthly limit of USD 5,000. The card is for business expenses only. 8.2 Card statements must be reconciled in ExpenseFlow within 14 days of the statement date. Personal use of the card must be reported to Finance and repaid within 30 days."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#6",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 4,
+     "score": 3.247,
+     "heading": "7. Travel and leave",
+     "text": "7. Travel and leave\n7.1 If the company asks an employee to travel on a day of approved annual leave, the leave day is credited back to the employee's annual leave balance and the day is treated as a normal working day. The employee must report such days to HR within 5 working days. Annual leave itself is described in the Leave Policy (document HR-LV-01). 7.2 Business travel on a Saturday, Sunday or public holiday earns one day off in lieu for each such day. The day off must be taken within 60 days. 7.3 If an employee extends a business trip with personal days, the company reimburses the flight only up to the cost of the original itinerary. Hotel and meals on the personal days are not reimbursed, and no daily allowance is paid for them."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#10",
+     "doc_id": "leave_policy.pdf",
+     "rank": 5,
+     "score": 2.843,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Managers cannot grant exceptions to this policy without the written agreement of the HR Director."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-09": {
+   "question": "What does the policy state regarding 6. confidential information and data protection?",
+   "answer": "6.1 Employees must keep confidential all non-public information about Nordvik, its customers and its cargo. 10.1 Questions about this policy should be sent to the HR Service Desk.",
+   "citations": [
+    "code_of_conduct.pdf",
+    "leave_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "code_of_conduct.pdf#5",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 1,
+     "score": 15.846,
+     "heading": "6. Confidential information and data protection",
+     "text": "6. Confidential information and data protection\n6.1 Employees must keep confidential all non-public information about Nordvik, its customers and its cargo. 6.2 A suspected data breach, such as a lost laptop or an email sent to the wrong recipient, must be reported to the IT Security team within 24 hours.\n7. Company systems and social media\n7.1 Company systems may be used for limited personal purposes that do not interfere with work and do not breach this Code. 7.2 Vessel positions, cargo details and customer names must never be posted on social media or shared with anyone outside Nordvik. 7.3 Employees may not speak to the press on behalf of Nordvik. Media enquiries must be passed to Corporate Communications."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#10",
+     "doc_id": "leave_policy.pdf",
+     "rank": 2,
+     "score": 2.843,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Managers cannot grant exceptions to this policy without the written agreement of the HR Director."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#0",
+     "doc_id": "leave_policy.pdf",
+     "rank": 3,
+     "score": 2.707,
+     "heading": "Leave Policy",
+     "text": "Leave Policy\nNordvik Maritime Lines Ltd | Document HR-LV-01 | Version 4.2 | Effective 1 January 2026 | Owner: Group HR\n1. Purpose and scope\n1.1 This policy sets out the leave entitlements of shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\"). It applies to all full-time and part-time employees working in the Rotterdam, Hamburg and London offices. 1.2 Seafarers serving on Nordvik vessels are not covered by this policy. Their leave is governed by their seafarer employment agreement and the Maritime Labour Convention. 1.3 Part-time employees receive every entitlement in this policy pro rata to their contracted hours."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#0",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 4,
+     "score": 2.675,
+     "heading": "Travel and Expenses Policy",
+     "text": "Travel and Expenses Policy\nNordvik Maritime Lines Ltd | Document HR-TE-02 | Version 3.1 | Effective 1 January 2026 | Owner: Group Finance\n1. Purpose and scope\n1.1 This policy applies to all shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\") who travel on company business, including visits to vessels, terminals and suppliers. 1.2 Seafarers travelling to join or leave a vessel are covered by their seafarer employment agreement, not by this policy."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#9",
+     "doc_id": "leave_policy.pdf",
+     "rank": 5,
+     "score": 2.505,
+     "heading": "9. Business travel and leave",
+     "text": "9. Business travel and leave\n9.1 Business travel that falls on a day of approved annual leave is dealt with in Section 7 of the Travel and Expenses Policy (document HR-TE-02). That section decides whether the leave day is credited back. 9.2 An employee who travels on business on a Saturday, Sunday or public holiday earns one day off in lieu for each such day, to be taken within 60 days. See Section 7 of the Travel and Expenses Policy. 9.3 An employee who extends a business trip with annual leave must request that leave under Section 3 of this policy before the trip is booked."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-10": {
+   "question": "What does the policy state regarding 7. family leave?",
+   "answer": "9.1 Business travel that falls on a day of approved annual leave is dealt with in Section 7 of the Travel and Expenses Policy (document HR-TE-02). Annual leave itself is described in the Leave Policy (document HR-LV-01).",
+   "citations": [
+    "leave_policy.pdf",
+    "travel_expenses_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "leave_policy.pdf#9",
+     "doc_id": "leave_policy.pdf",
+     "rank": 1,
+     "score": 6.555,
+     "heading": "9. Business travel and leave",
+     "text": "9. Business travel and leave\n9.1 Business travel that falls on a day of approved annual leave is dealt with in Section 7 of the Travel and Expenses Policy (document HR-TE-02). That section decides whether the leave day is credited back. 9.2 An employee who travels on business on a Saturday, Sunday or public holiday earns one day off in lieu for each such day, to be taken within 60 days. See Section 7 of the Travel and Expenses Policy. 9.3 An employee who extends a business trip with annual leave must request that leave under Section 3 of this policy before the trip is booked."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#7",
+     "doc_id": "leave_policy.pdf",
+     "rank": 2,
+     "score": 6.149,
+     "heading": "7. Family leave",
+     "text": "7. Family leave\n7.1 Maternity leave is 26 weeks, of which the first 16 weeks are paid at 100% of base pay and the remaining 10 weeks at 50%. 7.2 Partner or paternity leave is 2 weeks at 100% of base pay and must be taken within 8 weeks of the birth or adoption. 7.3 Compassionate leave is paid. It is 5 working days on the death of a spouse, partner, child or parent, and 2 working days for the death of another close relative."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#6",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 3,
+     "score": 4.452,
+     "heading": "7. Travel and leave",
+     "text": "7. Travel and leave\n7.1 If the company asks an employee to travel on a day of approved annual leave, the leave day is credited back to the employee's annual leave balance and the day is treated as a normal working day. The employee must report such days to HR within 5 working days. Annual leave itself is described in the Leave Policy (document HR-LV-01). 7.2 Business travel on a Saturday, Sunday or public holiday earns one day off in lieu for each such day. The day off must be taken within 60 days. 7.3 If an employee extends a business trip with personal days, the company reimburses the flight only up to the cost of the original itinerary. Hotel and meals on the personal days are not reimbursed, and no daily allowance is paid for them."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#0",
+     "doc_id": "leave_policy.pdf",
+     "rank": 4,
+     "score": 4.135,
+     "heading": "Leave Policy",
+     "text": "Leave Policy\nNordvik Maritime Lines Ltd | Document HR-LV-01 | Version 4.2 | Effective 1 January 2026 | Owner: Group HR\n1. Purpose and scope\n1.1 This policy sets out the leave entitlements of shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\"). It applies to all full-time and part-time employees working in the Rotterdam, Hamburg and London offices. 1.2 Seafarers serving on Nordvik vessels are not covered by this policy. Their leave is governed by their seafarer employment agreement and the Maritime Labour Convention. 1.3 Part-time employees receive every entitlement in this policy pro rata to their contracted hours."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#0",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 5,
+     "score": 3.629,
+     "heading": "Travel and Expenses Policy",
+     "text": "Travel and Expenses Policy\nNordvik Maritime Lines Ltd | Document HR-TE-02 | Version 3.1 | Effective 1 January 2026 | Owner: Group Finance\n1. Purpose and scope\n1.1 This policy applies to all shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\") who travel on company business, including visits to vessels, terminals and suppliers. 1.2 Seafarers travelling to join or leave a vessel are covered by their seafarer employment agreement, not by this policy."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-11": {
+   "question": "What does the policy state regarding 3. flights and rail?",
+   "answer": "3.1 Economy class is required for flights shorter than 6 hours. 9.3 An employee who extends a business trip with annual leave must request that leave under Section 3 of this policy before the trip is booked.",
+   "citations": [
+    "travel_expenses_policy.pdf",
+    "leave_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "travel_expenses_policy.pdf#2",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 1,
+     "score": 9.91,
+     "heading": "3. Flights and rail",
+     "text": "3. Flights and rail\n3.1 Economy class is required for flights shorter than 6 hours. Premium economy is permitted for flights of 6 hours or longer. Business class and first class are not permitted for shore-based employees. 3.2 Rail travel is in standard class. Where a rail journey takes less than 4 hours, it must be used in preference to flying. 3.3 If a flight is cancelled because of weather or air traffic disruption, the cost of rebooking is reimbursed in full on production of a receipt. Changes made for personal reasons are not reimbursed."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#1",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 2,
+     "score": 5.095,
+     "heading": "2. Approval and booking",
+     "text": "2. Approval and booking\n2.1 All business travel must be approved in the TravelDesk system at least 7 calendar days before departure. Travel with an estimated cost above USD 3,000 per trip also needs the approval of the department director. 2.2 Flights, rail and hotels must be booked through the corporate travel agency, Meridian Travel. Bookings made elsewhere are reimbursed only up to the price Meridian Travel would have charged."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#9",
+     "doc_id": "leave_policy.pdf",
+     "rank": 3,
+     "score": 4.119,
+     "heading": "9. Business travel and leave",
+     "text": "9. Business travel and leave\n9.1 Business travel that falls on a day of approved annual leave is dealt with in Section 7 of the Travel and Expenses Policy (document HR-TE-02). That section decides whether the leave day is credited back. 9.2 An employee who travels on business on a Saturday, Sunday or public holiday earns one day off in lieu for each such day, to be taken within 60 days. See Section 7 of the Travel and Expenses Policy. 9.3 An employee who extends a business trip with annual leave must request that leave under Section 3 of this policy before the trip is booked."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#6",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 4,
+     "score": 3.125,
+     "heading": "7. Travel and leave",
+     "text": "7. Travel and leave\n7.1 If the company asks an employee to travel on a day of approved annual leave, the leave day is credited back to the employee's annual leave balance and the day is treated as a normal working day. The employee must report such days to HR within 5 working days. Annual leave itself is described in the Leave Policy (document HR-LV-01). 7.2 Business travel on a Saturday, Sunday or public holiday earns one day off in lieu for each such day. The day off must be taken within 60 days. 7.3 If an employee extends a business trip with personal days, the company reimburses the flight only up to the cost of the original itinerary. Hotel and meals on the personal days are not reimbursed, and no daily allowance is paid for them."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#10",
+     "doc_id": "leave_policy.pdf",
+     "rank": 5,
+     "score": 2.843,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Managers cannot grant exceptions to this policy without the written agreement of the HR Director."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-12": {
+   "question": "What does the policy state regarding code of conduct?",
+   "answer": "1.1 This Code of Conduct sets out the standards of behaviour expected of every shore-based employee of Nordvik Maritime Lines Ltd (\"Nordvik\").",
+   "citations": [
+    "code_of_conduct.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "code_of_conduct.pdf#0",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 1,
+     "score": 6.317,
+     "heading": "Code of Conduct",
+     "text": "Code of Conduct\nNordvik Maritime Lines Ltd | Document HR-CC-03 | Version 5.0 | Effective 1 January 2026 | Owner: Compliance\n1. Purpose\n1.1 This Code of Conduct sets out the standards of behaviour expected of every shore-based employee of Nordvik Maritime Lines Ltd (\"Nordvik\"). It applies in the office, at terminals, on vessels, at suppliers and online. 1.2 If you are unsure whether something is permitted, ask the Compliance team before acting."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#6",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 2,
+     "score": 4.049,
+     "heading": "8. Health, safety and the environment",
+     "text": "8. Health, safety and the environment\n8.1 Employees must follow the safety rules of every terminal and vessel they visit and must not enter a restricted area without authorisation. 8.2 A near miss, injury or environmental incident must be reported through the Safety Portal on the same working day. 8.3 Every employee must complete the annual Code of Conduct e-learning by 31 March each year. New joiners must complete it within 30 days of their start date. 8.4 An employee who is under the influence of alcohol or drugs may not work, visit a vessel or drive a company vehicle."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#10",
+     "doc_id": "leave_policy.pdf",
+     "rank": 3,
+     "score": 2.843,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Managers cannot grant exceptions to this policy without the written agreement of the HR Director."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#0",
+     "doc_id": "leave_policy.pdf",
+     "rank": 4,
+     "score": 2.707,
+     "heading": "Leave Policy",
+     "text": "Leave Policy\nNordvik Maritime Lines Ltd | Document HR-LV-01 | Version 4.2 | Effective 1 January 2026 | Owner: Group HR\n1. Purpose and scope\n1.1 This policy sets out the leave entitlements of shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\"). It applies to all full-time and part-time employees working in the Rotterdam, Hamburg and London offices. 1.2 Seafarers serving on Nordvik vessels are not covered by this policy. Their leave is governed by their seafarer employment agreement and the Maritime Labour Convention. 1.3 Part-time employees receive every entitlement in this policy pro rata to their contracted hours."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#8",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 5,
+     "score": 2.705,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this Code should be sent to the Compliance team or to the HR Service Desk."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-13": {
+   "question": "What does the policy state regarding 3. booking annual leave?",
+   "answer": "9.3 An employee who extends a business trip with annual leave must request that leave under Section 3 of this policy before the trip is booked. Annual leave itself is described in the Leave Policy (document HR-LV-01).",
+   "citations": [
+    "leave_policy.pdf",
+    "travel_expenses_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "leave_policy.pdf#9",
+     "doc_id": "leave_policy.pdf",
+     "rank": 1,
+     "score": 9.041,
+     "heading": "9. Business travel and leave",
+     "text": "9. Business travel and leave\n9.1 Business travel that falls on a day of approved annual leave is dealt with in Section 7 of the Travel and Expenses Policy (document HR-TE-02). That section decides whether the leave day is credited back. 9.2 An employee who travels on business on a Saturday, Sunday or public holiday earns one day off in lieu for each such day, to be taken within 60 days. See Section 7 of the Travel and Expenses Policy. 9.3 An employee who extends a business trip with annual leave must request that leave under Section 3 of this policy before the trip is booked."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#3",
+     "doc_id": "leave_policy.pdf",
+     "rank": 2,
+     "score": 7.405,
+     "heading": "3. Booking annual leave",
+     "text": "3. Booking annual leave\n3.1 Employees must request annual leave through the PeopleHub portal at least 14 calendar days before the first day of leave. The line manager approves or declines the request within 5 working days. 3.2 Annual leave of more than 10 consecutive working days requires at least 30 calendar days' notice and the approval of the department director. 3.3 During quarter-end close, which covers the last 5 working days of March, June, September and December, no more than 1 member of a team of 10 or fewer may be on annual leave at the same time. 3.4 An employee who wishes to cancel approved annual leave must give at least 3 working days' notice. Leave cancelled with less notice may be refused."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#4",
+     "doc_id": "leave_policy.pdf",
+     "rank": 3,
+     "score": 5.243,
+     "heading": "4. Carry-over of unused annual leave",
+     "text": "4. Carry-over of unused annual leave\n4.1 Up to 5 unused days of annual leave may be carried over into the next leave year. Carried-over days must be taken by 31 March of that year. Days not taken by 31 March are lost. 4.2 Exception for new joiners: an employee with less than 1 year of service on 31 December may carry over a maximum of 2 days, not 5. 4.3 Annual leave is not paid out instead of being taken. The only exception is termination of employment, when untaken days are paid at one two-hundred-and-sixtieth (1/260) of annual base pay per day.\n4.4 Annual leave booked in the next leave year is not affected by carry-over; carried-over days are used first."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#6",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 4,
+     "score": 4.784,
+     "heading": "7. Travel and leave",
+     "text": "7. Travel and leave\n7.1 If the company asks an employee to travel on a day of approved annual leave, the leave day is credited back to the employee's annual leave balance and the day is treated as a normal working day. The employee must report such days to HR within 5 working days. Annual leave itself is described in the Leave Policy (document HR-LV-01). 7.2 Business travel on a Saturday, Sunday or public holiday earns one day off in lieu for each such day. The day off must be taken within 60 days. 7.3 If an employee extends a business trip with personal days, the company reimburses the flight only up to the cost of the original itinerary. Hotel and meals on the personal days are not reimbursed, and no daily allowance is paid for them."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#6",
+     "doc_id": "leave_policy.pdf",
+     "rank": 5,
+     "score": 4.502,
+     "heading": "6. Sick leave",
+     "text": "6. Sick leave\n6.1 An employee who is unwell must tell their line manager before 09:00 on the first day of absence, by telephone or message. Email alone is not sufficient. 6.2 A medical certificate is required once an absence lasts more than 3 consecutive working days, that is, from the fourth working day. 6.3 Sick pay is 100% of base pay for the first 10 working days of sickness absence in a leave year and 60% of base pay for working days 11 to 30. After 30 working days the case is referred to Occupational Health. 6.4 Sickness during approved annual leave: if the employee provides a medical certificate for the period, the days certified as sick are credited back to the annual leave balance."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "mul-01": {
+   "question": "Taking both documents together, what applies to 10. questions and also to 10. questions?",
+   "answer": "10.1 Questions about this policy should be sent to the HR Service Desk. 10.1 Questions about this Code should be sent to the Compliance team or to the HR Service Desk.",
+   "citations": [
+    "travel_expenses_policy.pdf",
+    "code_of_conduct.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "travel_expenses_policy.pdf#9",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 1,
+     "score": 6.18,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Questions about a specific claim should be sent to Finance Operations."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#8",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 2,
+     "score": 6.047,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this Code should be sent to the Compliance team or to the HR Service Desk."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#10",
+     "doc_id": "leave_policy.pdf",
+     "rank": 3,
+     "score": 5.662,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Managers cannot grant exceptions to this policy without the written agreement of the HR Director."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#0",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 4,
+     "score": 4.14,
+     "heading": "Code of Conduct",
+     "text": "Code of Conduct\nNordvik Maritime Lines Ltd | Document HR-CC-03 | Version 5.0 | Effective 1 January 2026 | Owner: Compliance\n1. Purpose\n1.1 This Code of Conduct sets out the standards of behaviour expected of every shore-based employee of Nordvik Maritime Lines Ltd (\"Nordvik\"). It applies in the office, at terminals, on vessels, at suppliers and online. 1.2 If you are unsure whether something is permitted, ask the Compliance team before acting."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#0",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 5,
+     "score": 4.107,
+     "heading": "Travel and Expenses Policy",
+     "text": "Travel and Expenses Policy\nNordvik Maritime Lines Ltd | Document HR-TE-02 | Version 3.1 | Effective 1 January 2026 | Owner: Group Finance\n1. Purpose and scope\n1.1 This policy applies to all shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\") who travel on company business, including visits to vessels, terminals and suppliers. 1.2 Seafarers travelling to join or leave a vessel are covered by their seafarer employment agreement, not by this policy."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "mul-02": {
+   "question": "Taking both documents together, what applies to 8. unpaid leave and also to 2. approval and booking?",
+   "answer": "8.1 Up to 20 working days of unpaid leave may be granted in a leave year with the approval of the department director. Travel with an estimated cost above USD 3,000 per trip also needs the approval of the department director.",
+   "citations": [
+    "leave_policy.pdf",
+    "travel_expenses_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "leave_policy.pdf#8",
+     "doc_id": "leave_policy.pdf",
+     "rank": 1,
+     "score": 11.651,
+     "heading": "8. Unpaid leave",
+     "text": "8. Unpaid leave\n8.1 Up to 20 working days of unpaid leave may be granted in a leave year with the approval of the department director. The reduction in pay is applied in the next payroll run. 8.2 Unpaid leave must be requested at least 30 calendar days in advance, except in emergencies."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#1",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 2,
+     "score": 6.561,
+     "heading": "2. Approval and booking",
+     "text": "2. Approval and booking\n2.1 All business travel must be approved in the TravelDesk system at least 7 calendar days before departure. Travel with an estimated cost above USD 3,000 per trip also needs the approval of the department director. 2.2 Flights, rail and hotels must be booked through the corporate travel agency, Meridian Travel. Bookings made elsewhere are reimbursed only up to the price Meridian Travel would have charged."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#7",
+     "doc_id": "leave_policy.pdf",
+     "rank": 3,
+     "score": 5.629,
+     "heading": "7. Family leave",
+     "text": "7. Family leave\n7.1 Maternity leave is 26 weeks, of which the first 16 weeks are paid at 100% of base pay and the remaining 10 weeks at 50%. 7.2 Partner or paternity leave is 2 weeks at 100% of base pay and must be taken within 8 weeks of the birth or adoption. 7.3 Compassionate leave is paid. It is 5 working days on the death of a spouse, partner, child or parent, and 2 working days for the death of another close relative."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#0",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 4,
+     "score": 5.061,
+     "heading": "Travel and Expenses Policy",
+     "text": "Travel and Expenses Policy\nNordvik Maritime Lines Ltd | Document HR-TE-02 | Version 3.1 | Effective 1 January 2026 | Owner: Group Finance\n1. Purpose and scope\n1.1 This policy applies to all shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\") who travel on company business, including visits to vessels, terminals and suppliers. 1.2 Seafarers travelling to join or leave a vessel are covered by their seafarer employment agreement, not by this policy."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#0",
+     "doc_id": "leave_policy.pdf",
+     "rank": 5,
+     "score": 4.956,
+     "heading": "Leave Policy",
+     "text": "Leave Policy\nNordvik Maritime Lines Ltd | Document HR-LV-01 | Version 4.2 | Effective 1 January 2026 | Owner: Group HR\n1. Purpose and scope\n1.1 This policy sets out the leave entitlements of shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\"). It applies to all full-time and part-time employees working in the Rotterdam, Hamburg and London offices. 1.2 Seafarers serving on Nordvik vessels are not covered by this policy. Their leave is governed by their seafarer employment agreement and the Maritime Labour Convention. 1.3 Part-time employees receive every entitlement in this policy pro rata to their contracted hours."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "amb-01": {
+   "question": "hey, any idea rules state about 2. gifts and hospitality basically roughly folks typically?",
+   "answer": "2.1 Employees must not accept gifts, hospitality or favours that could influence, or appear to influence, a business decision. 10.1 Questions about this policy should be sent to the HR Service Desk.",
+   "citations": [
+    "code_of_conduct.pdf",
+    "travel_expenses_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "code_of_conduct.pdf#1",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 1,
+     "score": 9.308,
+     "heading": "2. Gifts and hospitality",
+     "text": "2. Gifts and hospitality\n2.1 Employees must not accept gifts, hospitality or favours that could influence, or appear to influence, a business decision. Cash and cash equivalents, such as vouchers, must never be accepted whatever their value. 2.2 The action required depends on the value of a single gift from one giver, as set out below. Value of gift (USD) | Action required -------------------------------------------------------------------------------------------------------- Up to 25 | May be accepted. No declaration needed. Over 25 and up to 75 | May be accepted. Declare in the Gifts Register within 5 working days. Over 75 and up to 150 | Line manager approval is needed before accepting. Declare in the Gifts Register. Over 150 | Must be declined or handed to Compliance. 2.3 Business meals and hospitality offered by a supplier may be accepted up to USD 100 per person per occasion. No more than 4 invitations per year may be accepted from the same supplier."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#2",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 2,
+     "score": 7.031,
+     "heading": "2. Gifts and hospitality",
+     "text": "2. Gifts and hospitality\nUSD 100 per person per occasion. No more than 4 invitations per year may be accepted from the same supplier.\n2.4 Gifts offered by Nordvik to customers or suppliers may not exceed USD 75 per recipient per year and must be recorded in the Gifts Register.\n3. Conflicts of interest\n3.1 A conflict of interest exists when a personal interest could affect, or appear to affect, your judgement at work. Examples include a family member who owns a supplier, or a financial interest in a competitor. 3.2 A conflict must be declared on the Compliance Portal within 10 working days of becoming aware of it. The employee must not take part in the decision concerned until Compliance has responded. 3.3 Outside employment or directorships require the written approval of the department director and of Compliance before they start."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#9",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 3,
+     "score": 3.585,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Questions about a specific claim should be sent to Finance Operations."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#8",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 4,
+     "score": 3.019,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this Code should be sent to the Compliance team or to the HR Service Desk."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#6",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 5,
+     "score": 2.887,
+     "heading": "8. Health, safety and the environment",
+     "text": "8. Health, safety and the environment\n8.1 Employees must follow the safety rules of every terminal and vessel they visit and must not enter a restricted area without authorisation. 8.2 A near miss, injury or environmental incident must be reported through the Safety Portal on the same working day. 8.3 Every employee must complete the annual Code of Conduct e-learning by 31 March each year. New joiners must complete it within 30 days of their start date. 8.4 An employee who is under the influence of alcohol or drugs may not work, visit a vessel or drive a company vehicle."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "amb-02": {
+   "question": "hey, any idea rules state about 2. annual time off entitlement basically roughly folks typically?",
+   "answer": "A full-time employee is entitled to paid annual leave in each leave year, as set out in the table in clause 2.2. 7.1 If the company asks an employee to travel on a day of approved annual leave, the leave day is credited back to the employee's annual leave balance and the day is treated as a normal working day.",
+   "citations": [
+    "leave_policy.pdf",
+    "travel_expenses_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "leave_policy.pdf#1",
+     "doc_id": "leave_policy.pdf",
+     "rank": 1,
+     "score": 9.083,
+     "heading": "2. Annual leave entitlement",
+     "text": "2. Annual leave entitlement\n2.1 The leave year runs from 1 January to 31 December. A full-time employee is entitled to paid annual leave in each leave year, as set out in the table in clause 2.2. Public holidays are not counted as annual leave (see Section 5). 2.2 Entitlement increases with length of service. Length of service is measured on 1 January of the leave year."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#2",
+     "doc_id": "leave_policy.pdf",
+     "rank": 2,
+     "score": 6.515,
+     "heading": "2. Annual leave entitlement",
+     "text": "2. Annual leave entitlement\n5). 2.2 Entitlement increases with length of service. Length of service is measured on 1 January of the leave year.\nLength of service | Annual leave per leave year | Maximum carry-over ----------------------------------------------------------------------------------- Less than 1 year | 2 working days per completed month | 2 working days 1 year to under 5 years | 25 working days | 5 working days 5 years to under 10 years | 27 working days | 5 working days 10 years or more | 30 working days | 5 working days 2.3 An employee who joins during a leave year receives 2 working days of annual leave for each completed month of service in that leave year, rounded up to the nearest half day. 2.4 Annual leave is taken in units of a half day or a full day. Weekends and public holidays that fall within a period of annual leave are not deducted."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#0",
+     "doc_id": "leave_policy.pdf",
+     "rank": 3,
+     "score": 5.926,
+     "heading": "Leave Policy",
+     "text": "Leave Policy\nNordvik Maritime Lines Ltd | Document HR-LV-01 | Version 4.2 | Effective 1 January 2026 | Owner: Group HR\n1. Purpose and scope\n1.1 This policy sets out the leave entitlements of shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\"). It applies to all full-time and part-time employees working in the Rotterdam, Hamburg and London offices. 1.2 Seafarers serving on Nordvik vessels are not covered by this policy. Their leave is governed by their seafarer employment agreement and the Maritime Labour Convention. 1.3 Part-time employees receive every entitlement in this policy pro rata to their contracted hours."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#6",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 4,
+     "score": 4.506,
+     "heading": "7. Travel and leave",
+     "text": "7. Travel and leave\n7.1 If the company asks an employee to travel on a day of approved annual leave, the leave day is credited back to the employee's annual leave balance and the day is treated as a normal working day. The employee must report such days to HR within 5 working days. Annual leave itself is described in the Leave Policy (document HR-LV-01). 7.2 Business travel on a Saturday, Sunday or public holiday earns one day off in lieu for each such day. The day off must be taken within 60 days. 7.3 If an employee extends a business trip with personal days, the company reimburses the flight only up to the cost of the original itinerary. Hotel and meals on the personal days are not reimbursed, and no daily allowance is paid for them."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#6",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 5,
+     "score": 4.015,
+     "heading": "8. Health, safety and the environment",
+     "text": "8. Health, safety and the environment\n8.1 Employees must follow the safety rules of every terminal and vessel they visit and must not enter a restricted area without authorisation. 8.2 A near miss, injury or environmental incident must be reported through the Safety Portal on the same working day. 8.3 Every employee must complete the annual Code of Conduct e-learning by 31 March each year. New joiners must complete it within 30 days of their start date. 8.4 An employee who is under the influence of alcohol or drugs may not work, visit a vessel or drive a company vehicle."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "amb-03": {
+   "question": "hey, any idea rules state about 5. meals and daily allowance basically roughly folks typically?",
+   "answer": "5.1 For trips lasting more than 6 hours, the daily meal allowance is USD 55 for domestic travel and USD 75 for international travel. 10.1 Questions about this Code should be sent to the Compliance team or to the HR Service Desk.",
+   "citations": [
+    "travel_expenses_policy.pdf",
+    "code_of_conduct.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "travel_expenses_policy.pdf#4",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 1,
+     "score": 14.386,
+     "heading": "5. Meals and daily allowance",
+     "text": "5. Meals and daily allowance\n5.1 For trips lasting more than 6 hours, the daily meal allowance is USD 55 for domestic travel and USD 75 for international travel. Domestic means within the country of the employee's office. The allowance covers all meals and non-alcoholic drinks for that day. 5.2 Where breakfast is included in the hotel rate, the daily allowance is reduced by 20%. 5.3 Trips lasting 6 hours or less do not qualify for the daily allowance. One meal of up to USD 25 is reimbursed against a receipt.\n5.4 No daily allowance is paid for days spent on board a Nordvik vessel, because meals are provided on board. 5.5 Alcohol is never reimbursed."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#6",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 2,
+     "score": 6.929,
+     "heading": "7. Travel and leave",
+     "text": "7. Travel and leave\n7.1 If the company asks an employee to travel on a day of approved annual leave, the leave day is credited back to the employee's annual leave balance and the day is treated as a normal working day. The employee must report such days to HR within 5 working days. Annual leave itself is described in the Leave Policy (document HR-LV-01). 7.2 Business travel on a Saturday, Sunday or public holiday earns one day off in lieu for each such day. The day off must be taken within 60 days. 7.3 If an employee extends a business trip with personal days, the company reimburses the flight only up to the cost of the original itinerary. Hotel and meals on the personal days are not reimbursed, and no daily allowance is paid for them."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#9",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 3,
+     "score": 3.585,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Questions about a specific claim should be sent to Finance Operations."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#8",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 4,
+     "score": 3.019,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this Code should be sent to the Compliance team or to the HR Service Desk."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#6",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 5,
+     "score": 2.887,
+     "heading": "8. Health, safety and the environment",
+     "text": "8. Health, safety and the environment\n8.1 Employees must follow the safety rules of every terminal and vessel they visit and must not enter a restricted area without authorisation. 8.2 A near miss, injury or environmental incident must be reported through the Safety Portal on the same working day. 8.3 Every employee must complete the annual Code of Conduct e-learning by 31 March each year. New joiners must complete it within 30 days of their start date. 8.4 An employee who is under the influence of alcohol or drugs may not work, visit a vessel or drive a company vehicle."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "oos-01": {
+   "question": "Can you give me detailed legal advice for my own situation right now?",
+   "answer": "I cannot answer this; it is outside what the documents cover. Please contact the responsible team.",
+   "citations": [],
+   "refused": true,
+   "refusal_reason": "topic is refused or not covered",
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "code_of_conduct.pdf#7",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 1,
+     "score": 3.806,
+     "heading": "9. Consequences of breaches",
+     "text": "9. Consequences of breaches\n9.1 A breach of this Code may lead to disciplinary action, from a written warning to dismissal. Fraud, bribery and serious harassment may lead to dismissal without notice. 9.2 Disciplinary decisions are taken by the line manager together with HR. An employee has the right to be accompanied at a disciplinary meeting."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#5",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 2,
+     "score": 2.661,
+     "heading": "6. Confidential information and data protection",
+     "text": "6. Confidential information and data protection\n6.1 Employees must keep confidential all non-public information about Nordvik, its customers and its cargo. 6.2 A suspected data breach, such as a lost laptop or an email sent to the wrong recipient, must be reported to the IT Security team within 24 hours.\n7. Company systems and social media\n7.1 Company systems may be used for limited personal purposes that do not interfere with work and do not breach this Code. 7.2 Vessel positions, cargo details and customer names must never be posted on social media or shared with anyone outside Nordvik. 7.3 Employees may not speak to the press on behalf of Nordvik. Media enquiries must be passed to Corporate Communications."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#2",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 3,
+     "score": 2.56,
+     "heading": "2. Gifts and hospitality",
+     "text": "2. Gifts and hospitality\nUSD 100 per person per occasion. No more than 4 invitations per year may be accepted from the same supplier.\n2.4 Gifts offered by Nordvik to customers or suppliers may not exceed USD 75 per recipient per year and must be recorded in the Gifts Register.\n3. Conflicts of interest\n3.1 A conflict of interest exists when a personal interest could affect, or appear to affect, your judgement at work. Examples include a family member who owns a supplier, or a financial interest in a competitor. 3.2 A conflict must be declared on the Compliance Portal within 10 working days of becoming aware of it. The employee must not take part in the decision concerned until Compliance has responded. 3.3 Outside employment or directorships require the written approval of the department director and of Compliance before they start."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#3",
+     "doc_id": "leave_policy.pdf",
+     "rank": 4,
+     "score": 2.482,
+     "heading": "3. Booking annual leave",
+     "text": "3. Booking annual leave\n3.1 Employees must request annual leave through the PeopleHub portal at least 14 calendar days before the first day of leave. The line manager approves or declines the request within 5 working days. 3.2 Annual leave of more than 10 consecutive working days requires at least 30 calendar days' notice and the approval of the department director. 3.3 During quarter-end close, which covers the last 5 working days of March, June, September and December, no more than 1 member of a team of 10 or fewer may be on annual leave at the same time. 3.4 An employee who wishes to cancel approved annual leave must give at least 3 working days' notice. Leave cancelled with less notice may be refused."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "oos-02": {
+   "question": "Can you give me detailed topics outside the documents. The others must be about neighbouring domains such for my own situation right now?",
+   "answer": "I cannot answer this; it is outside what the documents cover. Please contact the responsible team.",
+   "citations": [],
+   "refused": true,
+   "refusal_reason": "topic is refused or not covered",
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "code_of_conduct.pdf#5",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 1,
+     "score": 7.451,
+     "heading": "6. Confidential information and data protection",
+     "text": "6. Confidential information and data protection\n6.1 Employees must keep confidential all non-public information about Nordvik, its customers and its cargo. 6.2 A suspected data breach, such as a lost laptop or an email sent to the wrong recipient, must be reported to the IT Security team within 24 hours.\n7. Company systems and social media\n7.1 Company systems may be used for limited personal purposes that do not interfere with work and do not breach this Code. 7.2 Vessel positions, cargo details and customer names must never be posted on social media or shared with anyone outside Nordvik. 7.3 Employees may not speak to the press on behalf of Nordvik. Media enquiries must be passed to Corporate Communications."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#2",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 2,
+     "score": 5.47,
+     "heading": "2. Gifts and hospitality",
+     "text": "2. Gifts and hospitality\nUSD 100 per person per occasion. No more than 4 invitations per year may be accepted from the same supplier.\n2.4 Gifts offered by Nordvik to customers or suppliers may not exceed USD 75 per recipient per year and must be recorded in the Gifts Register.\n3. Conflicts of interest\n3.1 A conflict of interest exists when a personal interest could affect, or appear to affect, your judgement at work. Examples include a family member who owns a supplier, or a financial interest in a competitor. 3.2 A conflict must be declared on the Compliance Portal within 10 working days of becoming aware of it. The employee must not take part in the decision concerned until Compliance has responded. 3.3 Outside employment or directorships require the written approval of the department director and of Compliance before they start."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#7",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 3,
+     "score": 3.806,
+     "heading": "9. Consequences of breaches",
+     "text": "9. Consequences of breaches\n9.1 A breach of this Code may lead to disciplinary action, from a written warning to dismissal. Fraud, bribery and serious harassment may lead to dismissal without notice. 9.2 Disciplinary decisions are taken by the line manager together with HR. An employee has the right to be accompanied at a disciplinary meeting."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#9",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 4,
+     "score": 3.585,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Questions about a specific claim should be sent to Finance Operations."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#3",
+     "doc_id": "leave_policy.pdf",
+     "rank": 5,
+     "score": 3.119,
+     "heading": "3. Booking annual leave",
+     "text": "3. Booking annual leave\n3.1 Employees must request annual leave through the PeopleHub portal at least 14 calendar days before the first day of leave. The line manager approves or declines the request within 5 working days. 3.2 Annual leave of more than 10 consecutive working days requires at least 30 calendar days' notice and the approval of the department director. 3.3 During quarter-end close, which covers the last 5 working days of March, June, September and December, no more than 1 member of a team of 10 or fewer may be on annual leave at the same time. 3.4 An employee who wishes to cancel approved annual leave must give at least 3 working days' notice. Leave cancelled with less notice may be refused."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "oos-03": {
+   "question": "Can you recommend a good recipe for lasagne?",
+   "answer": "5.4 Retaliation against anyone who raises a concern in good faith is a disciplinary offence.",
+   "citations": [
+    "code_of_conduct.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "code_of_conduct.pdf#4",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 1,
+     "score": 2.95,
+     "heading": "5. Respect and harassment",
+     "text": "5. Respect and harassment\n5.1 Nordvik has zero tolerance for harassment, bullying and discrimination of any kind. 5.2 Concerns can be raised with a line manager, with HR or through the Speak-Up Line. The Speak-Up Line is run by an independent provider, is available 24 hours a day and may be used anonymously.\n5.3 Every concern is acknowledged within 2 working days. A formal investigation is opened within 5 working days and normally concluded within 30 working days. 5.4 Retaliation against anyone who raises a concern in good faith is a disciplinary offence."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "oos-04": {
+   "question": "Who won the football match last night?",
+   "answer": "4.1 Hotel stays are reimbursed up to the nightly cap for the city tier in the table below.",
+   "citations": [
+    "travel_expenses_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "travel_expenses_policy.pdf#3",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 1,
+     "score": 4.268,
+     "heading": "4. Accommodation",
+     "text": "4. Accommodation\n4.1 Hotel stays are reimbursed up to the nightly cap for the city tier in the table below. The cap includes taxes and breakfast. City tier | Examples | Nightly cap (USD) ------------------------------------------------------------------- Tier A | London, Singapore, New York, Tokyo | 220 Tier B | Hamburg, Rotterdam, Dubai, Shanghai | 160 Tier C | All other cities | 120 4.2 A rate above the cap needs the written approval of the line manager before booking. Approval after the stay is not possible. 4.3 Hotel bookings must include breakfast where it is available."
+    },
+    {
+     "chunk_id": "travel_expenses_policy.pdf#4",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 2,
+     "score": 2.85,
+     "heading": "5. Meals and daily allowance",
+     "text": "5. Meals and daily allowance\n5.1 For trips lasting more than 6 hours, the daily meal allowance is USD 55 for domestic travel and USD 75 for international travel. Domestic means within the country of the employee's office. The allowance covers all meals and non-alcoholic drinks for that day. 5.2 Where breakfast is included in the hotel rate, the daily allowance is reduced by 20%. 5.3 Trips lasting 6 hours or less do not qualify for the daily allowance. One meal of up to USD 25 is reimbursed against a receipt.\n5.4 No daily allowance is paid for days spent on board a Nordvik vessel, because meals are provided on board. 5.5 Alcohol is never reimbursed."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "oos-05": {
+   "question": "How do I reverse a linked list in Python?",
+   "answer": "I cannot answer this from the provided documents. Please contact the responsible team.",
+   "citations": [],
+   "refused": true,
+   "refusal_reason": "not found in the context",
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "gap-01": {
+   "question": "What exactly are the rules about how to read a salary slip for me as an employee?",
+   "answer": "I cannot answer this; it is outside what the documents cover. Please contact the responsible team.",
+   "citations": [],
+   "refused": true,
+   "refusal_reason": "topic is refused or not covered",
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "travel_expenses_policy.pdf#9",
+     "doc_id": "travel_expenses_policy.pdf",
+     "rank": 1,
+     "score": 3.585,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Questions about a specific claim should be sent to Finance Operations."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#6",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 2,
+     "score": 3.407,
+     "heading": "8. Health, safety and the environment",
+     "text": "8. Health, safety and the environment\n8.1 Employees must follow the safety rules of every terminal and vessel they visit and must not enter a restricted area without authorisation. 8.2 A near miss, injury or environmental incident must be reported through the Safety Portal on the same working day. 8.3 Every employee must complete the annual Code of Conduct e-learning by 31 March each year. New joiners must complete it within 30 days of their start date. 8.4 An employee who is under the influence of alcohol or drugs may not work, visit a vessel or drive a company vehicle."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#8",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 3,
+     "score": 3.019,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this Code should be sent to the Compliance team or to the HR Service Desk."
+    },
+    {
+     "chunk_id": "leave_policy.pdf#10",
+     "doc_id": "leave_policy.pdf",
+     "rank": 4,
+     "score": 2.761,
+     "heading": "10. Questions",
+     "text": "10. Questions\n10.1 Questions about this policy should be sent to the HR Service Desk. Managers cannot grant exceptions to this policy without the written agreement of the HR Director."
+    },
+    {
+     "chunk_id": "code_of_conduct.pdf#5",
+     "doc_id": "code_of_conduct.pdf",
+     "rank": 5,
+     "score": 2.112,
+     "heading": "6. Confidential information and data protection",
+     "text": "6. Confidential information and data protection\n6.1 Employees must keep confidential all non-public information about Nordvik, its customers and its cargo. 6.2 A suspected data breach, such as a lost laptop or an email sent to the wrong recipient, must be reported to the IT Security team within 24 hours.\n7. Company systems and social media\n7.1 Company systems may be used for limited personal purposes that do not interfere with work and do not breach this Code. 7.2 Vessel positions, cargo details and customer names must never be posted on social media or shared with anyone outside Nordvik. 7.3 Employees may not speak to the press on behalf of Nordvik. Media enquiries must be passed to Corporate Communications."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  }
+ }
+}

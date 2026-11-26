@@ -1,0 +1,108 @@
+{
+  "topics": [
+    {
+      "topic": "users today's steel market price",
+      "final": "gap",
+      "reason": "",
+      "lexical": {
+        "coverage": 0.4,
+        "verdict": "partial",
+        "terms": [
+          "user",
+          "today",
+          "steel",
+          "market",
+          "pric"
+        ],
+        "missing_terms": [
+          "user",
+          "today",
+          "market"
+        ]
+      },
+      "llm": {
+        "verdict": "no",
+        "raw_verdict": "no",
+        "evidence": "",
+        "evidence_verified": false,
+        "evidence_matched_chunk": null,
+        "evidence_in_top2": false
+      },
+      "signals_disagree": true,
+      "query_used": "users today's steel market price",
+      "profile_terms_added": [],
+      "passages": [
+        {
+          "chunk_id": "catalogue.csv#24",
+          "score": 4.088,
+          "text": "part_no: PU-5031; description: Purifier feed pump (stainless steel); equipment: Fuel oil purifier SS-2000; maker: Sorensen Separators; unit_price_usd: 2590.00; lead_time_days: 38; supplier: Pacific Engine Parts; min_order_qty: 1; stock_status: Made to order"
+        },
+        {
+          "chunk_id": "terms_pacific_engine_parts.pdf#0",
+          "score": 0.481,
+          "text": "Supplier Terms of Sale - Pacific Engine Parts\nPacific Engine Parts Pte Ltd | Document PEP-GT-2026 | For orders placed from 1 January 2026 to 31 March 2027\n1. Scope and prices\n1.1 These General Terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Pacific Engine Parts (\"PEP\"). 1.2 Prices are those in the spares catalogue, in US dollars, exclusive of taxes and i"
+        },
+        {
+          "chunk_id": "terms_baltic_marine_supply.pdf#0",
+          "score": 0.465,
+          "text": "Supplier Terms of Sale - Baltic Marine Supply\nBaltic Marine Supply Sp. z o.o. | Document BMS-TOS-2026 | For orders placed from 1 January 2026 to 31 December 2026\n1. Scope and prices\n1.1 These terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Baltic Marine Supply (\"BMS\"). They prevail over any conflicting terms on the Buyer's purchase order. 1.2 Prices are "
+        }
+      ]
+    },
+    {
+      "topic": "lead time",
+      "final": "supported",
+      "reason": "",
+      "lexical": {
+        "coverage": 1.0,
+        "verdict": "yes",
+        "terms": [
+          "lead",
+          "time"
+        ],
+        "missing_terms": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "raw_verdict": "yes",
+        "evidence": "Table catalogue.csv: 40 rows with columns: part_no, description, equipment, maker, unit_price_usd, lead_time_days, supplier, min_order_qty, stock_status.",
+        "evidence_verified": true,
+        "evidence_matched_chunk": "catalogue.csv#0",
+        "evidence_in_top2": true
+      },
+      "signals_disagree": false,
+      "query_used": "lead time",
+      "profile_terms_added": [],
+      "passages": [
+        {
+          "chunk_id": "catalogue.csv#0",
+          "score": 0.806,
+          "text": "Table catalogue.csv: 40 rows with columns: part_no, description, equipment, maker, unit_price_usd, lead_time_days, supplier, min_order_qty, stock_status."
+        },
+        {
+          "chunk_id": "catalogue.csv#6",
+          "score": 0.696,
+          "text": "part_no: ME-2410; description: Cylinder liner; equipment: Main engine HD-600; maker: Hartwell Diesel; unit_price_usd: 5800.00; lead_time_days: 70; supplier: Pacific Engine Parts; min_order_qty: 1; stock_status: Made to order"
+        },
+        {
+          "chunk_id": "catalogue.csv#25",
+          "score": 0.696,
+          "text": "part_no: BO-6105; description: Burner nozzle; equipment: Auxiliary boiler AB-40; maker: Aalto Marine; unit_price_usd: 188.00; lead_time_days: 8; supplier: Baltic Marine Supply; min_order_qty: 4; stock_status: In stock"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "users today's steel market price"
+  ],
+  "partial": [],
+  "disagreements": [
+    "users today's steel market price"
+  ],
+  "thresholds": {
+    "lexical_yes": 0.7,
+    "lexical_partial": 0.4,
+    "top_passages_for_lexical": 3,
+    "rule": "final = min(lexical, llm); gap if either signal says no; exception: lexical no + LLM yes with a verified evidence quote -> partial (vocab mismatch)"
+  }
+}

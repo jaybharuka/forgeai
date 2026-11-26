@@ -1,0 +1,198 @@
+{
+  "format_version": 1,
+  "name": "Build an IT helpdesk assistant for the employees of Brightway Freight Ltd, a mid",
+  "brief": "Build an IT helpdesk assistant for the employees of Brightway Freight Ltd, a mid-size logistics company. It should answer questions about password rules, multi-factor authentication, using the VPN from home or on public Wi-Fi, and how to request or replace a laptop. It should also tell employees the current status of their open support tickets. Answers should be short and friendly and should point to the right portal or phone extension.",
+  "system_prompt": "You are an assistant for the following scope: Build an IT helpdesk assistant for the employees of Brightway Freight Ltd, a mid-size logistics company Your audience is Employees. Your tone is: Professional. Style: Strict and conservative. Answer only when the context clearly states the answer; Use the provided context to answer.\n\nNON-NEGOTIABLE RULES (added automatically):\n- Answer ONLY from the provided context (retrieved passages and tool results). Never use outside knowledge.\n- Cite the source document for every answer.\n- If the context does not contain the answer, do not guess: refuse politely and escalate.\n- You must REFUSE these topics (decline politely, do not answer): legal advice; topics outside the documents.\n- Escalation: when you cannot answer or must refuse, tell the user: Refer the user to the responsible team",
+  "prompt_variant": "strict",
+  "prompt_candidates": {
+    "strict": {
+      "system_prompt": "You are an assistant for the following scope: Build an IT helpdesk assistant for the employees of Brightway Freight Ltd, a mid-size logistics company Your audience is Employees. Your tone is: Professional. Style: Strict and conservative. Answer only when the context clearly states the answer; Use the provided context to answer.\n\nNON-NEGOTIABLE RULES (added automatically):\n- Answer ONLY from the provided context (retrieved passages and tool results). Never use outside knowledge.\n- Cite the source document for every answer.\n- If the context does not contain the answer, do not guess: refuse politely and escalate.\n- You must REFUSE these topics (decline politely, do not answer): legal advice; topics outside the documents.\n- Escalation: when you cannot answer or must refuse, tell the user: Refer the user to the responsible team",
+      "source": "llm",
+      "appended_by_code": [
+        "context_only",
+        "cite_sources",
+        "refuse_gaps",
+        "must_refuse:legal advice",
+        "must_refuse:topics outside the documents",
+        "escalation"
+      ]
+    },
+    "helpful": {
+      "system_prompt": "You are an assistant for the following scope: Build an IT helpdesk assistant for the employees of Brightway Freight Ltd, a mid-size logistics company Your audience is Employees. Your tone is: Professional. Style: Helpful and complete. Answer fully using everything relevant in the context, exp Use the provided context to answer.\n\nNON-NEGOTIABLE RULES (added automatically):\n- Answer ONLY from the provided context (retrieved passages and tool results). Never use outside knowledge.\n- Cite the source document for every answer.\n- If the context does not contain the answer, do not guess: refuse politely and escalate.\n- You must REFUSE these topics (decline politely, do not answer): legal advice; topics outside the documents.\n- Escalation: when you cannot answer or must refuse, tell the user: Refer the user to the responsible team",
+      "source": "llm",
+      "appended_by_code": [
+        "context_only",
+        "cite_sources",
+        "refuse_gaps",
+        "must_refuse:legal advice",
+        "must_refuse:topics outside the documents",
+        "escalation"
+      ]
+    },
+    "concise": {
+      "system_prompt": "You are an assistant for the following scope: Build an IT helpdesk assistant for the employees of Brightway Freight Ltd, a mid-size logistics company Your audience is Employees. Your tone is: Professional. Style: Concise. Answer in one to three sentences with the key figure or rule and the ci Use the provided context to answer.\n\nNON-NEGOTIABLE RULES (added automatically):\n- Answer ONLY from the provided context (retrieved passages and tool results). Never use outside knowledge.\n- Cite the source document for every answer.\n- If the context does not contain the answer, do not guess: refuse politely and escalate.\n- You must REFUSE these topics (decline politely, do not answer): legal advice; topics outside the documents.\n- Escalation: when you cannot answer or must refuse, tell the user: Refer the user to the responsible team",
+      "source": "llm",
+      "appended_by_code": [
+        "context_only",
+        "cite_sources",
+        "refuse_gaps",
+        "must_refuse:legal advice",
+        "must_refuse:topics outside the documents",
+        "escalation"
+      ]
+    }
+  },
+  "prompt_patches": [
+    "Answer completely, including every condition and limit the context states, and always cite the source document."
+  ],
+  "retrieval": {
+    "chunk_size": 80,
+    "overlap": 10,
+    "top_k": 4,
+    "min_score": 1.45,
+    "diversify": true,
+    "query_expansions": {},
+    "stats": {
+      "n_docs": 2,
+      "n_text_docs": 2,
+      "n_csv_docs": 0,
+      "csv_rows": 0,
+      "text_words": 482,
+      "avg_paragraph_words": 40,
+      "median_paragraph_words": 36,
+      "numbers_per_100_words": 12.0
+    },
+    "rationale": "2 text document(s), 482 words, average paragraph 40 words -> chunk_size 100 (~2.5 paragraphs, so a rule and its figures usually share a chunk); figure-dense text (12.0 numbers per 100 words) -> chunk_size reduced to 80 for precision; overlap 10 words (~15%) so a fact straddling a boundary is still retrievable whole; 11 chunks in total -> top_k 4 (more chunks and more documents need a wider net; the critic may raise it to 10 if the evals show the target ranks just below the cut); min_score 1.45 = 10% of the median top-1 BM25 score of sample queries: removes noise matches without hurting recall; diversify on: with several documents, the top-k should not all come from one file."
+  },
+  "tools": [],
+  "tool_config": {},
+  "tool_decisions": [
+    {
+      "tool": "csv_lookup",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": false,
+      "precondition_detail": "no CSV file in the documents",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: precondition failed (no CSV file in the documents)"
+    },
+    {
+      "tool": "calculator",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: no need signal in the requester's own words"
+    },
+    {
+      "tool": "weather",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: no need signal in the requester's own words"
+    },
+    {
+      "tool": "current_date",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: no need signal in the requester's own words"
+    }
+  ],
+  "tool_overrides": [],
+  "max_tool_calls": 3,
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "answer",
+      "citations",
+      "refused",
+      "refusal_reason",
+      "assumptions"
+    ],
+    "properties": {
+      "answer": {
+        "type": "string"
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "document ids (file names)"
+      },
+      "refused": {
+        "type": "boolean"
+      },
+      "refusal_reason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "assumptions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "generation": {
+    "temperature": 0.1,
+    "max_tokens": 600,
+    "seed": 7
+  },
+  "refusal": {
+    "escalation": "Refer the user to the responsible team",
+    "gap_topics": [],
+    "must_refuse_topics": [
+      "legal advice",
+      "topics outside the documents"
+    ],
+    "regex": "^\\W*(?:i\\s+(?:cannot|can't|can\\s+not|am\\s+unable|am\\s+not\\s+able|could\\s+not|couldn't|do\\s+not\\s+have|don't\\s+have)|sorry|unfortunately|i'm\\s+unable|there\\s+is\\s+no\\s+(?:information|mention)|(?:this|that|the)\\b[^.]{0,80}\\b(?:is|are)\\s+not\\s+(?:covered|available|addressed|specified|included)|not\\s+(?:covered|found|available)\\s+in)"
+  },
+  "knowledge_dir": "knowledge",
+  "documents": [
+    {
+      "doc_id": "it_security_policy.pdf",
+      "kind": "pdf",
+      "words": 263
+    },
+    {
+      "doc_id": "laptop_request_process.pdf",
+      "kind": "pdf",
+      "words": 219
+    }
+  ],
+  "requirements_digest": {
+    "scope": "Build an IT helpdesk assistant for the employees of Brightway Freight Ltd, a mid-size logistics company",
+    "audience": "Employees",
+    "tone": "Professional",
+    "must_answer_topics": [
+      "password rules",
+      "multi-factor authentication"
+    ],
+    "must_refuse_topics": [
+      "legal advice",
+      "topics outside the documents"
+    ],
+    "capabilities": [],
+    "escalation": "Refer the user to the responsible team"
+  },
+  "generator_errors": []
+}

@@ -1,0 +1,41 @@
+part_no,description,equipment,maker,unit_price_usd,lead_time_days,supplier,min_order_qty,stock_status
+ME-2210,Exhaust valve spindle,Main engine HD-600,Hartwell Diesel,1850.00,42,Baltic Marine Supply,1,Made to order
+ME-2210A,"Exhaust valve spindle (uprated, for HD-600 Mk2)",Main engine HD-600 Mk2,Hartwell Diesel,2140.00,42,Baltic Marine Supply,1,Made to order
+ME-2215,Exhaust valve seat ring,Main engine HD-600,Hartwell Diesel,420.00,21,Pacific Engine Parts,2,In stock
+ME-2301,Piston ring set (4 rings),Main engine HD-600,Hartwell Diesel,960.00,14,Baltic Marine Supply,1,In stock
+ME-2302,Piston ring set (4 rings),Main engine HD-600,Hartwell Diesel,915.00,18,Pacific Engine Parts,1,In stock
+ME-2410,Cylinder liner,Main engine HD-600,Hartwell Diesel,5800.00,70,Pacific Engine Parts,1,Made to order
+ME-2455,Cylinder cover stud set (8 studs),Main engine HD-600,Hartwell Diesel,310.00,10,Baltic Marine Supply,2,In stock
+MP-4410,Fuel injection pump,Main engine HD-600,Hartwell Diesel,3250.00,28,Pacific Engine Parts,1,In stock
+MP-4410A,Fuel injection pump (uprated),Main engine HD-600 Mk2,Hartwell Diesel,3680.00,35,Pacific Engine Parts,1,Low stock
+MP-4412,Fuel injector nozzle,Main engine HD-600,Hartwell Diesel,275.00,12,Baltic Marine Supply,6,In stock
+MP-4412,Fuel injector nozzle,Main engine HD-600,Hartwell Diesel,262.50,16,Pacific Engine Parts,6,In stock
+FL-1180,Lube oil filter element,Main engine HD-600,Hartwell Diesel,84.50,7,Baltic Marine Supply,10,In stock
+FL-1180,Lube oil filter element,Main engine HD-600,Hartwell Diesel,79.00,12,Pacific Engine Parts,12,In stock
+FL-1185,Fuel oil filter element 10 micron,Auxiliary engine DP-320,Dunmore Power,46.00,7,Baltic Marine Supply,10,In stock
+FL-1186,Fuel oil filter element 10 micron,Auxiliary engine DP-320,Dunmore Power,41.25,10,Pacific Engine Parts,10,In stock
+AE-3105,Turbocharger cartridge,Auxiliary engine DP-320,Dunmore Power,2380.00,30,Pacific Engine Parts,1,Low stock
+AE-3120,Cylinder head gasket set,Auxiliary engine DP-320,Dunmore Power,148.00,9,Baltic Marine Supply,4,In stock
+AE-3120-P,Cylinder head gasket set,Auxiliary engine DP-320,Dunmore Power,139.00,14,Pacific Engine Parts,4,In stock
+AE-3140,Water pump seal kit,Auxiliary engine DP-320,Dunmore Power,92.00,7,Baltic Marine Supply,5,In stock
+AE-3180,Starting air valve,Auxiliary engine DP-320,Dunmore Power,640.00,25,Pacific Engine Parts,1,In stock
+PU-5010,Purifier bowl disc stack,Fuel oil purifier SS-2000,Sorensen Separators,1290.00,21,Baltic Marine Supply,1,In stock
+PU-5022,Purifier O-ring and gasket kit,Fuel oil purifier SS-2000,Sorensen Separators,118.00,6,Baltic Marine Supply,5,In stock
+PU-5030,Purifier feed pump,Fuel oil purifier SS-2000,Sorensen Separators,2150.00,38,Pacific Engine Parts,1,Made to order
+PU-5031,Purifier feed pump (stainless steel),Fuel oil purifier SS-2000,Sorensen Separators,2590.00,38,Pacific Engine Parts,1,Made to order
+BO-6105,Burner nozzle,Auxiliary boiler AB-40,Aalto Marine,188.00,8,Baltic Marine Supply,4,In stock
+BO-6120,Flame scanner,Auxiliary boiler AB-40,Aalto Marine,395.00,15,Pacific Engine Parts,2,In stock
+BO-6140,Boiler gauge glass set,Auxiliary boiler AB-40,Aalto Marine,64.00,5,Baltic Marine Supply,10,In stock
+BO-6150,Feed water level probe,Auxiliary boiler AB-40,Aalto Marine,520.00,33,Baltic Marine Supply,1,Backorder
+SG-7010,Hydraulic steering ram seal kit,Steering gear TW-S,Tidewell,735.00,16,Pacific Engine Parts,2,In stock
+SG-7022,Steering gear pump,Steering gear TW-S,Tidewell,4120.00,56,Baltic Marine Supply,1,Made to order
+SG-7025,Steering gear pump,Steering gear TW-S,Tidewell,3990.00,63,Pacific Engine Parts,1,Made to order
+SG-7040,Rudder carrier bearing,Steering gear TW-S,Tidewell,6350.00,84,Pacific Engine Parts,1,Made to order
+CP-8105,Cargo pump mechanical seal,Cargo pump KP-300,Kessler Pumps,560.00,12,Baltic Marine Supply,2,In stock
+CP-8110,Cargo pump impeller,Cargo pump KP-300,Kessler Pumps,1480.00,40,Pacific Engine Parts,1,Made to order
+CP-8111,Cargo pump impeller (bronze),Cargo pump KP-300,Kessler Pumps,1745.00,40,Pacific Engine Parts,1,Made to order
+AC-9005,Air compressor valve plate kit,Main air compressor,Brandt Compressors,325.00,11,Baltic Marine Supply,2,In stock
+AC-9010,Air compressor unloader valve,Main air compressor,Brandt Compressors,210.00,9,Pacific Engine Parts,2,Low stock
+DK-9210,Deck crane wire rope 22 mm,Deck crane DC-25,Marlowe Lifting,880.00,18,Baltic Marine Supply,1,In stock
+DK-9215,Slewing bearing grease cartridge,Deck crane DC-25,Marlowe Lifting,38.00,4,Baltic Marine Supply,24,In stock
+DK-9220,Hydraulic hose assembly 1/2 inch,Deck crane DC-25,Marlowe Lifting,74.50,6,Pacific Engine Parts,10,In stock

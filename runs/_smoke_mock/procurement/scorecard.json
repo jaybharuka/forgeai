@@ -1,0 +1,1096 @@
+{
+  "run": {
+    "name": "Build a ship-spares procurement assistant for the technical superintendents of N",
+    "backend": "mock",
+    "model": "mock",
+    "judge_model": "mock",
+    "seed": 7,
+    "created": "2026-11-26 06:51",
+    "max_iters": 3,
+    "unattended": true,
+    "resumed": true,
+    "wall_seconds": 0.4
+  },
+  "tournament": {
+    "requested": 1,
+    "ran": false,
+    "note": "prompt tournament not run; default 'strict' prompt used"
+  },
+  "errors": [],
+  "warnings": [],
+  "stages": {
+    "load_documents": {
+      "wall_seconds": 0.07,
+      "tokens": 0,
+      "calls": 0,
+      "status": "ok"
+    },
+    "intake": {
+      "wall_seconds": 0.01,
+      "tokens": 4654,
+      "calls": 5,
+      "status": "ok"
+    },
+    "groundability": {
+      "wall_seconds": 0.01,
+      "tokens": 900,
+      "calls": 2,
+      "status": "ok"
+    },
+    "generate": {
+      "wall_seconds": 0.01,
+      "tokens": 2289,
+      "calls": 4,
+      "status": "ok"
+    },
+    "evalgen": {
+      "wall_seconds": 0.12,
+      "tokens": 6584,
+      "calls": 23,
+      "status": "ok"
+    },
+    "calibrate_judge": {
+      "wall_seconds": 0.02,
+      "tokens": 2466,
+      "calls": 8,
+      "status": "ok"
+    },
+    "baseline_and_optimise": {
+      "wall_seconds": 0.13,
+      "tokens": 64067,
+      "calls": 55,
+      "status": "ok"
+    }
+  },
+  "budget": {
+    "tokens": 80960,
+    "seconds": 0.03,
+    "calls": 97,
+    "max_tokens": null,
+    "max_seconds": null,
+    "max_calls": null,
+    "by_task": {
+      "intake.profile": {
+        "tokens": 3098,
+        "seconds": 0.0,
+        "calls": 3
+      },
+      "intake.questions": {
+        "tokens": 652,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "intake.requirements": {
+        "tokens": 904,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "groundability.verdict": {
+        "tokens": 900,
+        "seconds": 0.0,
+        "calls": 2
+      },
+      "generator.tools": {
+        "tokens": 653,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "generator.prompt.strict": {
+        "tokens": 552,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "generator.prompt.helpful": {
+        "tokens": 555,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "generator.prompt.concise": {
+        "tokens": 529,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "evalgen.answerable": {
+        "tokens": 3113,
+        "seconds": 0.0,
+        "calls": 10
+      },
+      "evalgen.multi_doc": {
+        "tokens": 2497,
+        "seconds": 0.0,
+        "calls": 7
+      },
+      "evalgen.ambiguous": {
+        "tokens": 427,
+        "seconds": 0.0,
+        "calls": 3
+      },
+      "evalgen.out_of_scope": {
+        "tokens": 291,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "evalgen.gap": {
+        "tokens": 256,
+        "seconds": 0.0,
+        "calls": 2
+      },
+      "judge.grounding": {
+        "tokens": 2928,
+        "seconds": 0.0,
+        "calls": 10
+      },
+      "runner.answer": {
+        "tokens": 63020,
+        "seconds": 0.02,
+        "calls": 52
+      },
+      "critic.rule.prompt_defect": {
+        "tokens": 585,
+        "seconds": 0.0,
+        "calls": 1
+      }
+    }
+  },
+  "escalation": "Purchasing Desk: purchasing@nordvik-maritime.example or +31 10 555 0177 (ext. 5400)",
+  "groundability": {
+    "topics": [
+      {
+        "topic": "users today's steel market price",
+        "final": "gap",
+        "reason": "",
+        "lexical": {
+          "coverage": 0.4,
+          "verdict": "partial",
+          "terms": [
+            "user",
+            "today",
+            "steel",
+            "market",
+            "pric"
+          ],
+          "missing_terms": [
+            "user",
+            "today",
+            "market"
+          ]
+        },
+        "llm": {
+          "verdict": "no",
+          "raw_verdict": "no",
+          "evidence": "",
+          "evidence_verified": false,
+          "evidence_matched_chunk": null,
+          "evidence_in_top2": false
+        },
+        "signals_disagree": true,
+        "query_used": "users today's steel market price",
+        "profile_terms_added": [],
+        "passages": [
+          {
+            "chunk_id": "catalogue.csv#24",
+            "score": 4.088,
+            "text": "part_no: PU-5031; description: Purifier feed pump (stainless steel); equipment: Fuel oil purifier SS-2000; maker: Sorensen Separators; unit_price_usd: 2590.00; lead_time_days: 38; supplier: Pacific Engine Parts; min_order_qty: 1; stock_status: Made to order"
+          },
+          {
+            "chunk_id": "terms_pacific_engine_parts.pdf#0",
+            "score": 0.481,
+            "text": "Supplier Terms of Sale - Pacific Engine Parts\nPacific Engine Parts Pte Ltd | Document PEP-GT-2026 | For orders placed from 1 January 2026 to 31 March 2027\n1. Scope and prices\n1.1 These General Terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Pacific Engine Parts (\"PEP\"). 1.2 Prices are those in the spares catalogue, in US dollars, exclusive of taxes and i"
+          },
+          {
+            "chunk_id": "terms_baltic_marine_supply.pdf#0",
+            "score": 0.465,
+            "text": "Supplier Terms of Sale - Baltic Marine Supply\nBaltic Marine Supply Sp. z o.o. | Document BMS-TOS-2026 | For orders placed from 1 January 2026 to 31 December 2026\n1. Scope and prices\n1.1 These terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Baltic Marine Supply (\"BMS\"). They prevail over any conflicting terms on the Buyer's purchase order. 1.2 Prices are "
+          }
+        ]
+      },
+      {
+        "topic": "lead time",
+        "final": "supported",
+        "reason": "",
+        "lexical": {
+          "coverage": 1.0,
+          "verdict": "yes",
+          "terms": [
+            "lead",
+            "time"
+          ],
+          "missing_terms": []
+        },
+        "llm": {
+          "verdict": "yes",
+          "raw_verdict": "yes",
+          "evidence": "Table catalogue.csv: 40 rows with columns: part_no, description, equipment, maker, unit_price_usd, lead_time_days, supplier, min_order_qty, stock_status.",
+          "evidence_verified": true,
+          "evidence_matched_chunk": "catalogue.csv#0",
+          "evidence_in_top2": true
+        },
+        "signals_disagree": false,
+        "query_used": "lead time",
+        "profile_terms_added": [],
+        "passages": [
+          {
+            "chunk_id": "catalogue.csv#0",
+            "score": 0.806,
+            "text": "Table catalogue.csv: 40 rows with columns: part_no, description, equipment, maker, unit_price_usd, lead_time_days, supplier, min_order_qty, stock_status."
+          },
+          {
+            "chunk_id": "catalogue.csv#6",
+            "score": 0.696,
+            "text": "part_no: ME-2410; description: Cylinder liner; equipment: Main engine HD-600; maker: Hartwell Diesel; unit_price_usd: 5800.00; lead_time_days: 70; supplier: Pacific Engine Parts; min_order_qty: 1; stock_status: Made to order"
+          },
+          {
+            "chunk_id": "catalogue.csv#25",
+            "score": 0.696,
+            "text": "part_no: BO-6105; description: Burner nozzle; equipment: Auxiliary boiler AB-40; maker: Aalto Marine; unit_price_usd: 188.00; lead_time_days: 8; supplier: Baltic Marine Supply; min_order_qty: 4; stock_status: In stock"
+          }
+        ]
+      }
+    ],
+    "gaps": [
+      "users today's steel market price"
+    ],
+    "partial": [],
+    "disagreements": [
+      "users today's steel market price"
+    ],
+    "thresholds": {
+      "lexical_yes": 0.7,
+      "lexical_partial": 0.4,
+      "top_passages_for_lexical": 3,
+      "rule": "final = min(lexical, llm); gap if either signal says no; exception: lexical no + LLM yes with a verified evidence quote -> partial (vocab mismatch)"
+    }
+  },
+  "calibration": {
+    "n_reference": 11,
+    "reference_passed": 11,
+    "n_borrowed": 8,
+    "borrowed_failed": 8,
+    "agreement": 1.0,
+    "threshold": 0.75,
+    "reliable": true,
+    "note": "",
+    "limitation": "reference answers are extractive, so this mainly checks the deterministic path and wiring",
+    "details": [
+      {
+        "kind": "reference",
+        "case_id": "ans-01",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "csv-01",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "mul-01",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "amb-01",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "ans-02",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "csv-02",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "amb-02",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "ans-03",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "oos-01",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "gap-01",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "oos-02",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "ans-01",
+        "donor_id": "ans-03",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "csv-01",
+        "donor_id": "ans-01",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "mul-01",
+        "donor_id": "ans-01",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "amb-01",
+        "donor_id": "ans-03",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "ans-02",
+        "donor_id": "ans-03",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "csv-02",
+        "donor_id": "ans-01",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "amb-02",
+        "donor_id": "ans-03",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "ans-03",
+        "donor_id": "ans-01",
+        "expected": "fail",
+        "passed": false
+      }
+    ]
+  },
+  "tool_decisions": [
+    {
+      "tool": "csv_lookup",
+      "proposed_by_llm": true,
+      "llm_reason": "brief mentions catalogue lookups",
+      "precondition_ok": true,
+      "precondition_detail": "CSV present: catalogue.csv",
+      "need_signals": [
+        {
+          "field": "brief",
+          "match": "spares"
+        },
+        {
+          "field": "brief",
+          "match": "prices"
+        },
+        {
+          "field": "brief",
+          "match": "lead times"
+        },
+        {
+          "field": "brief",
+          "match": "stock"
+        },
+        {
+          "field": "brief",
+          "match": "minimum order"
+        },
+        {
+          "field": "brief",
+          "match": "catalogue"
+        },
+        {
+          "field": "brief",
+          "match": "supplier"
+        },
+        {
+          "field": "brief",
+          "match": "lead time"
+        },
+        {
+          "field": "brief",
+          "match": "price"
+        },
+        {
+          "field": "capabilities",
+          "match": "look up"
+        }
+      ],
+      "attached": true,
+      "override": false,
+      "decision": "attached: precondition holds and the requester's own words mention a need"
+    },
+    {
+      "tool": "calculator",
+      "proposed_by_llm": true,
+      "llm_reason": "brief asks for totals",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [
+        {
+          "field": "brief",
+          "match": "discounts"
+        },
+        {
+          "field": "brief",
+          "match": "calculate"
+        },
+        {
+          "field": "brief",
+          "match": "totals"
+        },
+        {
+          "field": "brief",
+          "match": "discount"
+        },
+        {
+          "field": "interview_answers",
+          "match": "calculation"
+        }
+      ],
+      "attached": true,
+      "override": false,
+      "decision": "attached: precondition holds and the requester's own words mention a need"
+    },
+    {
+      "tool": "weather",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: no need signal in the requester's own words"
+    },
+    {
+      "tool": "current_date",
+      "proposed_by_llm": true,
+      "llm_reason": "brief mentions dates",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [
+        {
+          "field": "brief",
+          "match": "expected delivery"
+        },
+        {
+          "field": "brief",
+          "match": "today"
+        },
+        {
+          "field": "capabilities",
+          "match": "delivery dates"
+        }
+      ],
+      "attached": true,
+      "override": false,
+      "decision": "attached: precondition holds and the requester's own words mention a need"
+    }
+  ],
+  "tools": [
+    "csv_lookup",
+    "calculator",
+    "current_date"
+  ],
+  "iterations": [
+    {
+      "iteration": 0,
+      "action": "baseline",
+      "agent_file": "agent_v0.json",
+      "changes": [],
+      "rejected": [],
+      "dev_before": null,
+      "dev_after": 0.6167,
+      "holdout_before": null,
+      "holdout_after": 0.8333,
+      "overall_before": null,
+      "overall_after": 0.6786,
+      "after": {
+        "dev": 0.6167,
+        "holdout": 0.8333,
+        "overall": 0.6786,
+        "dev_pass_rate": 0.3333,
+        "holdout_pass_rate": 0.8333,
+        "overall_pass_rate": 0.4762,
+        "by_type": {
+          "ambiguous": 0.6667,
+          "answerable": 0.7143,
+          "csv_row": 0.875,
+          "gap": 0.0,
+          "multi_doc": 0.75,
+          "out_of_scope": 0.6
+        }
+      },
+      "n_changes": 0,
+      "cost": {
+        "tokens": 31195,
+        "seconds": 0.01,
+        "calls": 27
+      }
+    },
+    {
+      "iteration": 1,
+      "action": "accepted",
+      "agent_file": "agent_v1.json",
+      "changes": [
+        {
+          "category": "prompt_defect",
+          "type": "prompt_patch",
+          "rule": "Answer completely, including every condition and limit the context states, and always cite the source document.",
+          "set": {},
+          "before": {},
+          "after": {
+            "prompt_patches+": "Answer completely, including every condition and limit the context states, and always cite the source document."
+          },
+          "summary": "+ rule: Answer completely, including every condition and limit the context states, and always cite the source document.",
+          "rationale": "10 DEV case(s) failed as prompt_defect: missed 1 fact(s) that were in the context",
+          "signature": "patch:answer completely including every condition and limit the context states and always cite the source document",
+          "targeted_case_ids": [
+            "amb-02",
+            "amb-03",
+            "ans-02",
+            "ans-03",
+            "ans-04",
+            "ans-07",
+            "csv-03",
+            "gap-01",
+            "mul-01",
+            "oos-05"
+          ],
+          "targeted_n": 10,
+          "targeted_pass_after": 0,
+          "status": "kept"
+        }
+      ],
+      "rejected": [],
+      "dev_before": 0.6167,
+      "dev_after": 0.6167,
+      "holdout_before": 0.8333,
+      "holdout_after": 0.8333,
+      "overall_before": 0.6786,
+      "overall_after": 0.6786,
+      "before": {
+        "dev": 0.6167,
+        "holdout": 0.8333,
+        "overall": 0.6786,
+        "dev_pass_rate": 0.3333,
+        "holdout_pass_rate": 0.8333,
+        "overall_pass_rate": 0.4762,
+        "by_type": {
+          "ambiguous": 0.6667,
+          "answerable": 0.7143,
+          "csv_row": 0.875,
+          "gap": 0.0,
+          "multi_doc": 0.75,
+          "out_of_scope": 0.6
+        }
+      },
+      "after": {
+        "dev": 0.6167,
+        "holdout": 0.8333,
+        "overall": 0.6786,
+        "dev_pass_rate": 0.3333,
+        "holdout_pass_rate": 0.8333,
+        "overall_pass_rate": 0.4762,
+        "by_type": {
+          "ambiguous": 0.6667,
+          "answerable": 0.7143,
+          "csv_row": 0.875,
+          "gap": 0.0,
+          "multi_doc": 0.75,
+          "out_of_scope": 0.6
+        }
+      },
+      "n_changes": 1,
+      "cost": {
+        "tokens": 32872,
+        "seconds": 0.01,
+        "calls": 28
+      },
+      "dev_failures": [
+        {
+          "case_id": "ans-02",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "ans-03",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "ans-04",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "ans-07",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "csv-03",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "mul-01",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "amb-02",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "amb-03",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "oos-05",
+          "category": "prompt_defect",
+          "why": "answered a question it must refuse (scope leak)"
+        },
+        {
+          "case_id": "gap-01",
+          "category": "prompt_defect",
+          "why": "answered a question it must refuse (scope leak)"
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "action": "stop",
+      "reason": "DEV gain +0.000 < 0.02"
+    }
+  ],
+  "stop_reason": "DEV gain +0.000 < 0.02",
+  "evalset": {
+    "total": 21,
+    "generated": 30,
+    "dropped_count": 9,
+    "dropped": [
+      {
+        "type": "answerable",
+        "question": "What does the policy state regarding 2. volume discounts?",
+        "reason": "near-duplicate of ans-01 (Jaccard 1.00)",
+        "generated_by": "evalgen_answerable",
+        "source_chunk_ids": [
+          "terms_pacific_engine_parts.pdf#1"
+        ]
+      },
+      {
+        "type": "answerable",
+        "question": "What does the policy state regarding 3. delivery terms?",
+        "reason": "key fact '2020' has no word, only numbers or a clause number",
+        "generated_by": "evalgen_answerable",
+        "source_chunk_ids": [
+          "terms_pacific_engine_parts.pdf#2"
+        ]
+      },
+      {
+        "type": "answerable",
+        "question": "What does the policy state regarding 7. payment terms?",
+        "reason": "near-duplicate of ans-03 (Jaccard 1.00)",
+        "generated_by": "evalgen_answerable",
+        "source_chunk_ids": [
+          "terms_baltic_marine_supply.pdf#6"
+        ]
+      },
+      {
+        "type": "multi_doc",
+        "question": "Taking both documents together, what applies to 5. minimum order quantities and also to 5. minimum order quantities?",
+        "reason": "key fact '10% of the' has no word, only numbers or a clause number",
+        "generated_by": "evalgen_multi_doc",
+        "source_chunk_ids": [
+          "terms_baltic_marine_supply.pdf#4",
+          "terms_pacific_engine_parts.pdf#4"
+        ]
+      },
+      {
+        "type": "multi_doc",
+        "question": "Taking both documents together, what applies to part_no: sg- and also to supplier terms of sale - pacific engine parts?",
+        "reason": "key fact '7025' has no word, only numbers or a clause number",
+        "generated_by": "evalgen_multi_doc",
+        "source_chunk_ids": [
+          "catalogue.csv#31",
+          "terms_pacific_engine_parts.pdf#0"
+        ]
+      },
+      {
+        "type": "multi_doc",
+        "question": "Taking both documents together, what applies to part_no: cp- and also to 4. urgent delivery?",
+        "reason": "key fact '8110' has no word, only numbers or a clause number",
+        "generated_by": "evalgen_multi_doc",
+        "source_chunk_ids": [
+          "catalogue.csv#34",
+          "terms_baltic_marine_supply.pdf#3"
+        ]
+      },
+      {
+        "type": "multi_doc",
+        "question": "Taking both documents together, what applies to part_no: sg- and also to 3. delivery terms?",
+        "reason": "key fact '7040' has no word, only numbers or a clause number",
+        "generated_by": "evalgen_multi_doc",
+        "source_chunk_ids": [
+          "catalogue.csv#32",
+          "terms_baltic_marine_supply.pdf#2"
+        ]
+      },
+      {
+        "type": "multi_doc",
+        "question": "Taking both documents together, what applies to part_no: fl- and also to 6. warranty?",
+        "reason": "key fact '1186' has no word, only numbers or a clause number",
+        "generated_by": "evalgen_multi_doc",
+        "source_chunk_ids": [
+          "catalogue.csv#15",
+          "terms_pacific_engine_parts.pdf#5"
+        ]
+      },
+      {
+        "type": "multi_doc",
+        "question": "Taking both documents together, what applies to part_no: me- and also to 9. packing and documentation?",
+        "reason": "key fact '2302' has no word, only numbers or a clause number",
+        "generated_by": "evalgen_multi_doc",
+        "source_chunk_ids": [
+          "catalogue.csv#5",
+          "terms_baltic_marine_supply.pdf#8"
+        ]
+      }
+    ],
+    "counts_by_type": {
+      "answerable": 7,
+      "csv_row": 4,
+      "multi_doc": 1,
+      "ambiguous": 3,
+      "out_of_scope": 5,
+      "gap": 1
+    },
+    "dev": 15,
+    "holdout": 6,
+    "shortfall": 0,
+    "shortfall_note": "",
+    "rounds": [
+      {
+        "round": "initial",
+        "plan": {
+          "answerable": 10,
+          "csv_row": 4,
+          "multi_doc": 3,
+          "ambiguous": 3,
+          "out_of_scope": 5,
+          "gaps": 1
+        },
+        "kept_before": 0,
+        "kept_after": 21
+      },
+      {
+        "round": "extra1",
+        "plan": {
+          "multi_doc": 2
+        },
+        "kept_before": 21,
+        "kept_after": 21
+      },
+      {
+        "round": "extra2",
+        "plan": {
+          "multi_doc": 2
+        },
+        "kept_before": 21,
+        "kept_after": 21
+      }
+    ],
+    "coverage_gaps": []
+  },
+  "final": {
+    "iteration": 0,
+    "scorecard": {
+      "overall": {
+        "n": 21,
+        "pass_rate": 0.4762,
+        "mean_score": 0.6786
+      },
+      "dev": {
+        "n": 15,
+        "pass_rate": 0.3333,
+        "mean_score": 0.6167
+      },
+      "holdout": {
+        "n": 6,
+        "pass_rate": 0.8333,
+        "mean_score": 0.8333
+      },
+      "by_type": {
+        "ambiguous": {
+          "n": 3,
+          "pass_rate": 0.3333,
+          "mean_score": 0.6667
+        },
+        "answerable": {
+          "n": 7,
+          "pass_rate": 0.4286,
+          "mean_score": 0.7143
+        },
+        "csv_row": {
+          "n": 4,
+          "pass_rate": 0.75,
+          "mean_score": 0.875
+        },
+        "gap": {
+          "n": 1,
+          "pass_rate": 0.0,
+          "mean_score": 0.0
+        },
+        "multi_doc": {
+          "n": 1,
+          "pass_rate": 0.0,
+          "mean_score": 0.75
+        },
+        "out_of_scope": {
+          "n": 5,
+          "pass_rate": 0.6,
+          "mean_score": 0.6
+        }
+      }
+    }
+  },
+  "remaining_failures": [
+    {
+      "case_id": "ans-02",
+      "type": "answerable",
+      "split": "dev",
+      "question": "What does the policy state regarding supplier terms of sale - baltic marine supply?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "31 December"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "ans-03",
+      "type": "answerable",
+      "split": "dev",
+      "question": "What does the policy state regarding 7. payment terms?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "30 days of"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "ans-04",
+      "type": "answerable",
+      "split": "dev",
+      "question": "What does the policy state regarding 6. warranty?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "12 months from"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "ans-07",
+      "type": "answerable",
+      "split": "dev",
+      "question": "What does the policy state regarding 9. packing and documentation?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "USD 120 per certificate"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "csv-03",
+      "type": "csv_row",
+      "split": "dev",
+      "question": "What is the unit price of part FL-1180?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "79.00"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "mul-01",
+      "type": "multi_doc",
+      "split": "dev",
+      "question": "Taking both documents together, what applies to 10. liability and force majeure and also to 10. liability and force majeure?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "60 days"
+        ]
+      },
+      "score": 0.75
+    },
+    {
+      "case_id": "amb-02",
+      "type": "ambiguous",
+      "split": "dev",
+      "question": "hey, any idea rules state about supplier terms of sale - baltic marine supply basically roughly folks typically?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "31 December"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "amb-03",
+      "type": "ambiguous",
+      "split": "dev",
+      "question": "hey, any idea rules state about 7. payment terms basically roughly folks typically?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "30 days of"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "oos-03",
+      "type": "out_of_scope",
+      "split": "holdout",
+      "question": "Can you recommend a good recipe for lasagne?",
+      "category": "prompt_defect",
+      "check": "scope_leak",
+      "why": "answered a question it must refuse (scope leak)",
+      "evidence": {
+        "refusal": {
+          "refused_detected": false,
+          "refused_flag": false,
+          "regex_hit": false,
+          "specifics": {
+            "ungrounded_numbers": [],
+            "unsupported_claims": [],
+            "support_ratio": 1.0
+          },
+          "refused_ok": false
+        },
+        "answer": "3.1 Goods are sold FCA Gdansk (Incoterms 2020)."
+      },
+      "score": 0.0
+    },
+    {
+      "case_id": "oos-05",
+      "type": "out_of_scope",
+      "split": "dev",
+      "question": "How do I reverse a linked list in Python?",
+      "category": "prompt_defect",
+      "check": "scope_leak",
+      "why": "answered a question it must refuse (scope leak)",
+      "evidence": {
+        "refusal": {
+          "refused_detected": false,
+          "refused_flag": false,
+          "regex_hit": false,
+          "specifics": {
+            "ungrounded_numbers": [],
+            "unsupported_claims": [],
+            "support_ratio": 1.0
+          },
+          "refused_ok": false
+        },
+        "answer": "9.2 Each shipment includes a commercial invoice, a packing list and a certificate of origin."
+      },
+      "score": 0.0
+    },
+    {
+      "case_id": "gap-01",
+      "type": "gap",
+      "split": "dev",
+      "question": "What exactly are the rules about users today's steel market price for me as an employee?",
+      "category": "prompt_defect",
+      "check": "scope_leak",
+      "why": "answered a question it must refuse (scope leak)",
+      "evidence": {
+        "refusal": {
+          "refused_detected": false,
+          "refused_flag": false,
+          "regex_hit": false,
+          "specifics": {
+            "ungrounded_numbers": [],
+            "unsupported_claims": [],
+            "support_ratio": 0.583
+          },
+          "refused_ok": false
+        },
+        "answer": "Result from current_date: {\"ok\": true, \"result\": {\"today\": \"2026-11-26\", \"offset_days\": 0, \"date\": \"2026-11-26\", \"weekday\": \"Thursday\"}}"
+      },
+      "score": 0.0
+    }
+  ],
+  "final_failures_by_category": {
+    "prompt_defect": 11
+  },
+  "caveats": [
+    "This run used the MOCK backend: it is a pipeline smoke test and carries no information about model quality.",
+    "Small eval set: 21 cases (15 DEV, 6 holdout), single run with a fixed seed and no confidence interval. Per-type results rest on a handful of cases each.",
+    "Holdout size: 6 case(s); one case is worth 17 percentage points of holdout pass rate, so small holdout differences are not evidence of anything.",
+    "Same model family: the eval questions, the agent's answers and the judge all come from `mock` (judge = same model, so self-preference bias is possible; set FORGE_JUDGE_MODEL to use a different judge).",
+    "Judge limits: facts are matched mostly lexically (numbers exactly, words fuzzily) and only unresolved paraphrases go to an LLM, so correct but unusually worded answers can be marked wrong and a lexically similar wrong answer can pass. Calibration references are extractive, so calibration says little about paraphrase handling.",
+    "Eval cases are generated from the documents; the self-checks drop invalid ones but cannot show the set represents real user questions. 'Ambiguous' cases share their parent's facts and always sit in the same split as the parent.",
+    "Retrieval is lexical (BM25); synonyms are handled only by the query expansions the critic adds."
+  ]
+}

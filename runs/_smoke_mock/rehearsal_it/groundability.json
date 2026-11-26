@@ -1,0 +1,99 @@
+{
+  "topics": [
+    {
+      "topic": "password rules",
+      "final": "partial",
+      "reason": "",
+      "lexical": {
+        "coverage": 0.5,
+        "verdict": "partial",
+        "terms": [
+          "password",
+          "rule"
+        ],
+        "missing_terms": [
+          "rule"
+        ]
+      },
+      "llm": {
+        "verdict": "partial",
+        "raw_verdict": "partial",
+        "evidence": "1. Passwords",
+        "evidence_verified": true,
+        "evidence_matched_chunk": "it_security_policy.pdf#1",
+        "evidence_in_top2": true
+      },
+      "signals_disagree": false,
+      "query_used": "password rules password",
+      "profile_terms_added": [
+        "password"
+      ],
+      "passages": [
+        {
+          "chunk_id": "it_security_policy.pdf#1",
+          "score": 2.378,
+          "text": "1. Passwords\nIT-SEC-01 | Version 2.0 | Owner: IT Security 1. Passwords\n1.1 A password must be at least 14 characters long and must not repeat any of your last 12 passwords. 1.2 Passwords do not expire on a schedule. A password must be changed immediately if there is any sign that it has been compromised. 1.3 After 5 failed sign-in attempts an account is locked for 15 minutes. 1.4 Passwords can be "
+        },
+        {
+          "chunk_id": "it_security_policy.pdf#0",
+          "score": 2.071,
+          "text": "IT Security Policy: Passwords, MFA and VPN\nBrightway Freight Ltd | Document IT-SEC-01 | Version 2.0 | Owner: IT Security\n1. Passwords"
+        },
+        {
+          "chunk_id": "it_security_policy.pdf#2",
+          "score": 1.832,
+          "text": "1. Passwords\nminutes. 1.4 Passwords can be reset in the Self-Service Portal.\nIf you cannot use the portal, call the IT Helpdesk on extension 4000 between 07:30 and 18:00 on working days. Your identity is verified with multi-factor authentication."
+        }
+      ]
+    },
+    {
+      "topic": "multi-factor authentication",
+      "final": "supported",
+      "reason": "",
+      "lexical": {
+        "coverage": 1.0,
+        "verdict": "yes",
+        "terms": [
+          "multi",
+          "factor",
+          "authentication"
+        ],
+        "missing_terms": []
+      },
+      "llm": {
+        "verdict": "yes",
+        "raw_verdict": "yes",
+        "evidence": "2. Multi-factor authentication",
+        "evidence_verified": true,
+        "evidence_matched_chunk": "it_security_policy.pdf#3",
+        "evidence_in_top2": true
+      },
+      "signals_disagree": false,
+      "query_used": "multi-factor authentication",
+      "profile_terms_added": [],
+      "passages": [
+        {
+          "chunk_id": "it_security_policy.pdf#3",
+          "score": 6.52,
+          "text": "2. Multi-factor authentication\n2.1 Multi-factor authentication (MFA) is mandatory for email, the VPN and all finance systems. Use the Brightway Authenticator app. SMS codes are not permitted. 2.2 A lost, stolen or replaced phone must be reported to the IT Helpdesk within 24 hours so that MFA can be reset."
+        },
+        {
+          "chunk_id": "it_security_policy.pdf#2",
+          "score": 4.98,
+          "text": "1. Passwords\nminutes. 1.4 Passwords can be reset in the Self-Service Portal.\nIf you cannot use the portal, call the IT Helpdesk on extension 4000 between 07:30 and 18:00 on working days. Your identity is verified with multi-factor authentication."
+        }
+      ]
+    }
+  ],
+  "gaps": [],
+  "partial": [
+    "password rules"
+  ],
+  "disagreements": [],
+  "thresholds": {
+    "lexical_yes": 0.7,
+    "lexical_partial": 0.4,
+    "top_passages_for_lexical": 3,
+    "rule": "final = min(lexical, llm); gap if either signal says no; exception: lexical no + LLM yes with a verified evidence quote -> partial (vocab mismatch)"
+  }
+}

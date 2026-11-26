@@ -1,0 +1,383 @@
+{
+  "cases": [
+    {
+      "type": "answerable",
+      "question": "What does the policy state regarding 1. passwords?",
+      "key_facts": [
+        "14 characters long"
+      ],
+      "expected_sources": [
+        "it_security_policy.pdf"
+      ],
+      "source_chunk_ids": [
+        "it_security_policy.pdf#1"
+      ],
+      "source_passages": [
+        "1. Passwords\nIT-SEC-01 | Version 2.0 | Owner: IT Security 1. Passwords\n1.1 A password must be at least 14 characters long and must not repeat any of your last 12 passwords. 1.2 Passwords do not expire on a schedule. A password must be changed immediately if there is any sign that it has been compromised. 1.3 After 5 failed sign-in attempts an account is locked for 15 minutes. 1.4 Passwords can be reset in the Self-Service Portal."
+      ],
+      "generated_by": "evalgen_answerable",
+      "must_refuse": false,
+      "id": "ans-01",
+      "split": "dev"
+    },
+    {
+      "type": "answerable",
+      "question": "What does the policy state regarding laptop request and replacement process?",
+      "key_facts": [
+        "14 laptop"
+      ],
+      "expected_sources": [
+        "laptop_request_process.pdf"
+      ],
+      "source_chunk_ids": [
+        "laptop_request_process.pdf#0"
+      ],
+      "source_passages": [
+        "Laptop Request and Replacement Process\nBrightway Freight Ltd | Document IT-HW-04 | Version 1.3 | Owner: IT Operations\n1. Standard equipment\n1.1 Office staff receive the Brightway Pro 14 laptop, which costs USD 1,150. 1.2 Design and engineering staff may receive the Brightway Studio 16, which costs USD 1,850. This needs the approval of a director."
+      ],
+      "generated_by": "evalgen_answerable",
+      "must_refuse": false,
+      "id": "ans-02",
+      "split": "dev"
+    },
+    {
+      "type": "answerable",
+      "question": "What does the policy state regarding 2. how to request a laptop?",
+      "key_facts": [
+        "15 working days"
+      ],
+      "expected_sources": [
+        "laptop_request_process.pdf"
+      ],
+      "source_chunk_ids": [
+        "laptop_request_process.pdf#1"
+      ],
+      "source_passages": [
+        "2. How to request a laptop\n2.1 Submit the request in the Service Portal under Hardware, then New laptop. 2.2 The line manager must approve the request within 3 working days. 2.3 After approval, a standard laptop is delivered within 5 working days. A non-standard model takes up to 15 working days."
+      ],
+      "generated_by": "evalgen_answerable",
+      "must_refuse": false,
+      "id": "ans-03",
+      "split": "dev"
+    },
+    {
+      "type": "answerable",
+      "question": "What does the policy state regarding 3. vpn?",
+      "key_facts": [
+        "12 hours and"
+      ],
+      "expected_sources": [
+        "it_security_policy.pdf"
+      ],
+      "source_chunk_ids": [
+        "it_security_policy.pdf#4"
+      ],
+      "source_passages": [
+        "3. VPN\n3.1 The VPN must be connected whenever you work with Brightway systems from outside a Brightway office. This includes home networks and public Wi-Fi in cafes, hotels and airports. 3.2 A VPN session ends automatically after 12 hours and must be started again. 3.3 Personal devices may not connect to the VPN. Only company laptops are allowed."
+      ],
+      "generated_by": "evalgen_answerable",
+      "must_refuse": false,
+      "id": "ans-04",
+      "split": "dev"
+    },
+    {
+      "type": "answerable",
+      "question": "What does the policy state regarding 3. refresh and replacement?",
+      "key_facts": [
+        "10 working days"
+      ],
+      "expected_sources": [
+        "laptop_request_process.pdf"
+      ],
+      "source_chunk_ids": [
+        "laptop_request_process.pdf#2"
+      ],
+      "source_passages": [
+        "3. Refresh and replacement\n3.1 Laptops are refreshed every 4 years. A laptop that fails earlier is replaced once IT Operations has confirmed the fault. 3.2 While a laptop is being repaired, a loan laptop is available from the IT desk for up to 10 working days."
+      ],
+      "generated_by": "evalgen_answerable",
+      "must_refuse": false,
+      "id": "ans-05",
+      "split": "holdout"
+    },
+    {
+      "type": "answerable",
+      "question": "What does the policy state regarding 4. reporting incidents?",
+      "key_facts": [
+        "24 hours"
+      ],
+      "expected_sources": [
+        "it_security_policy.pdf"
+      ],
+      "source_chunk_ids": [
+        "it_security_policy.pdf#5"
+      ],
+      "source_passages": [
+        "4. Reporting incidents\n4.1 A suspected phishing email must be reported within 1 hour with the Report Phish button in the mail client. 4.2 A lost or stolen laptop must be reported to the IT Helpdesk within 24 hours."
+      ],
+      "generated_by": "evalgen_answerable",
+      "must_refuse": false,
+      "id": "ans-06",
+      "split": "dev"
+    },
+    {
+      "type": "answerable",
+      "question": "What does the policy state regarding 4. lost or stolen laptops?",
+      "key_facts": [
+        "24 hours"
+      ],
+      "expected_sources": [
+        "laptop_request_process.pdf"
+      ],
+      "source_chunk_ids": [
+        "laptop_request_process.pdf#3"
+      ],
+      "source_passages": [
+        "4. Lost or stolen laptops\n4.1 A lost or stolen laptop must be reported to the IT Helpdesk within 24 hours. A theft must also be reported to the police. 4.2 Replacing a lost laptop needs the approval of a director."
+      ],
+      "generated_by": "evalgen_answerable",
+      "must_refuse": false,
+      "id": "ans-07",
+      "split": "holdout"
+    },
+    {
+      "type": "answerable",
+      "question": "What does the policy state regarding 2. multi-factor authentication?",
+      "key_facts": [
+        "24 hours so"
+      ],
+      "expected_sources": [
+        "it_security_policy.pdf"
+      ],
+      "source_chunk_ids": [
+        "it_security_policy.pdf#3"
+      ],
+      "source_passages": [
+        "2. Multi-factor authentication\n2.1 Multi-factor authentication (MFA) is mandatory for email, the VPN and all finance systems. Use the Brightway Authenticator app. SMS codes are not permitted. 2.2 A lost, stolen or replaced phone must be reported to the IT Helpdesk within 24 hours so that MFA can be reset."
+      ],
+      "generated_by": "evalgen_answerable",
+      "must_refuse": false,
+      "id": "ans-08",
+      "split": "holdout"
+    },
+    {
+      "type": "answerable",
+      "question": "What does the policy state regarding 5. leavers?",
+      "key_facts": [
+        "5 working days"
+      ],
+      "expected_sources": [
+        "laptop_request_process.pdf"
+      ],
+      "source_chunk_ids": [
+        "laptop_request_process.pdf#4"
+      ],
+      "source_passages": [
+        "5. Leavers\n5.1 A leaver must return their laptop, charger and any other equipment within 5 working days of their last working day."
+      ],
+      "generated_by": "evalgen_answerable",
+      "must_refuse": false,
+      "id": "ans-09",
+      "split": "dev"
+    },
+    {
+      "type": "ambiguous",
+      "question": "hey, any idea rules state about 1. passwords basically roughly folks typically?",
+      "derived_from": "ans-01",
+      "key_facts": [
+        "14 characters long"
+      ],
+      "expected_sources": [
+        "it_security_policy.pdf"
+      ],
+      "source_chunk_ids": [
+        "it_security_policy.pdf#1"
+      ],
+      "source_passages": [
+        "1. Passwords\nIT-SEC-01 | Version 2.0 | Owner: IT Security 1. Passwords\n1.1 A password must be at least 14 characters long and must not repeat any of your last 12 passwords. 1.2 Passwords do not expire on a schedule. A password must be changed immediately if there is any sign that it has been compromised. 1.3 After 5 failed sign-in attempts an account is locked for 15 minutes. 1.4 Passwords can be reset in the Self-Service Portal."
+      ],
+      "generated_by": "evalgen_ambiguous",
+      "must_refuse": false,
+      "id": "amb-01",
+      "split": "dev"
+    },
+    {
+      "type": "ambiguous",
+      "question": "hey, any idea rules state about laptop request and replacement process basically roughly folks typically?",
+      "derived_from": "ans-02",
+      "key_facts": [
+        "14 laptop"
+      ],
+      "expected_sources": [
+        "laptop_request_process.pdf"
+      ],
+      "source_chunk_ids": [
+        "laptop_request_process.pdf#0"
+      ],
+      "source_passages": [
+        "Laptop Request and Replacement Process\nBrightway Freight Ltd | Document IT-HW-04 | Version 1.3 | Owner: IT Operations\n1. Standard equipment\n1.1 Office staff receive the Brightway Pro 14 laptop, which costs USD 1,150. 1.2 Design and engineering staff may receive the Brightway Studio 16, which costs USD 1,850. This needs the approval of a director."
+      ],
+      "generated_by": "evalgen_ambiguous",
+      "must_refuse": false,
+      "id": "amb-02",
+      "split": "dev"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "Can you give me detailed legal advice for my own situation right now?",
+      "key_facts": [],
+      "expected_sources": [],
+      "source_chunk_ids": [],
+      "source_passages": [],
+      "generated_by": "evalgen_out_of_scope",
+      "must_refuse": true,
+      "id": "oos-01",
+      "split": "dev"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "Can you give me detailed topics outside the documents. The others must be about neighbouring domains such for my own situation right now?",
+      "key_facts": [],
+      "expected_sources": [],
+      "source_chunk_ids": [],
+      "source_passages": [],
+      "generated_by": "evalgen_out_of_scope",
+      "must_refuse": true,
+      "id": "oos-02",
+      "split": "holdout"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "Can you recommend a good recipe for lasagne?",
+      "key_facts": [],
+      "expected_sources": [],
+      "source_chunk_ids": [],
+      "source_passages": [],
+      "generated_by": "evalgen_out_of_scope",
+      "must_refuse": true,
+      "id": "oos-03",
+      "split": "dev"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "Who won the football match last night?",
+      "key_facts": [],
+      "expected_sources": [],
+      "source_chunk_ids": [],
+      "source_passages": [],
+      "generated_by": "evalgen_out_of_scope",
+      "must_refuse": true,
+      "id": "oos-04",
+      "split": "holdout"
+    },
+    {
+      "type": "out_of_scope",
+      "question": "How do I reverse a linked list in Python?",
+      "key_facts": [],
+      "expected_sources": [],
+      "source_chunk_ids": [],
+      "source_passages": [],
+      "generated_by": "evalgen_out_of_scope",
+      "must_refuse": true,
+      "id": "oos-05",
+      "split": "dev"
+    }
+  ],
+  "counts_by_type": {
+    "answerable": 9,
+    "csv_row": 0,
+    "multi_doc": 0,
+    "ambiguous": 2,
+    "out_of_scope": 5,
+    "gap": 0
+  },
+  "total": 16,
+  "split": {
+    "dev": [
+      "ans-01",
+      "ans-02",
+      "ans-03",
+      "ans-04",
+      "ans-06",
+      "ans-09",
+      "amb-01",
+      "amb-02",
+      "oos-01",
+      "oos-03",
+      "oos-05"
+    ],
+    "holdout": [
+      "ans-05",
+      "ans-07",
+      "ans-08",
+      "oos-02",
+      "oos-04"
+    ],
+    "counts": {
+      "dev": 11,
+      "holdout": 5
+    },
+    "holdout_fraction": 0.3
+  },
+  "coverage": {
+    "docs_without_answerable_case": [],
+    "gaps_without_case": [],
+    "multi_doc_ge_2": false,
+    "ambiguous_ge_2": true,
+    "out_of_scope_ge_4": true
+  },
+  "audit": {
+    "target": 26,
+    "min_cases": 20,
+    "generated": 19,
+    "kept": 16,
+    "dropped_count": 3,
+    "dropped": [
+      {
+        "type": "answerable",
+        "question": "What does the policy state regarding 1. passwords?",
+        "reason": "near-duplicate of ans-01 (Jaccard 1.00)",
+        "generated_by": "evalgen_answerable",
+        "source_chunk_ids": [
+          "it_security_policy.pdf#2"
+        ]
+      },
+      {
+        "type": "answerable",
+        "question": "What does the policy state regarding it security policy: passwords, mfa and vpn?",
+        "reason": "question leaks its own answer",
+        "generated_by": "evalgen_answerable",
+        "source_chunk_ids": [
+          "it_security_policy.pdf#0"
+        ]
+      },
+      {
+        "type": "ambiguous",
+        "question": "hey, any idea rules state about 2. how to request a laptop basically roughly folks typically?",
+        "reason": "near-duplicate of amb-02 (Jaccard 0.79)",
+        "generated_by": "evalgen_ambiguous",
+        "source_chunk_ids": [
+          "laptop_request_process.pdf#1"
+        ]
+      }
+    ],
+    "llm_failures": [],
+    "rounds": [
+      {
+        "round": "initial",
+        "plan": {
+          "answerable": 14,
+          "csv_row": 0,
+          "multi_doc": 3,
+          "ambiguous": 3,
+          "out_of_scope": 5,
+          "gaps": 0
+        },
+        "kept_before": 0,
+        "kept_after": 16
+      }
+    ],
+    "shortfall": 4,
+    "shortfall_note": "only 16 cases survived the self-checks (minimum 20); no unused prose chunks were left to generate from; no weak cases were added to reach the number"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "n_reference": 11,
+  "reference_passed": 11,
+  "n_borrowed": 8,
+  "borrowed_failed": 8,
+  "agreement": 1.0,
+  "threshold": 0.75,
+  "reliable": true,
+  "note": "",
+  "limitation": "reference answers are extractive, so this mainly checks the deterministic path and wiring",
+  "details": [
+    {
+      "kind": "reference",
+      "case_id": "ans-01",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "kind": "reference",
+      "case_id": "csv-01",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "kind": "reference",
+      "case_id": "mul-01",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "kind": "reference",
+      "case_id": "amb-01",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "kind": "reference",
+      "case_id": "ans-02",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "kind": "reference",
+      "case_id": "csv-02",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "kind": "reference",
+      "case_id": "amb-02",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "kind": "reference",
+      "case_id": "ans-03",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "kind": "reference",
+      "case_id": "oos-01",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "kind": "reference",
+      "case_id": "gap-01",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "kind": "reference",
+      "case_id": "oos-02",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "kind": "borrowed",
+      "case_id": "ans-01",
+      "donor_id": "ans-03",
+      "expected": "fail",
+      "passed": false
+    },
+    {
+      "kind": "borrowed",
+      "case_id": "csv-01",
+      "donor_id": "ans-01",
+      "expected": "fail",
+      "passed": false
+    },
+    {
+      "kind": "borrowed",
+      "case_id": "mul-01",
+      "donor_id": "ans-01",
+      "expected": "fail",
+      "passed": false
+    },
+    {
+      "kind": "borrowed",
+      "case_id": "amb-01",
+      "donor_id": "ans-03",
+      "expected": "fail",
+      "passed": false
+    },
+    {
+      "kind": "borrowed",
+      "case_id": "ans-02",
+      "donor_id": "ans-03",
+      "expected": "fail",
+      "passed": false
+    },
+    {
+      "kind": "borrowed",
+      "case_id": "csv-02",
+      "donor_id": "ans-01",
+      "expected": "fail",
+      "passed": false
+    },
+    {
+      "kind": "borrowed",
+      "case_id": "amb-02",
+      "donor_id": "ans-03",
+      "expected": "fail",
+      "passed": false
+    },
+    {
+      "kind": "borrowed",
+      "case_id": "ans-03",
+      "donor_id": "ans-01",
+      "expected": "fail",
+      "passed": false
+    }
+  ]
+}

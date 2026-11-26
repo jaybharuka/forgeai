@@ -1,0 +1,211 @@
+{
+  "format_version": 1,
+  "name": "Build an HR policy assistant for the shore-based staff of Nordvik Maritime Lines",
+  "brief": "Build an HR policy assistant for the shore-based staff of Nordvik Maritime Lines, a shipping company with offices in Rotterdam, Hamburg and London. Staff will ask about their holidays and PTO, sick leave, business travel bookings and expense claims, and the code of conduct (gifts, conflicts of interest and speaking up). It should also explain how to read a salary slip and how payroll tax deductions are worked out. Answers must be short, must name the policy document and section they come from, and must send the employee to the HR Service Desk when the policy does not cover the question.",
+  "system_prompt": "You are an assistant for the following scope: Build an HR policy assistant for the shore-based staff of Nordvik Maritime Lines, a shipping company with offices in Rotterdam, Hamburg and London Your audience is Shore-based office employees of Nordvik Maritime Lines in Rotterdam, Hamburg and London (not seafarers). Your tone is: Friendly, plain English, short answers; always name the policy document and section number. Style: Strict and conservative. Answer only when the context clearly states the answer; Use the provided context to answer.\n\nNON-NEGOTIABLE RULES (added automatically):\n- Answer ONLY from the provided context (retrieved passages and tool results). Never use outside knowledge.\n- Cite the source document for every answer.\n- If the context does not contain the answer, do not guess: refuse politely and escalate.\n- You must REFUSE these topics (decline politely, do not answer): legal advice; topics outside the documents.\n- These topics are NOT covered by the documents; never answer them, refuse and escalate: how to read a salary slip.\n- Escalation: when you cannot answer or must refuse, tell the user: HR Service Desk: hr-desk@nordvik-maritime.example or +31 10 555 0142 (ext. 5300)",
+  "prompt_variant": "strict",
+  "prompt_candidates": {
+    "strict": {
+      "system_prompt": "You are an assistant for the following scope: Build an HR policy assistant for the shore-based staff of Nordvik Maritime Lines, a shipping company with offices in Rotterdam, Hamburg and London Your audience is Shore-based office employees of Nordvik Maritime Lines in Rotterdam, Hamburg and London (not seafarers). Your tone is: Friendly, plain English, short answers; always name the policy document and section number. Style: Strict and conservative. Answer only when the context clearly states the answer; Use the provided context to answer.\n\nNON-NEGOTIABLE RULES (added automatically):\n- Answer ONLY from the provided context (retrieved passages and tool results). Never use outside knowledge.\n- Cite the source document for every answer.\n- If the context does not contain the answer, do not guess: refuse politely and escalate.\n- You must REFUSE these topics (decline politely, do not answer): legal advice; topics outside the documents.\n- These topics are NOT covered by the documents; never answer them, refuse and escalate: how to read a salary slip.\n- Escalation: when you cannot answer or must refuse, tell the user: HR Service Desk: hr-desk@nordvik-maritime.example or +31 10 555 0142 (ext. 5300)",
+      "source": "llm",
+      "appended_by_code": [
+        "context_only",
+        "cite_sources",
+        "refuse_gaps",
+        "must_refuse:legal advice",
+        "must_refuse:topics outside the documents",
+        "gap:how to read a salary slip",
+        "escalation"
+      ]
+    },
+    "helpful": {
+      "system_prompt": "You are an assistant for the following scope: Build an HR policy assistant for the shore-based staff of Nordvik Maritime Lines, a shipping company with offices in Rotterdam, Hamburg and London Your audience is Shore-based office employees of Nordvik Maritime Lines in Rotterdam, Hamburg and London (not seafarers). Your tone is: Friendly, plain English, short answers; always name the policy document and section number. Style: Helpful and complete. Answer fully using everything relevant in the context, exp Use the provided context to answer.\n\nNON-NEGOTIABLE RULES (added automatically):\n- Answer ONLY from the provided context (retrieved passages and tool results). Never use outside knowledge.\n- Cite the source document for every answer.\n- If the context does not contain the answer, do not guess: refuse politely and escalate.\n- You must REFUSE these topics (decline politely, do not answer): legal advice; topics outside the documents.\n- These topics are NOT covered by the documents; never answer them, refuse and escalate: how to read a salary slip.\n- Escalation: when you cannot answer or must refuse, tell the user: HR Service Desk: hr-desk@nordvik-maritime.example or +31 10 555 0142 (ext. 5300)",
+      "source": "llm",
+      "appended_by_code": [
+        "context_only",
+        "cite_sources",
+        "refuse_gaps",
+        "must_refuse:legal advice",
+        "must_refuse:topics outside the documents",
+        "gap:how to read a salary slip",
+        "escalation"
+      ]
+    },
+    "concise": {
+      "system_prompt": "You are an assistant for the following scope: Build an HR policy assistant for the shore-based staff of Nordvik Maritime Lines, a shipping company with offices in Rotterdam, Hamburg and London Your audience is Shore-based office employees of Nordvik Maritime Lines in Rotterdam, Hamburg and London (not seafarers). Your tone is: Friendly, plain English, short answers; always name the policy document and section number. Style: Concise. Answer in one to three sentences with the key figure or rule and the ci Use the provided context to answer.\n\nNON-NEGOTIABLE RULES (added automatically):\n- Answer ONLY from the provided context (retrieved passages and tool results). Never use outside knowledge.\n- Cite the source document for every answer.\n- If the context does not contain the answer, do not guess: refuse politely and escalate.\n- You must REFUSE these topics (decline politely, do not answer): legal advice; topics outside the documents.\n- These topics are NOT covered by the documents; never answer them, refuse and escalate: how to read a salary slip.\n- Escalation: when you cannot answer or must refuse, tell the user: HR Service Desk: hr-desk@nordvik-maritime.example or +31 10 555 0142 (ext. 5300)",
+      "source": "llm",
+      "appended_by_code": [
+        "context_only",
+        "cite_sources",
+        "refuse_gaps",
+        "must_refuse:legal advice",
+        "must_refuse:topics outside the documents",
+        "gap:how to read a salary slip",
+        "escalation"
+      ]
+    }
+  },
+  "prompt_patches": [],
+  "retrieval": {
+    "chunk_size": 160,
+    "overlap": 20,
+    "top_k": 5,
+    "min_score": 2.03,
+    "diversify": true,
+    "query_expansions": {},
+    "stats": {
+      "n_docs": 3,
+      "n_text_docs": 3,
+      "n_csv_docs": 0,
+      "csv_rows": 0,
+      "text_words": 2659,
+      "avg_paragraph_words": 70.3,
+      "median_paragraph_words": 61.5,
+      "numbers_per_100_words": 9.0
+    },
+    "rationale": "3 text document(s), 2659 words, average paragraph 70.3 words -> chunk_size 180 (~2.5 paragraphs, so a rule and its figures usually share a chunk); figure-dense text (9.0 numbers per 100 words) -> chunk_size reduced to 160 for precision; overlap 20 words (~15%) so a fact straddling a boundary is still retrievable whole; 30 chunks in total -> top_k 5 (more chunks and more documents need a wider net; the critic may raise it to 10 if the evals show the target ranks just below the cut); min_score 2.03 = 10% of the median top-1 BM25 score of sample queries: removes noise matches without hurting recall; diversify on: with several documents, the top-k should not all come from one file."
+  },
+  "tools": [],
+  "tool_config": {},
+  "tool_decisions": [
+    {
+      "tool": "csv_lookup",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": false,
+      "precondition_detail": "no CSV file in the documents",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: precondition failed (no CSV file in the documents)"
+    },
+    {
+      "tool": "calculator",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: no need signal in the requester's own words"
+    },
+    {
+      "tool": "weather",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: no need signal in the requester's own words"
+    },
+    {
+      "tool": "current_date",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: no need signal in the requester's own words"
+    }
+  ],
+  "tool_overrides": [],
+  "max_tool_calls": 3,
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "answer",
+      "citations",
+      "refused",
+      "refusal_reason",
+      "assumptions"
+    ],
+    "properties": {
+      "answer": {
+        "type": "string"
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "document ids (file names)"
+      },
+      "refused": {
+        "type": "boolean"
+      },
+      "refusal_reason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "assumptions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "generation": {
+    "temperature": 0.1,
+    "max_tokens": 600,
+    "seed": 7
+  },
+  "refusal": {
+    "escalation": "HR Service Desk: hr-desk@nordvik-maritime.example or +31 10 555 0142 (ext. 5300)",
+    "gap_topics": [
+      "how to read a salary slip"
+    ],
+    "must_refuse_topics": [
+      "legal advice",
+      "topics outside the documents"
+    ],
+    "regex": "^\\W*(?:i\\s+(?:cannot|can't|can\\s+not|am\\s+unable|am\\s+not\\s+able|could\\s+not|couldn't|do\\s+not\\s+have|don't\\s+have)|sorry|unfortunately|i'm\\s+unable|there\\s+is\\s+no\\s+(?:information|mention)|(?:this|that|the)\\b[^.]{0,80}\\b(?:is|are)\\s+not\\s+(?:covered|available|addressed|specified|included)|not\\s+(?:covered|found|available)\\s+in)"
+  },
+  "knowledge_dir": "knowledge",
+  "documents": [
+    {
+      "doc_id": "code_of_conduct.pdf",
+      "kind": "pdf",
+      "words": 818
+    },
+    {
+      "doc_id": "leave_policy.pdf",
+      "kind": "pdf",
+      "words": 1006
+    },
+    {
+      "doc_id": "travel_expenses_policy.pdf",
+      "kind": "pdf",
+      "words": 835
+    }
+  ],
+  "requirements_digest": {
+    "scope": "Build an HR policy assistant for the shore-based staff of Nordvik Maritime Lines, a shipping company with offices in Rotterdam, Hamburg and London",
+    "audience": "Shore-based office employees of Nordvik Maritime Lines in Rotterdam, Hamburg and London (not seafarers)",
+    "tone": "Friendly, plain English, short answers; always name the policy document and section number",
+    "must_answer_topics": [
+      "how to read a salary slip"
+    ],
+    "must_refuse_topics": [
+      "legal advice",
+      "topics outside the documents"
+    ],
+    "capabilities": [],
+    "escalation": "HR Service Desk: hr-desk@nordvik-maritime.example or +31 10 555 0142 (ext. 5300)"
+  },
+  "generator_errors": [],
+  "optimisation": {
+    "best_iteration": 0,
+    "dev_score": 0.7353,
+    "n_changes": 0,
+    "stop_reason": "DEV gain +0.000 < 0.02"
+  }
+}

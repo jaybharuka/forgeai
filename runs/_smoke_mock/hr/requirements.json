@@ -1,0 +1,105 @@
+{
+  "brief": "Build an HR policy assistant for the shore-based staff of Nordvik Maritime Lines, a shipping company with offices in Rotterdam, Hamburg and London. Staff will ask about their holidays and PTO, sick leave, business travel bookings and expense claims, and the code of conduct (gifts, conflicts of interest and speaking up). It should also explain how to read a salary slip and how payroll tax deductions are worked out. Answers must be short, must name the policy document and section they come from, and must send the employee to the HR Service Desk when the policy does not cover the question.",
+  "scope": "Build an HR policy assistant for the shore-based staff of Nordvik Maritime Lines, a shipping company with offices in Rotterdam, Hamburg and London",
+  "audience": "Shore-based office employees of Nordvik Maritime Lines in Rotterdam, Hamburg and London (not seafarers)",
+  "tone": "Friendly, plain English, short answers; always name the policy document and section number",
+  "must_answer_topics": [
+    "how to read a salary slip"
+  ],
+  "must_refuse_topics": [
+    "legal advice",
+    "topics outside the documents"
+  ],
+  "capabilities": [],
+  "escalation": "HR Service Desk: hr-desk@nordvik-maritime.example or +31 10 555 0142 (ext. 5300)",
+  "constraints": [
+    "Answer only from the provided documents",
+    "Cite the source document for every answer"
+  ],
+  "field_sources": {
+    "scope": "inferred_from_brief",
+    "audience": "requester_answer",
+    "tone": "requester_answer",
+    "must_answer_topics": "inferred_from_brief",
+    "must_refuse_topics": "inferred_from_brief",
+    "capabilities": "fallback_default",
+    "escalation": "requester_answer",
+    "constraints": "inferred_from_brief"
+  },
+  "interview": [
+    {
+      "id": "q1",
+      "field": "audience",
+      "question": "Who will be asking the agent questions?",
+      "default": "Employees of the organisation",
+      "answer": "Shore-based office employees of Nordvik Maritime Lines in Rotterdam, Hamburg and London (not seafarers)",
+      "source": "requester"
+    },
+    {
+      "id": "q2",
+      "field": "tone",
+      "question": "What tone should the agent use?",
+      "default": "Professional, clear and concise",
+      "answer": "Friendly, plain English, short answers; always name the policy document and section number",
+      "source": "requester"
+    },
+    {
+      "id": "q3",
+      "field": "escalation",
+      "question": "Where should unanswerable questions be sent?",
+      "default": "Refer the user to the responsible team",
+      "answer": "HR Service Desk: hr-desk@nordvik-maritime.example or +31 10 555 0142 (ext. 5300)",
+      "source": "requester"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "code_of_conduct.pdf",
+      "kind": "pdf",
+      "words": 818,
+      "summary": "Code of Conduct Nordvik Maritime Lines Ltd | Document HR-CC-03 | Version 5.0 | Effective 1 January 2026 | Owner: Compliance 1. Purpose 1.1 This Code of Conduct sets out the standards of behaviour expected of every shore-based employee of Nordvik Maritime Lines Ltd (\"Nordvik\").",
+      "topics": [
+        "must",
+        "employe",
+        "nordvik",
+        "within",
+        "work"
+      ],
+      "source": "llm"
+    },
+    {
+      "doc_id": "leave_policy.pdf",
+      "kind": "pdf",
+      "words": 1006,
+      "summary": "Leave Policy Nordvik Maritime Lines Ltd | Document HR-LV-01 | Version 4.2 | Effective 1 January 2026 | Owner: Group HR 1. Purpose and scope 1.1 This policy sets out the leave entitlements of shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\").",
+      "topics": [
+        "leav",
+        "work",
+        "annual",
+        "year",
+        "employe"
+      ],
+      "source": "llm"
+    },
+    {
+      "doc_id": "travel_expenses_policy.pdf",
+      "kind": "pdf",
+      "words": 835,
+      "summary": "Travel and Expenses Policy Nordvik Maritime Lines Ltd | Document HR-TE-02 | Version 3.1 | Effective 1 January 2026 | Owner: Group Finance 1. Purpose and scope 1.1 This policy applies to all shore-based employees of Nordvik Maritime Lines Ltd (\"Nordvik\") who travel on company business, including visi",
+      "topics": [
+        "travel",
+        "employe",
+        "must",
+        "reimburs",
+        "leav"
+      ],
+      "source": "llm"
+    }
+  ],
+  "questions_asked": 3,
+  "max_questions": 5,
+  "errors": [],
+  "gaps": [
+    "how to read a salary slip"
+  ]
+}

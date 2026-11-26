@@ -54,6 +54,23 @@ def _label(col: str) -> str:
     return re.sub(r"_(usd|eur|days|day|no|id|number)$", "", col.strip().lower()).replace("_", " ").strip()
 
 
+_CLAUSE_NO = re.compile(r"^\s*\d+(?:\.\d+)+\.?\s*")  # "4.2 ", "10.1 ": a clause number, not a figure
+
+
+def weak_fact(fact: str) -> str | None:
+    """Why a key fact is useless as an exam target (a clause number, a bare number, one stray word), or None.
+
+    Small models copying numbered policies often "extract" ``5.1 For trips``; it would pass the in-passage check
+    but no correct answer would ever state it."""
+    rest = _CLAUSE_NO.sub("", fact).strip()
+    toks = tokenize(rest)
+    if not any(not t.isdigit() for t in toks):
+        return "has no word, only numbers or a clause number"
+    if len(toks) < 2:
+        return "is a single word after removing the clause number"
+    return None
+
+
 def csv_cases(doc: Doc, chunks: list[Chunk], n: int, rng: random.Random, skip_ids: set[str]) -> list[dict]:
     """Template questions such as 'What is the unit price of part P-1001?'; expected value = the cell."""
     if not doc.rows or len(doc.columns) < 2:
@@ -200,6 +217,8 @@ class EvalGenerator:
         for f in facts:
             if not isinstance(f, str) or not f.strip() or len(f.split()) > MAX_FACT_WORDS:
                 return f"key fact empty or too long: {str(f)[:60]!r}"
+            if case["type"] != "csv_row" and (why := weak_fact(f)):
+                return f"key fact {f!r} {why}"
             if not fact_in_text(f, source):
                 return f"key fact not found in source passage: {f!r}"
         if all(fact_in_text(f, q) for f in facts):

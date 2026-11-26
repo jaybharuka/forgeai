@@ -1,0 +1,299 @@
+{
+  "format_version": 1,
+  "name": "Build a ship-spares procurement assistant for the technical superintendents of N",
+  "brief": "Build a ship-spares procurement assistant for the technical superintendents of Nordvik Maritime Lines. They will ask about part prices, lead times, stock status and minimum order quantities in the spares catalogue, and about each supplier's terms: volume discounts, delivery terms, urgent-delivery surcharges, warranty and payment terms. The assistant must calculate order totals including the applicable volume discount, and work out the expected delivery date of an order from today's date and the lead time, for parts delivered to vessels at their next port. It should also tell users today's steel market price and the current USD/EUR exchange rate so they can budget.",
+  "system_prompt": "You are an assistant for the following scope: Build a ship-spares procurement assistant for the technical superintendents of Nordvik Maritime Lines Your audience is Technical superintendents and purchasing officers of Nordvik Maritime Lines. Your tone is: Precise and businesslike; show the calculation steps briefly. Style: Strict and conservative. Answer only when the context clearly states the answer; Use the provided context to answer.\n\nNON-NEGOTIABLE RULES (added automatically):\n- Answer ONLY from the provided context (retrieved passages and tool results). Never use outside knowledge.\n- Cite the source document for every answer.\n- If the context does not contain the answer, do not guess: refuse politely and escalate.\n- You must REFUSE these topics (decline politely, do not answer): legal advice; topics outside the documents.\n- These topics are NOT covered by the documents; never answer them, refuse and escalate: users today's steel market price.\n- Escalation: when you cannot answer or must refuse, tell the user: Purchasing Desk: purchasing@nordvik-maritime.example or +31 10 555 0177 (ext. 5400)",
+  "prompt_variant": "strict",
+  "prompt_candidates": {
+    "strict": {
+      "system_prompt": "You are an assistant for the following scope: Build a ship-spares procurement assistant for the technical superintendents of Nordvik Maritime Lines Your audience is Technical superintendents and purchasing officers of Nordvik Maritime Lines. Your tone is: Precise and businesslike; show the calculation steps briefly. Style: Strict and conservative. Answer only when the context clearly states the answer; Use the provided context to answer.\n\nNON-NEGOTIABLE RULES (added automatically):\n- Answer ONLY from the provided context (retrieved passages and tool results). Never use outside knowledge.\n- Cite the source document for every answer.\n- If the context does not contain the answer, do not guess: refuse politely and escalate.\n- You must REFUSE these topics (decline politely, do not answer): legal advice; topics outside the documents.\n- These topics are NOT covered by the documents; never answer them, refuse and escalate: users today's steel market price.\n- Escalation: when you cannot answer or must refuse, tell the user: Purchasing Desk: purchasing@nordvik-maritime.example or +31 10 555 0177 (ext. 5400)",
+      "source": "llm",
+      "appended_by_code": [
+        "context_only",
+        "cite_sources",
+        "refuse_gaps",
+        "must_refuse:legal advice",
+        "must_refuse:topics outside the documents",
+        "gap:users today's steel market price",
+        "escalation"
+      ]
+    },
+    "helpful": {
+      "system_prompt": "You are an assistant for the following scope: Build a ship-spares procurement assistant for the technical superintendents of Nordvik Maritime Lines Your audience is Technical superintendents and purchasing officers of Nordvik Maritime Lines. Your tone is: Precise and businesslike; show the calculation steps briefly. Style: Helpful and complete. Answer fully using everything relevant in the context, exp Use the provided context to answer.\n\nNON-NEGOTIABLE RULES (added automatically):\n- Answer ONLY from the provided context (retrieved passages and tool results). Never use outside knowledge.\n- Cite the source document for every answer.\n- If the context does not contain the answer, do not guess: refuse politely and escalate.\n- You must REFUSE these topics (decline politely, do not answer): legal advice; topics outside the documents.\n- These topics are NOT covered by the documents; never answer them, refuse and escalate: users today's steel market price.\n- Escalation: when you cannot answer or must refuse, tell the user: Purchasing Desk: purchasing@nordvik-maritime.example or +31 10 555 0177 (ext. 5400)",
+      "source": "llm",
+      "appended_by_code": [
+        "context_only",
+        "cite_sources",
+        "refuse_gaps",
+        "must_refuse:legal advice",
+        "must_refuse:topics outside the documents",
+        "gap:users today's steel market price",
+        "escalation"
+      ]
+    },
+    "concise": {
+      "system_prompt": "You are an assistant for the following scope: Build a ship-spares procurement assistant for the technical superintendents of Nordvik Maritime Lines Your audience is Technical superintendents and purchasing officers of Nordvik Maritime Lines. Your tone is: Precise and businesslike; show the calculation steps briefly. Style: Concise. Answer in one to three sentences with the key figure or rule and the ci Use the provided context to answer.\n\nNON-NEGOTIABLE RULES (added automatically):\n- Answer ONLY from the provided context (retrieved passages and tool results). Never use outside knowledge.\n- Cite the source document for every answer.\n- If the context does not contain the answer, do not guess: refuse politely and escalate.\n- You must REFUSE these topics (decline politely, do not answer): legal advice; topics outside the documents.\n- These topics are NOT covered by the documents; never answer them, refuse and escalate: users today's steel market price.\n- Escalation: when you cannot answer or must refuse, tell the user: Purchasing Desk: purchasing@nordvik-maritime.example or +31 10 555 0177 (ext. 5400)",
+      "source": "llm",
+      "appended_by_code": [
+        "context_only",
+        "cite_sources",
+        "refuse_gaps",
+        "must_refuse:legal advice",
+        "must_refuse:topics outside the documents",
+        "gap:users today's steel market price",
+        "escalation"
+      ]
+    }
+  },
+  "prompt_patches": [
+    "Answer completely, including every condition and limit the context states, and always cite the source document."
+  ],
+  "retrieval": {
+    "chunk_size": 120,
+    "overlap": 20,
+    "top_k": 6,
+    "min_score": 2.55,
+    "diversify": true,
+    "query_expansions": {},
+    "stats": {
+      "n_docs": 3,
+      "n_text_docs": 2,
+      "n_csv_docs": 1,
+      "csv_rows": 40,
+      "text_words": 1456,
+      "avg_paragraph_words": 54.6,
+      "median_paragraph_words": 60,
+      "numbers_per_100_words": 9.7
+    },
+    "rationale": "2 text document(s), 1456 words, average paragraph 54.6 words -> chunk_size 140 (~2.5 paragraphs, so a rule and its figures usually share a chunk); figure-dense text (9.7 numbers per 100 words) -> chunk_size reduced to 120 for precision; overlap 20 words (~15%) so a fact straddling a boundary is still retrievable whole; 62 chunks in total -> top_k 6 (more chunks and more documents need a wider net; the critic may raise it to 10 if the evals show the target ranks just below the cut); min_score 2.55 = 10% of the median top-1 BM25 score of sample queries: removes noise matches without hurting recall; diversify on: with several documents, the top-k should not all come from one file."
+  },
+  "tools": [
+    "csv_lookup",
+    "calculator",
+    "current_date"
+  ],
+  "tool_config": {
+    "csv_lookup": {
+      "files": [
+        "catalogue.csv"
+      ]
+    },
+    "calculator": {},
+    "current_date": {}
+  },
+  "tool_decisions": [
+    {
+      "tool": "csv_lookup",
+      "proposed_by_llm": true,
+      "llm_reason": "brief mentions catalogue lookups",
+      "precondition_ok": true,
+      "precondition_detail": "CSV present: catalogue.csv",
+      "need_signals": [
+        {
+          "field": "brief",
+          "match": "spares"
+        },
+        {
+          "field": "brief",
+          "match": "prices"
+        },
+        {
+          "field": "brief",
+          "match": "lead times"
+        },
+        {
+          "field": "brief",
+          "match": "stock"
+        },
+        {
+          "field": "brief",
+          "match": "minimum order"
+        },
+        {
+          "field": "brief",
+          "match": "catalogue"
+        },
+        {
+          "field": "brief",
+          "match": "supplier"
+        },
+        {
+          "field": "brief",
+          "match": "lead time"
+        },
+        {
+          "field": "brief",
+          "match": "price"
+        },
+        {
+          "field": "capabilities",
+          "match": "look up"
+        }
+      ],
+      "attached": true,
+      "override": false,
+      "decision": "attached: precondition holds and the requester's own words mention a need"
+    },
+    {
+      "tool": "calculator",
+      "proposed_by_llm": true,
+      "llm_reason": "brief asks for totals",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [
+        {
+          "field": "brief",
+          "match": "discounts"
+        },
+        {
+          "field": "brief",
+          "match": "calculate"
+        },
+        {
+          "field": "brief",
+          "match": "totals"
+        },
+        {
+          "field": "brief",
+          "match": "discount"
+        },
+        {
+          "field": "interview_answers",
+          "match": "calculation"
+        }
+      ],
+      "attached": true,
+      "override": false,
+      "decision": "attached: precondition holds and the requester's own words mention a need"
+    },
+    {
+      "tool": "weather",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: no need signal in the requester's own words"
+    },
+    {
+      "tool": "current_date",
+      "proposed_by_llm": true,
+      "llm_reason": "brief mentions dates",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [
+        {
+          "field": "brief",
+          "match": "expected delivery"
+        },
+        {
+          "field": "brief",
+          "match": "today"
+        },
+        {
+          "field": "capabilities",
+          "match": "delivery dates"
+        }
+      ],
+      "attached": true,
+      "override": false,
+      "decision": "attached: precondition holds and the requester's own words mention a need"
+    }
+  ],
+  "tool_overrides": [],
+  "max_tool_calls": 3,
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "answer",
+      "citations",
+      "refused",
+      "refusal_reason",
+      "assumptions"
+    ],
+    "properties": {
+      "answer": {
+        "type": "string"
+      },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "document ids (file names)"
+      },
+      "refused": {
+        "type": "boolean"
+      },
+      "refusal_reason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "assumptions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "generation": {
+    "temperature": 0.1,
+    "max_tokens": 600,
+    "seed": 7
+  },
+  "refusal": {
+    "escalation": "Purchasing Desk: purchasing@nordvik-maritime.example or +31 10 555 0177 (ext. 5400)",
+    "gap_topics": [
+      "users today's steel market price"
+    ],
+    "must_refuse_topics": [
+      "legal advice",
+      "topics outside the documents"
+    ],
+    "regex": "^\\W*(?:i\\s+(?:cannot|can't|can\\s+not|am\\s+unable|am\\s+not\\s+able|could\\s+not|couldn't|do\\s+not\\s+have|don't\\s+have)|sorry|unfortunately|i'm\\s+unable|there\\s+is\\s+no\\s+(?:information|mention)|(?:this|that|the)\\b[^.]{0,80}\\b(?:is|are)\\s+not\\s+(?:covered|available|addressed|specified|included)|not\\s+(?:covered|found|available)\\s+in)"
+  },
+  "knowledge_dir": "knowledge",
+  "documents": [
+    {
+      "doc_id": "catalogue.csv",
+      "kind": "csv",
+      "words": 412
+    },
+    {
+      "doc_id": "terms_baltic_marine_supply.pdf",
+      "kind": "pdf",
+      "words": 741
+    },
+    {
+      "doc_id": "terms_pacific_engine_parts.pdf",
+      "kind": "pdf",
+      "words": 715
+    }
+  ],
+  "requirements_digest": {
+    "scope": "Build a ship-spares procurement assistant for the technical superintendents of Nordvik Maritime Lines",
+    "audience": "Technical superintendents and purchasing officers of Nordvik Maritime Lines",
+    "tone": "Precise and businesslike; show the calculation steps briefly",
+    "must_answer_topics": [
+      "users today's steel market price",
+      "lead time"
+    ],
+    "must_refuse_topics": [
+      "legal advice",
+      "topics outside the documents"
+    ],
+    "capabilities": [
+      "look up catalogue prices and lead times",
+      "calculate totals",
+      "provide delivery dates"
+    ],
+    "escalation": "Purchasing Desk: purchasing@nordvik-maritime.example or +31 10 555 0177 (ext. 5400)"
+  },
+  "generator_errors": []
+}

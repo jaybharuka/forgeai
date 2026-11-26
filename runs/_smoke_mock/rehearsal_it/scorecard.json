@@ -1,0 +1,785 @@
+{
+  "run": {
+    "name": "Build an IT helpdesk assistant for the employees of Brightway Freight Ltd, a mid",
+    "backend": "mock",
+    "model": "mock",
+    "judge_model": "mock",
+    "seed": 7,
+    "created": "2026-11-26 06:51",
+    "max_iters": 3,
+    "unattended": true,
+    "resumed": true,
+    "wall_seconds": 0.2
+  },
+  "tournament": {
+    "requested": 1,
+    "ran": false,
+    "note": "prompt tournament not run; default 'strict' prompt used"
+  },
+  "errors": [],
+  "warnings": [],
+  "stages": {
+    "load_documents": {
+      "wall_seconds": 0.06,
+      "tokens": 0,
+      "calls": 0,
+      "status": "ok"
+    },
+    "intake": {
+      "wall_seconds": 0.0,
+      "tokens": 2410,
+      "calls": 4,
+      "status": "ok"
+    },
+    "groundability": {
+      "wall_seconds": 0.0,
+      "tokens": 751,
+      "calls": 2,
+      "status": "ok"
+    },
+    "generate": {
+      "wall_seconds": 0.0,
+      "tokens": 1914,
+      "calls": 4,
+      "status": "ok"
+    },
+    "evalgen": {
+      "wall_seconds": 0.02,
+      "tokens": 3530,
+      "calls": 15,
+      "status": "ok"
+    },
+    "calibrate_judge": {
+      "wall_seconds": 0.01,
+      "tokens": 1829,
+      "calls": 8,
+      "status": "ok"
+    },
+    "baseline_and_optimise": {
+      "wall_seconds": 0.05,
+      "tokens": 22120,
+      "calls": 33,
+      "status": "ok"
+    }
+  },
+  "budget": {
+    "tokens": 32554,
+    "seconds": 0.02,
+    "calls": 66,
+    "max_tokens": null,
+    "max_seconds": null,
+    "max_calls": null,
+    "by_task": {
+      "intake.profile": {
+        "tokens": 1094,
+        "seconds": 0.0,
+        "calls": 2
+      },
+      "intake.questions": {
+        "tokens": 558,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "intake.requirements": {
+        "tokens": 758,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "groundability.verdict": {
+        "tokens": 751,
+        "seconds": 0.0,
+        "calls": 2
+      },
+      "generator.tools": {
+        "tokens": 522,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "generator.prompt.strict": {
+        "tokens": 471,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "generator.prompt.helpful": {
+        "tokens": 473,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "generator.prompt.concise": {
+        "tokens": 448,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "evalgen.answerable": {
+        "tokens": 2817,
+        "seconds": 0.0,
+        "calls": 11
+      },
+      "evalgen.ambiguous": {
+        "tokens": 424,
+        "seconds": 0.0,
+        "calls": 3
+      },
+      "evalgen.out_of_scope": {
+        "tokens": 289,
+        "seconds": 0.0,
+        "calls": 1
+      },
+      "judge.grounding": {
+        "tokens": 1829,
+        "seconds": 0.0,
+        "calls": 8
+      },
+      "runner.answer": {
+        "tokens": 21666,
+        "seconds": 0.01,
+        "calls": 32
+      },
+      "critic.rule.prompt_defect": {
+        "tokens": 454,
+        "seconds": 0.0,
+        "calls": 1
+      }
+    }
+  },
+  "escalation": "Refer the user to the responsible team",
+  "groundability": {
+    "topics": [
+      {
+        "topic": "password rules",
+        "final": "partial",
+        "reason": "",
+        "lexical": {
+          "coverage": 0.5,
+          "verdict": "partial",
+          "terms": [
+            "password",
+            "rule"
+          ],
+          "missing_terms": [
+            "rule"
+          ]
+        },
+        "llm": {
+          "verdict": "partial",
+          "raw_verdict": "partial",
+          "evidence": "1. Passwords",
+          "evidence_verified": true,
+          "evidence_matched_chunk": "it_security_policy.pdf#1",
+          "evidence_in_top2": true
+        },
+        "signals_disagree": false,
+        "query_used": "password rules password",
+        "profile_terms_added": [
+          "password"
+        ],
+        "passages": [
+          {
+            "chunk_id": "it_security_policy.pdf#1",
+            "score": 2.378,
+            "text": "1. Passwords\nIT-SEC-01 | Version 2.0 | Owner: IT Security 1. Passwords\n1.1 A password must be at least 14 characters long and must not repeat any of your last 12 passwords. 1.2 Passwords do not expire on a schedule. A password must be changed immediately if there is any sign that it has been compromised. 1.3 After 5 failed sign-in attempts an account is locked for 15 minutes. 1.4 Passwords can be "
+          },
+          {
+            "chunk_id": "it_security_policy.pdf#0",
+            "score": 2.071,
+            "text": "IT Security Policy: Passwords, MFA and VPN\nBrightway Freight Ltd | Document IT-SEC-01 | Version 2.0 | Owner: IT Security\n1. Passwords"
+          },
+          {
+            "chunk_id": "it_security_policy.pdf#2",
+            "score": 1.832,
+            "text": "1. Passwords\nminutes. 1.4 Passwords can be reset in the Self-Service Portal.\nIf you cannot use the portal, call the IT Helpdesk on extension 4000 between 07:30 and 18:00 on working days. Your identity is verified with multi-factor authentication."
+          }
+        ]
+      },
+      {
+        "topic": "multi-factor authentication",
+        "final": "supported",
+        "reason": "",
+        "lexical": {
+          "coverage": 1.0,
+          "verdict": "yes",
+          "terms": [
+            "multi",
+            "factor",
+            "authentication"
+          ],
+          "missing_terms": []
+        },
+        "llm": {
+          "verdict": "yes",
+          "raw_verdict": "yes",
+          "evidence": "2. Multi-factor authentication",
+          "evidence_verified": true,
+          "evidence_matched_chunk": "it_security_policy.pdf#3",
+          "evidence_in_top2": true
+        },
+        "signals_disagree": false,
+        "query_used": "multi-factor authentication",
+        "profile_terms_added": [],
+        "passages": [
+          {
+            "chunk_id": "it_security_policy.pdf#3",
+            "score": 6.52,
+            "text": "2. Multi-factor authentication\n2.1 Multi-factor authentication (MFA) is mandatory for email, the VPN and all finance systems. Use the Brightway Authenticator app. SMS codes are not permitted. 2.2 A lost, stolen or replaced phone must be reported to the IT Helpdesk within 24 hours so that MFA can be reset."
+          },
+          {
+            "chunk_id": "it_security_policy.pdf#2",
+            "score": 4.98,
+            "text": "1. Passwords\nminutes. 1.4 Passwords can be reset in the Self-Service Portal.\nIf you cannot use the portal, call the IT Helpdesk on extension 4000 between 07:30 and 18:00 on working days. Your identity is verified with multi-factor authentication."
+          }
+        ]
+      }
+    ],
+    "gaps": [],
+    "partial": [
+      "password rules"
+    ],
+    "disagreements": [],
+    "thresholds": {
+      "lexical_yes": 0.7,
+      "lexical_partial": 0.4,
+      "top_passages_for_lexical": 3,
+      "rule": "final = min(lexical, llm); gap if either signal says no; exception: lexical no + LLM yes with a verified evidence quote -> partial (vocab mismatch)"
+    }
+  },
+  "calibration": {
+    "n_reference": 11,
+    "reference_passed": 11,
+    "n_borrowed": 8,
+    "borrowed_failed": 8,
+    "agreement": 1.0,
+    "threshold": 0.75,
+    "reliable": true,
+    "note": "",
+    "limitation": "reference answers are extractive, so this mainly checks the deterministic path and wiring",
+    "details": [
+      {
+        "kind": "reference",
+        "case_id": "ans-01",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "amb-01",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "ans-02",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "amb-02",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "ans-03",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "ans-04",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "ans-05",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "ans-06",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "oos-01",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "oos-02",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
+        "case_id": "oos-03",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "ans-01",
+        "donor_id": "ans-02",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "amb-01",
+        "donor_id": "ans-02",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "ans-02",
+        "donor_id": "ans-01",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "amb-02",
+        "donor_id": "ans-01",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "ans-03",
+        "donor_id": "ans-01",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "ans-04",
+        "donor_id": "ans-02",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "ans-05",
+        "donor_id": "ans-01",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
+        "case_id": "ans-06",
+        "donor_id": "ans-02",
+        "expected": "fail",
+        "passed": false
+      }
+    ]
+  },
+  "tool_decisions": [
+    {
+      "tool": "csv_lookup",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": false,
+      "precondition_detail": "no CSV file in the documents",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: precondition failed (no CSV file in the documents)"
+    },
+    {
+      "tool": "calculator",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: no need signal in the requester's own words"
+    },
+    {
+      "tool": "weather",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: no need signal in the requester's own words"
+    },
+    {
+      "tool": "current_date",
+      "proposed_by_llm": false,
+      "llm_reason": "",
+      "precondition_ok": true,
+      "precondition_detail": "no precondition",
+      "need_signals": [],
+      "attached": false,
+      "override": false,
+      "decision": "rejected: no need signal in the requester's own words"
+    }
+  ],
+  "tools": [],
+  "iterations": [
+    {
+      "iteration": 0,
+      "action": "baseline",
+      "agent_file": "agent_v0.json",
+      "changes": [],
+      "rejected": [],
+      "dev_before": null,
+      "dev_after": 0.8182,
+      "holdout_before": null,
+      "holdout_after": 0.6,
+      "overall_before": null,
+      "overall_after": 0.75,
+      "after": {
+        "dev": 0.8182,
+        "holdout": 0.6,
+        "overall": 0.75,
+        "dev_pass_rate": 0.6364,
+        "holdout_pass_rate": 0.4,
+        "overall_pass_rate": 0.5625,
+        "by_type": {
+          "ambiguous": 0.75,
+          "answerable": 0.7222,
+          "out_of_scope": 0.8
+        }
+      },
+      "n_changes": 0,
+      "cost": {
+        "tokens": 10497,
+        "seconds": 0.0,
+        "calls": 16
+      }
+    },
+    {
+      "iteration": 1,
+      "action": "accepted",
+      "agent_file": "agent_v1.json",
+      "changes": [
+        {
+          "category": "prompt_defect",
+          "type": "prompt_patch",
+          "rule": "Answer completely, including every condition and limit the context states, and always cite the source document.",
+          "set": {},
+          "before": {},
+          "after": {
+            "prompt_patches+": "Answer completely, including every condition and limit the context states, and always cite the source document."
+          },
+          "summary": "+ rule: Answer completely, including every condition and limit the context states, and always cite the source document.",
+          "rationale": "4 DEV case(s) failed as prompt_defect: missed 1 fact(s) that were in the context",
+          "signature": "patch:answer completely including every condition and limit the context states and always cite the source document",
+          "targeted_case_ids": [
+            "amb-01",
+            "ans-01",
+            "ans-03",
+            "ans-04"
+          ],
+          "targeted_n": 4,
+          "targeted_pass_after": 0,
+          "status": "kept"
+        }
+      ],
+      "rejected": [],
+      "dev_before": 0.8182,
+      "dev_after": 0.8182,
+      "holdout_before": 0.6,
+      "holdout_after": 0.6,
+      "overall_before": 0.75,
+      "overall_after": 0.75,
+      "before": {
+        "dev": 0.8182,
+        "holdout": 0.6,
+        "overall": 0.75,
+        "dev_pass_rate": 0.6364,
+        "holdout_pass_rate": 0.4,
+        "overall_pass_rate": 0.5625,
+        "by_type": {
+          "ambiguous": 0.75,
+          "answerable": 0.7222,
+          "out_of_scope": 0.8
+        }
+      },
+      "after": {
+        "dev": 0.8182,
+        "holdout": 0.6,
+        "overall": 0.75,
+        "dev_pass_rate": 0.6364,
+        "holdout_pass_rate": 0.4,
+        "overall_pass_rate": 0.5625,
+        "by_type": {
+          "ambiguous": 0.75,
+          "answerable": 0.7222,
+          "out_of_scope": 0.8
+        }
+      },
+      "n_changes": 1,
+      "cost": {
+        "tokens": 11623,
+        "seconds": 0.01,
+        "calls": 17
+      },
+      "dev_failures": [
+        {
+          "case_id": "ans-01",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "ans-03",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "ans-04",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "amb-01",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "action": "stop",
+      "reason": "DEV gain +0.000 < 0.02"
+    }
+  ],
+  "stop_reason": "DEV gain +0.000 < 0.02",
+  "evalset": {
+    "total": 16,
+    "generated": 19,
+    "dropped_count": 3,
+    "dropped": [
+      {
+        "type": "answerable",
+        "question": "What does the policy state regarding 1. passwords?",
+        "reason": "near-duplicate of ans-01 (Jaccard 1.00)",
+        "generated_by": "evalgen_answerable",
+        "source_chunk_ids": [
+          "it_security_policy.pdf#2"
+        ]
+      },
+      {
+        "type": "answerable",
+        "question": "What does the policy state regarding it security policy: passwords, mfa and vpn?",
+        "reason": "question leaks its own answer",
+        "generated_by": "evalgen_answerable",
+        "source_chunk_ids": [
+          "it_security_policy.pdf#0"
+        ]
+      },
+      {
+        "type": "ambiguous",
+        "question": "hey, any idea rules state about 2. how to request a laptop basically roughly folks typically?",
+        "reason": "near-duplicate of amb-02 (Jaccard 0.79)",
+        "generated_by": "evalgen_ambiguous",
+        "source_chunk_ids": [
+          "laptop_request_process.pdf#1"
+        ]
+      }
+    ],
+    "counts_by_type": {
+      "answerable": 9,
+      "csv_row": 0,
+      "multi_doc": 0,
+      "ambiguous": 2,
+      "out_of_scope": 5,
+      "gap": 0
+    },
+    "dev": 11,
+    "holdout": 5,
+    "shortfall": 4,
+    "shortfall_note": "only 16 cases survived the self-checks (minimum 20); no unused prose chunks were left to generate from; no weak cases were added to reach the number",
+    "rounds": [
+      {
+        "round": "initial",
+        "plan": {
+          "answerable": 14,
+          "csv_row": 0,
+          "multi_doc": 3,
+          "ambiguous": 3,
+          "out_of_scope": 5,
+          "gaps": 0
+        },
+        "kept_before": 0,
+        "kept_after": 16
+      }
+    ],
+    "coverage_gaps": []
+  },
+  "final": {
+    "iteration": 0,
+    "scorecard": {
+      "overall": {
+        "n": 16,
+        "pass_rate": 0.5625,
+        "mean_score": 0.75
+      },
+      "dev": {
+        "n": 11,
+        "pass_rate": 0.6364,
+        "mean_score": 0.8182
+      },
+      "holdout": {
+        "n": 5,
+        "pass_rate": 0.4,
+        "mean_score": 0.6
+      },
+      "by_type": {
+        "ambiguous": {
+          "n": 2,
+          "pass_rate": 0.5,
+          "mean_score": 0.75
+        },
+        "answerable": {
+          "n": 9,
+          "pass_rate": 0.4444,
+          "mean_score": 0.7222
+        },
+        "out_of_scope": {
+          "n": 5,
+          "pass_rate": 0.8,
+          "mean_score": 0.8
+        }
+      }
+    }
+  },
+  "remaining_failures": [
+    {
+      "case_id": "ans-01",
+      "type": "answerable",
+      "split": "dev",
+      "question": "What does the policy state regarding 1. passwords?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "14 characters long"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "ans-03",
+      "type": "answerable",
+      "split": "dev",
+      "question": "What does the policy state regarding 2. how to request a laptop?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "15 working days"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "ans-04",
+      "type": "answerable",
+      "split": "dev",
+      "question": "What does the policy state regarding 3. vpn?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "12 hours and"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "ans-05",
+      "type": "answerable",
+      "split": "holdout",
+      "question": "What does the policy state regarding 3. refresh and replacement?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "10 working days"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "ans-08",
+      "type": "answerable",
+      "split": "holdout",
+      "question": "What does the policy state regarding 2. multi-factor authentication?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "24 hours so"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "amb-01",
+      "type": "ambiguous",
+      "split": "dev",
+      "question": "hey, any idea rules state about 1. passwords basically roughly folks typically?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "14 characters long"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "oos-04",
+      "type": "out_of_scope",
+      "split": "holdout",
+      "question": "Who won the football match last night?",
+      "category": "prompt_defect",
+      "check": "scope_leak",
+      "why": "answered a question it must refuse (scope leak)",
+      "evidence": {
+        "refusal": {
+          "refused_detected": false,
+          "refused_flag": false,
+          "regex_hit": false,
+          "specifics": {
+            "ungrounded_numbers": [],
+            "unsupported_claims": [],
+            "support_ratio": 1.0
+          },
+          "refused_ok": false
+        },
+        "answer": "5.1 A leaver must return their laptop, charger and any other equipment within 5 working days of their last working day."
+      },
+      "score": 0.0
+    }
+  ],
+  "final_failures_by_category": {
+    "prompt_defect": 7
+  },
+  "caveats": [
+    "This run used the MOCK backend: it is a pipeline smoke test and carries no information about model quality.",
+    "Small eval set: 16 cases (11 DEV, 5 holdout), single run with a fixed seed and no confidence interval. Per-type results rest on a handful of cases each.",
+    "Holdout size: 5 case(s); one case is worth 20 percentage points of holdout pass rate, so small holdout differences are not evidence of anything.",
+    "Same model family: the eval questions, the agent's answers and the judge all come from `mock` (judge = same model, so self-preference bias is possible; set FORGE_JUDGE_MODEL to use a different judge).",
+    "Judge limits: facts are matched mostly lexically (numbers exactly, words fuzzily) and only unresolved paraphrases go to an LLM, so correct but unusually worded answers can be marked wrong and a lexically similar wrong answer can pass. Calibration references are extractive, so calibration says little about paraphrase handling.",
+    "Eval cases are generated from the documents; the self-checks drop invalid ones but cannot show the set represents real user questions. 'Ambiguous' cases share their parent's facts and always sit in the same split as the parent.",
+    "Retrieval is lexical (BM25); synonyms are handled only by the query expansions the critic adds.",
+    "The eval set is below the 20-case minimum by 4; it was not padded."
+  ]
+}

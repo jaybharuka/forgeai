@@ -1,0 +1,45 @@
+{
+  "topics": [
+    {
+      "topic": "how to read a salary slip",
+      "final": "gap",
+      "reason": "",
+      "lexical": {
+        "coverage": 0.0,
+        "verdict": "no",
+        "terms": [
+          "read",
+          "salary",
+          "slip"
+        ],
+        "missing_terms": [
+          "read",
+          "salary",
+          "slip"
+        ]
+      },
+      "llm": {
+        "verdict": "no",
+        "raw_verdict": "no",
+        "evidence": "",
+        "evidence_verified": false,
+        "note": "no passages retrieved; model not consulted"
+      },
+      "signals_disagree": false,
+      "query_used": "how to read a salary slip",
+      "profile_terms_added": [],
+      "passages": []
+    }
+  ],
+  "gaps": [
+    "how to read a salary slip"
+  ],
+  "partial": [],
+  "disagreements": [],
+  "thresholds": {
+    "lexical_yes": 0.7,
+    "lexical_partial": 0.4,
+    "top_passages_for_lexical": 3,
+    "rule": "final = min(lexical, llm); gap if either signal says no; exception: lexical no + LLM yes with a verified evidence quote -> partial (vocab mismatch)"
+  }
+}

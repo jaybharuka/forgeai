@@ -255,3 +255,22 @@ def test_split_without_children_is_unchanged_and_orphans_are_independent():
     stratified_split(cases, 3)
     assert sum(c["split"] == "holdout" for c in cases if c["type"] == "answerable") == 3
     assert next(c for c in cases if c["type"] == "ambiguous")["split"] == "dev"
+
+
+# ---- weak facts (clause numbers etc.) ------------------------------------------------------------------------
+@pytest.mark.parametrize("fact,weak", [
+    ("5.1 For trips", True), ("4.2 Exception for", True), ("03", True), ("25", True), ("10.1", True), ("75", True),
+    ("USD 180 per night", False), ("25 working days", False), ("24 hours", False), ("4.2 less than 1 year of service", False),
+    ("receipts are mandatory", False), ("12 months", False),
+])
+def test_weak_fact_detection(fact, weak):
+    from forgeai.evalgen import weak_fact
+    assert (weak_fact(fact) is not None) is weak
+
+
+def test_clause_number_facts_are_dropped_with_a_reason(big_corpus, monkeypatch):
+    only(monkeypatch, "evalgen.answerable", lambda m: json.dumps(
+        {"question": "What does the policy state about leave entitlement for staff?", "key_facts": ["10.1"]}))
+    ev = run(big_corpus)
+    assert any("has no word, only numbers or a clause number" in d["reason"] for d in ev["audit"]["dropped"])
+    assert all(c["type"] != "answerable" for c in ev["cases"])

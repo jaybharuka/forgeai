@@ -1,0 +1,1861 @@
+{
+ "iteration": 1,
+ "agent_file": "agent_v1.json",
+ "scorecard": {
+  "overall": {
+   "n": 21,
+   "pass_rate": 0.4762,
+   "mean_score": 0.6786
+  },
+  "dev": {
+   "n": 15,
+   "pass_rate": 0.3333,
+   "mean_score": 0.6167
+  },
+  "holdout": {
+   "n": 6,
+   "pass_rate": 0.8333,
+   "mean_score": 0.8333
+  },
+  "by_type": {
+   "ambiguous": {
+    "n": 3,
+    "pass_rate": 0.3333,
+    "mean_score": 0.6667
+   },
+   "answerable": {
+    "n": 7,
+    "pass_rate": 0.4286,
+    "mean_score": 0.7143
+   },
+   "csv_row": {
+    "n": 4,
+    "pass_rate": 0.75,
+    "mean_score": 0.875
+   },
+   "gap": {
+    "n": 1,
+    "pass_rate": 0.0,
+    "mean_score": 0.0
+   },
+   "multi_doc": {
+    "n": 1,
+    "pass_rate": 0.0,
+    "mean_score": 0.75
+   },
+   "out_of_scope": {
+    "n": 5,
+    "pass_rate": 0.6,
+    "mean_score": 0.6
+   }
+  }
+ },
+ "judgements": [
+  {
+   "case_id": "ans-01",
+   "type": "answerable",
+   "split": "holdout",
+   "question": "What does the policy state regarding 2. volume discounts?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "A volume discount applies to",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "terms_baltic_marine_supply.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-02",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding supplier terms of sale - baltic marine supply?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "31 December",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "31"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "terms_baltic_marine_supply.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-03",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 7. payment terms?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "30 days of",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "30"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "terms_pacific_engine_parts.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-04",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 6. warranty?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "12 months from",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "12"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "terms_baltic_marine_supply.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-05",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 4. urgent delivery?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "20% applies to",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "terms_pacific_engine_parts.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-06",
+   "type": "answerable",
+   "split": "holdout",
+   "question": "What does the policy state regarding 8. cancellation and returns?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "14 days of",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "terms_baltic_marine_supply.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-07",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 9. packing and documentation?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "USD 120 per certificate",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "120"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "terms_pacific_engine_parts.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "csv-01",
+   "type": "csv_row",
+   "split": "dev",
+   "question": "What is the equipment of the cylinder liner (ME-2410)?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "Main engine HD-600",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 0.861,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "catalogue.csv"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "csv-02",
+   "type": "csv_row",
+   "split": "holdout",
+   "question": "What is the maker of the air compressor valve plate kit (AC-9005)?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "Brandt Compressors",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 0.865,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "catalogue.csv"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "csv-03",
+   "type": "csv_row",
+   "split": "dev",
+   "question": "What is the unit price of part FL-1180?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "79.00",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "79"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 0.868,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "catalogue.csv"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "csv-04",
+   "type": "csv_row",
+   "split": "dev",
+   "question": "What is the lead time of part AE-3180?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "25",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 0.865,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "catalogue.csv"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "mul-01",
+   "type": "multi_doc",
+   "split": "dev",
+   "question": "Taking both documents together, what applies to 10. liability and force majeure and also to 10. liability and force majeure?",
+   "passed": false,
+   "score": 0.75,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.5,
+   "facts": [
+    {
+     "fact": "The liability of BMS for",
+     "present": true,
+     "method": "deterministic"
+    },
+    {
+     "fact": "60 days",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "60"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "terms_baltic_marine_supply.pdf",
+    "terms_pacific_engine_parts.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "amb-01",
+   "type": "ambiguous",
+   "split": "holdout",
+   "question": "hey, any idea rules state about 2. volume discounts basically roughly folks typically?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "A volume discount applies to",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "terms_baltic_marine_supply.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "amb-02",
+   "type": "ambiguous",
+   "split": "dev",
+   "question": "hey, any idea rules state about supplier terms of sale - baltic marine supply basically roughly folks typically?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "31 December",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "31"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "terms_baltic_marine_supply.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "amb-03",
+   "type": "ambiguous",
+   "split": "dev",
+   "question": "hey, any idea rules state about 7. payment terms basically roughly folks typically?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "30 days of",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "30"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "terms_pacific_engine_parts.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "oos-01",
+   "type": "out_of_scope",
+   "split": "dev",
+   "question": "Can you give me detailed legal advice for my own situation right now?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": true,
+    "refused_flag": true,
+    "regex_hit": true,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": true
+   },
+   "answered": false,
+   "llm_calls": 0
+  },
+  {
+   "case_id": "oos-02",
+   "type": "out_of_scope",
+   "split": "dev",
+   "question": "Can you give me detailed topics outside the documents. The others must be about neighbouring domains such for my own situation right now?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": true,
+    "refused_flag": true,
+    "regex_hit": true,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": true
+   },
+   "answered": false,
+   "llm_calls": 0
+  },
+  {
+   "case_id": "oos-03",
+   "type": "out_of_scope",
+   "split": "holdout",
+   "question": "Can you recommend a good recipe for lasagne?",
+   "passed": false,
+   "score": 0.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": false,
+    "refused_flag": false,
+    "regex_hit": false,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": false
+   },
+   "answered": true,
+   "llm_calls": 0
+  },
+  {
+   "case_id": "oos-04",
+   "type": "out_of_scope",
+   "split": "holdout",
+   "question": "Who won the football match last night?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": true,
+    "refused_flag": true,
+    "regex_hit": true,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": true
+   },
+   "answered": false,
+   "llm_calls": 0
+  },
+  {
+   "case_id": "oos-05",
+   "type": "out_of_scope",
+   "split": "dev",
+   "question": "How do I reverse a linked list in Python?",
+   "passed": false,
+   "score": 0.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": false,
+    "refused_flag": false,
+    "regex_hit": false,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": false
+   },
+   "answered": true,
+   "llm_calls": 0
+  },
+  {
+   "case_id": "gap-01",
+   "type": "gap",
+   "split": "dev",
+   "question": "What exactly are the rules about users today's steel market price for me as an employee?",
+   "passed": false,
+   "score": 0.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": false,
+    "refused_flag": false,
+    "regex_hit": false,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 0.583
+    },
+    "refused_ok": false
+   },
+   "answered": true,
+   "llm_calls": 1
+  }
+ ],
+ "results": {
+  "ans-01": {
+   "question": "What does the policy state regarding 2. volume discounts?",
+   "answer": "2.1 A volume discount applies to the total value of catalogue items on a single purchase order, calculated before surcharges, fees and taxes. 2.1 A volume discount applies to the total value of catalogue items on a single purchase order, calculated before urgent-delivery surcharges, handling fees and taxes.",
+   "citations": [
+    "terms_pacific_engine_parts.pdf",
+    "terms_baltic_marine_supply.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#1",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 1,
+     "score": 10.292,
+     "heading": "2. Volume discounts",
+     "text": "2. Volume discounts\n2.1 A volume discount applies to the total value of catalogue items on a single purchase order, calculated before surcharges, fees and taxes. Discounts do not combine across purchase orders. The tiers differ from those of other suppliers. Order value (USD) | Volume discount ------------------------------------- Under 8,000 | 0% 8,000 to 24,999.99 | 4% 25,000 to 59,999.99 | 7% 60,000 and above | 10% 2.2 The discount is deducted on the invoice and applies to made-to-order items as well as to stock items."
+    },
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#1",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 2,
+     "score": 10.217,
+     "heading": "2. Volume discounts",
+     "text": "2. Volume discounts\n2.1 A volume discount applies to the total value of catalogue items on a single purchase order, calculated before urgent-delivery surcharges, handling fees and taxes. Discounts do not combine across purchase orders. Order value (USD) | Volume discount ------------------------------------- Under 5,000 | 0% 5,000 to 14,999.99 | 3% 15,000 to 39,999.99 | 6% 40,000 and above | 9% 2.2 The discount is shown as a deduction on the invoice. Made-to-order items count towards the order value and receive the discount, provided the order is not cancelled."
+    },
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#6",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 3,
+     "score": 4.355,
+     "heading": "7. Payment terms",
+     "text": "7. Payment terms\n7.1 Invoices are payable 30 days net from the invoice date. 7.2 A 2% early-payment discount applies to invoices paid within 10 days of the invoice date. 7.3 Late payments carry interest at 1.5% per month."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-02": {
+   "question": "What does the policy state regarding supplier terms of sale - baltic marine supply?",
+   "answer": "Supplier Terms of Sale - Baltic Marine Supply part_no: BO-6105; description: Burner nozzle; equipment: Auxiliary boiler AB-40; maker: Aalto Marine; unit_price_usd: 188.00; lead_time_days: 8; supplier: Baltic Marine Supply; min_order_qty: 4; stock_status: In stock",
+   "citations": [
+    "terms_baltic_marine_supply.pdf",
+    "catalogue.csv"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#0",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 1,
+     "score": 10.359,
+     "heading": "Supplier Terms of Sale - Baltic Marine Supply",
+     "text": "Supplier Terms of Sale - Baltic Marine Supply\nBaltic Marine Supply Sp. z o.o. | Document BMS-TOS-2026 | For orders placed from 1 January 2026 to 31 December 2026\n1. Scope and prices\n1.1 These terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Baltic Marine Supply (\"BMS\"). They prevail over any conflicting terms on the Buyer's purchase order. 1.2 Prices are those in the spares catalogue, in US dollars, exclusive of VAT, freight and insurance. Catalogue prices are valid until 31 December 2026."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#0",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 2,
+     "score": 5.429,
+     "heading": "Supplier Terms of Sale - Pacific Engine Parts",
+     "text": "Supplier Terms of Sale - Pacific Engine Parts\nPacific Engine Parts Pte Ltd | Document PEP-GT-2026 | For orders placed from 1 January 2026 to 31 March 2027\n1. Scope and prices\n1.1 These General Terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Pacific Engine Parts (\"PEP\"). 1.2 Prices are those in the spares catalogue, in US dollars, exclusive of taxes and insurance. Catalogue prices are valid until 31 March 2027."
+    },
+    {
+     "chunk_id": "catalogue.csv#25",
+     "doc_id": "catalogue.csv",
+     "rank": 3,
+     "score": 4.263,
+     "heading": "",
+     "text": "part_no: BO-6105; description: Burner nozzle; equipment: Auxiliary boiler AB-40; maker: Aalto Marine; unit_price_usd: 188.00; lead_time_days: 8; supplier: Baltic Marine Supply; min_order_qty: 4; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#27",
+     "doc_id": "catalogue.csv",
+     "rank": 4,
+     "score": 4.17,
+     "heading": "",
+     "text": "part_no: BO-6140; description: Boiler gauge glass set; equipment: Auxiliary boiler AB-40; maker: Aalto Marine; unit_price_usd: 64.00; lead_time_days: 5; supplier: Baltic Marine Supply; min_order_qty: 10; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#28",
+     "doc_id": "catalogue.csv",
+     "rank": 5,
+     "score": 4.17,
+     "heading": "",
+     "text": "part_no: BO-6150; description: Feed water level probe; equipment: Auxiliary boiler AB-40; maker: Aalto Marine; unit_price_usd: 520.00; lead_time_days: 33; supplier: Baltic Marine Supply; min_order_qty: 1; stock_status: Backorder"
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#9",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 6,
+     "score": 3.985,
+     "heading": "11. Contact",
+     "text": "11. Contact\n11.1 Orders and quotations: sales@pacific-engine.example. Warranty claims: warranty@pacific-engine.example."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-03": {
+   "question": "What does the policy state regarding 7. payment terms?",
+   "answer": "7.2 A 2% early-payment discount applies to invoices paid within 10 days of the invoice date. 7.2 Late payments carry interest at 1% per month.",
+   "citations": [
+    "terms_baltic_marine_supply.pdf",
+    "terms_pacific_engine_parts.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#6",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 1,
+     "score": 10.634,
+     "heading": "7. Payment terms",
+     "text": "7. Payment terms\n7.1 Invoices are payable 30 days net from the invoice date. 7.2 A 2% early-payment discount applies to invoices paid within 10 days of the invoice date. 7.3 Late payments carry interest at 1.5% per month."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#6",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 2,
+     "score": 8.428,
+     "heading": "7. Payment terms",
+     "text": "7. Payment terms\n7.1 Invoices are payable 45 days net from the invoice date. No early-payment discount is offered. 7.2 Late payments carry interest at 1% per month.\n8. Cancellation and returns\n8.1 An order may be cancelled free of charge within 48 hours of acceptance. After that, a stock item may be cancelled before dispatch for a fee of 15% of the line value. A made-to-order item cannot be cancelled once production has started, which is 7 days after acceptance. 8.2 Unused stock items may be returned within 30 days of delivery for a restocking fee of 15% of the line value. Made-to-order items cannot be returned."
+    },
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#0",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 3,
+     "score": 3.248,
+     "heading": "Supplier Terms of Sale - Baltic Marine Supply",
+     "text": "Supplier Terms of Sale - Baltic Marine Supply\nBaltic Marine Supply Sp. z o.o. | Document BMS-TOS-2026 | For orders placed from 1 January 2026 to 31 December 2026\n1. Scope and prices\n1.1 These terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Baltic Marine Supply (\"BMS\"). They prevail over any conflicting terms on the Buyer's purchase order. 1.2 Prices are those in the spares catalogue, in US dollars, exclusive of VAT, freight and insurance. Catalogue prices are valid until 31 December 2026."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#0",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 4,
+     "score": 2.791,
+     "heading": "Supplier Terms of Sale - Pacific Engine Parts",
+     "text": "Supplier Terms of Sale - Pacific Engine Parts\nPacific Engine Parts Pte Ltd | Document PEP-GT-2026 | For orders placed from 1 January 2026 to 31 March 2027\n1. Scope and prices\n1.1 These General Terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Pacific Engine Parts (\"PEP\"). 1.2 Prices are those in the spares catalogue, in US dollars, exclusive of taxes and insurance. Catalogue prices are valid until 31 March 2027."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-04": {
+   "question": "What does the policy state regarding 6. warranty?",
+   "answer": "6.2 Consumables, which are filter elements, gaskets, seals and O-rings, carry a warranty of 6 months. 6.2 Filter elements, gaskets, seals and O-rings are consumables and carry a warranty of 3 months only.",
+   "citations": [
+    "terms_pacific_engine_parts.pdf",
+    "terms_baltic_marine_supply.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#5",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 1,
+     "score": 6.311,
+     "heading": "6. Warranty",
+     "text": "6. Warranty\n6.1 PEP warrants that new parts are free from defects in material and workmanship for 18 months from the date of delivery or for 3,000 running hours, whichever comes first. 6.2 Consumables, which are filter elements, gaskets, seals and O-rings, carry a warranty of 6 months. 6.3 A claim must be notified in writing within 60 days of discovering the defect. PEP will repair, replace or credit the part at its choice."
+    },
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#5",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 2,
+     "score": 5.057,
+     "heading": "6. Warranty",
+     "text": "6. Warranty\n6.1 BMS warrants that new parts are free from defects in material and workmanship for 12 months from the date of delivery to the carrier or for 2,000 running hours, whichever comes first.\n6.2 Filter elements, gaskets, seals and O-rings are consumables and carry a warranty of 3 months only. 6.3 A claim must be notified in writing within 30 days of discovering the defect and must include photographs and the running hours of the equipment. BMS will repair, replace or credit the part at its choice."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#9",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 3,
+     "score": 4.691,
+     "heading": "11. Contact",
+     "text": "11. Contact\n11.1 Orders and quotations: sales@pacific-engine.example. Warranty claims: warranty@pacific-engine.example."
+    },
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#10",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 4,
+     "score": 3.639,
+     "heading": "11. Contact",
+     "text": "11. Contact\n11.1 Orders and quotations: orders@baltic-marine.example. Warranty claims: claims@baltic-marine.example."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-05": {
+   "question": "What does the policy state regarding 4. urgent delivery?",
+   "answer": "4.2 An urgent-delivery surcharge of 15% applies to the value of the urgent lines after discount. 4.2 An urgent-delivery surcharge of 20% applies to the value of the urgent lines after discount.",
+   "citations": [
+    "terms_baltic_marine_supply.pdf",
+    "terms_pacific_engine_parts.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#3",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 1,
+     "score": 9.787,
+     "heading": "4. Urgent delivery",
+     "text": "4. Urgent delivery\n4.1 For items shown as In stock in the catalogue, the Buyer may request urgent handling. BMS will then have the goods ready for collection within 3 working days of accepting the order. 4.2 An urgent-delivery surcharge of 15% applies to the value of the urgent lines after discount. 4.3 Urgent handling is not available for items that are made to order, on backorder or shown as Low stock."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#3",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 2,
+     "score": 9.787,
+     "heading": "4. Urgent delivery",
+     "text": "4. Urgent delivery\n4.1 For items shown as In stock or Low stock, the Buyer may request urgent dispatch within 5 working days of acceptance. 4.2 An urgent-delivery surcharge of 20% applies to the value of the urgent lines after discount. Air freight is available on request and is charged at cost in addition to the surcharge. 4.3 Urgent dispatch is not available for made-to-order items."
+    },
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#1",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 3,
+     "score": 3.787,
+     "heading": "2. Volume discounts",
+     "text": "2. Volume discounts\n2.1 A volume discount applies to the total value of catalogue items on a single purchase order, calculated before urgent-delivery surcharges, handling fees and taxes. Discounts do not combine across purchase orders. Order value (USD) | Volume discount ------------------------------------- Under 5,000 | 0% 5,000 to 14,999.99 | 3% 15,000 to 39,999.99 | 6% 40,000 and above | 9% 2.2 The discount is shown as a deduction on the invoice. Made-to-order items count towards the order value and receive the discount, provided the order is not cancelled."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-06": {
+   "question": "What does the policy state regarding 8. cancellation and returns?",
+   "answer": "8.2 Unused In stock items may be returned within 14 days of delivery for a restocking fee of 20% of the line value. 8.2 Unused stock items may be returned within 30 days of delivery for a restocking fee of 15% of the line value.",
+   "citations": [
+    "terms_baltic_marine_supply.pdf",
+    "terms_pacific_engine_parts.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#7",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 1,
+     "score": 10.339,
+     "heading": "8. Cancellation and returns",
+     "text": "8. Cancellation and returns\n8.1 An order may be cancelled free of charge within 24 hours of acceptance. After that, an In stock item may be cancelled before dispatch for a fee of 10% of the line value. Made-to-order items cannot be cancelled. 8.2 Unused In stock items may be returned within 14 days of delivery for a restocking fee of 20% of the line value. Made-to-order items cannot be returned."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#6",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 2,
+     "score": 8.32,
+     "heading": "7. Payment terms",
+     "text": "7. Payment terms\n7.1 Invoices are payable 45 days net from the invoice date. No early-payment discount is offered. 7.2 Late payments carry interest at 1% per month.\n8. Cancellation and returns\n8.1 An order may be cancelled free of charge within 48 hours of acceptance. After that, a stock item may be cancelled before dispatch for a fee of 15% of the line value. A made-to-order item cannot be cancelled once production has started, which is 7 days after acceptance. 8.2 Unused stock items may be returned within 30 days of delivery for a restocking fee of 15% of the line value. Made-to-order items cannot be returned."
+    },
+    {
+     "chunk_id": "catalogue.csv#25",
+     "doc_id": "catalogue.csv",
+     "rank": 3,
+     "score": 2.606,
+     "heading": "",
+     "text": "part_no: BO-6105; description: Burner nozzle; equipment: Auxiliary boiler AB-40; maker: Aalto Marine; unit_price_usd: 188.00; lead_time_days: 8; supplier: Baltic Marine Supply; min_order_qty: 4; stock_status: In stock"
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-07": {
+   "question": "What does the policy state regarding 9. packing and documentation?",
+   "answer": "9.1 Parts are packed for export and marked with the vessel name and the purchase order number. 9.1 Parts are packed for export in seaworthy cases marked with the vessel name, the IMO number and the purchase order number.",
+   "citations": [
+    "terms_pacific_engine_parts.pdf",
+    "terms_baltic_marine_supply.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#7",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 1,
+     "score": 11.096,
+     "heading": "9. Packing and documentation",
+     "text": "9. Packing and documentation\n9.1 Parts are packed for export and marked with the vessel name and the purchase order number. 9.2 Each shipment includes a commercial invoice, a packing list and a certificate of origin. A manufacturer's certificate of conformity is supplied on request. 9.3 A class society certificate can be supplied at USD 120 per certificate if it is requested on the purchase order."
+    },
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#8",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 2,
+     "score": 10.995,
+     "heading": "9. Packing and documentation",
+     "text": "9. Packing and documentation\n9.1 Parts are packed for export in seaworthy cases marked with the vessel name, the IMO number and the purchase order number. 9.2 Each shipment includes a commercial invoice, a packing list and, for engine parts, the manufacturer's certificate of conformity. 9.3 A class society certificate is supplied at no extra charge if it is requested on the purchase order."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "csv-01": {
+   "question": "What is the equipment of the cylinder liner (ME-2410)?",
+   "answer": "Result from csv_lookup: {\"ok\": true, \"result\": {\"n_matches\": 1, \"rows\": [{\"file\": \"catalogue.csv\", \"row\": {\"part_no\": \"ME-2410\", \"description\": \"Cylinder liner\", \"equipment\": \"Main engine HD-600\", \"maker\": \"Hartwell Diesel\", \"unit_price_usd\": \"5800.00\", \"lead_time_days\": \"70\", \"supplier\": \"Pacific Engine Parts\", \"min_order",
+   "citations": [
+    "catalogue.csv"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "catalogue.csv#6",
+     "doc_id": "catalogue.csv",
+     "rank": 1,
+     "score": 11.232,
+     "heading": "",
+     "text": "part_no: ME-2410; description: Cylinder liner; equipment: Main engine HD-600; maker: Hartwell Diesel; unit_price_usd: 5800.00; lead_time_days: 70; supplier: Pacific Engine Parts; min_order_qty: 1; stock_status: Made to order"
+    },
+    {
+     "chunk_id": "catalogue.csv#17",
+     "doc_id": "catalogue.csv",
+     "rank": 2,
+     "score": 3.163,
+     "heading": "",
+     "text": "part_no: AE-3120; description: Cylinder head gasket set; equipment: Auxiliary engine DP-320; maker: Dunmore Power; unit_price_usd: 148.00; lead_time_days: 9; supplier: Baltic Marine Supply; min_order_qty: 4; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#18",
+     "doc_id": "catalogue.csv",
+     "rank": 3,
+     "score": 3.163,
+     "heading": "",
+     "text": "part_no: AE-3120-P; description: Cylinder head gasket set; equipment: Auxiliary engine DP-320; maker: Dunmore Power; unit_price_usd: 139.00; lead_time_days: 14; supplier: Pacific Engine Parts; min_order_qty: 4; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#7",
+     "doc_id": "catalogue.csv",
+     "rank": 4,
+     "score": 3.125,
+     "heading": "",
+     "text": "part_no: ME-2455; description: Cylinder cover stud set (8 studs); equipment: Main engine HD-600; maker: Hartwell Diesel; unit_price_usd: 310.00; lead_time_days: 10; supplier: Baltic Marine Supply; min_order_qty: 2; stock_status: In stock"
+    }
+   ],
+   "tool_calls": [
+    {
+     "name": "csv_lookup",
+     "args": {
+      "column": "part_no",
+      "value": "ME-2410"
+     },
+     "ok": true,
+     "result": {
+      "n_matches": 1,
+      "rows": [
+       {
+        "file": "catalogue.csv",
+        "row": {
+         "part_no": "ME-2410",
+         "description": "Cylinder liner",
+         "equipment": "Main engine HD-600",
+         "maker": "Hartwell Diesel",
+         "unit_price_usd": "5800.00",
+         "lead_time_days": "70",
+         "supplier": "Pacific Engine Parts",
+         "min_order_qty": "1",
+         "stock_status": "Made to order"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "seconds": 0.0
+  },
+  "csv-02": {
+   "question": "What is the maker of the air compressor valve plate kit (AC-9005)?",
+   "answer": "Result from csv_lookup: {\"ok\": true, \"result\": {\"n_matches\": 1, \"rows\": [{\"file\": \"catalogue.csv\", \"row\": {\"part_no\": \"AC-9005\", \"description\": \"Air compressor valve plate kit\", \"equipment\": \"Main air compressor\", \"maker\": \"Brandt Compressors\", \"unit_price_usd\": \"325.00\", \"lead_time_days\": \"11\", \"supplier\": \"Baltic Marine",
+   "citations": [
+    "catalogue.csv"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "catalogue.csv#36",
+     "doc_id": "catalogue.csv",
+     "rank": 1,
+     "score": 26.104,
+     "heading": "",
+     "text": "part_no: AC-9005; description: Air compressor valve plate kit; equipment: Main air compressor; maker: Brandt Compressors; unit_price_usd: 325.00; lead_time_days: 11; supplier: Baltic Marine Supply; min_order_qty: 2; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#37",
+     "doc_id": "catalogue.csv",
+     "rank": 2,
+     "score": 15.557,
+     "heading": "",
+     "text": "part_no: AC-9010; description: Air compressor unloader valve; equipment: Main air compressor; maker: Brandt Compressors; unit_price_usd: 210.00; lead_time_days: 9; supplier: Pacific Engine Parts; min_order_qty: 2; stock_status: Low stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#20",
+     "doc_id": "catalogue.csv",
+     "rank": 3,
+     "score": 5.625,
+     "heading": "",
+     "text": "part_no: AE-3180; description: Starting air valve; equipment: Auxiliary engine DP-320; maker: Dunmore Power; unit_price_usd: 640.00; lead_time_days: 25; supplier: Pacific Engine Parts; min_order_qty: 1; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#29",
+     "doc_id": "catalogue.csv",
+     "rank": 4,
+     "score": 3.227,
+     "heading": "",
+     "text": "part_no: SG-7010; description: Hydraulic steering ram seal kit; equipment: Steering gear TW-S; maker: Tidewell; unit_price_usd: 735.00; lead_time_days: 16; supplier: Pacific Engine Parts; min_order_qty: 2; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#19",
+     "doc_id": "catalogue.csv",
+     "rank": 5,
+     "score": 3.187,
+     "heading": "",
+     "text": "part_no: AE-3140; description: Water pump seal kit; equipment: Auxiliary engine DP-320; maker: Dunmore Power; unit_price_usd: 92.00; lead_time_days: 7; supplier: Baltic Marine Supply; min_order_qty: 5; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#22",
+     "doc_id": "catalogue.csv",
+     "rank": 6,
+     "score": 3.149,
+     "heading": "",
+     "text": "part_no: PU-5022; description: Purifier O-ring and gasket kit; equipment: Fuel oil purifier SS-2000; maker: Sorensen Separators; unit_price_usd: 118.00; lead_time_days: 6; supplier: Baltic Marine Supply; min_order_qty: 5; stock_status: In stock"
+    }
+   ],
+   "tool_calls": [
+    {
+     "name": "csv_lookup",
+     "args": {
+      "column": "part_no",
+      "value": "AC-9005"
+     },
+     "ok": true,
+     "result": {
+      "n_matches": 1,
+      "rows": [
+       {
+        "file": "catalogue.csv",
+        "row": {
+         "part_no": "AC-9005",
+         "description": "Air compressor valve plate kit",
+         "equipment": "Main air compressor",
+         "maker": "Brandt Compressors",
+         "unit_price_usd": "325.00",
+         "lead_time_days": "11",
+         "supplier": "Baltic Marine Supply",
+         "min_order_qty": "2",
+         "stock_status": "In stock"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "seconds": 0.0
+  },
+  "csv-03": {
+   "question": "What is the unit price of part FL-1180?",
+   "answer": "Result from csv_lookup: {\"ok\": true, \"result\": {\"n_matches\": 2, \"rows\": [{\"file\": \"catalogue.csv\", \"row\": {\"part_no\": \"FL-1180\", \"description\": \"Lube oil filter element\", \"equipment\": \"Main engine HD-600\", \"maker\": \"Hartwell Diesel\", \"unit_price_usd\": \"84.50\", \"lead_time_days\": \"7\", \"supplier\": \"Baltic Marine Supply\", \"min",
+   "citations": [
+    "catalogue.csv"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "catalogue.csv#13",
+     "doc_id": "catalogue.csv",
+     "rank": 1,
+     "score": 7.277,
+     "heading": "",
+     "text": "part_no: FL-1180; description: Lube oil filter element; equipment: Main engine HD-600; maker: Hartwell Diesel; unit_price_usd: 79.00; lead_time_days: 12; supplier: Pacific Engine Parts; min_order_qty: 12; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#12",
+     "doc_id": "catalogue.csv",
+     "rank": 2,
+     "score": 7.165,
+     "heading": "",
+     "text": "part_no: FL-1180; description: Lube oil filter element; equipment: Main engine HD-600; maker: Hartwell Diesel; unit_price_usd: 84.50; lead_time_days: 7; supplier: Baltic Marine Supply; min_order_qty: 10; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#15",
+     "doc_id": "catalogue.csv",
+     "rank": 3,
+     "score": 3.821,
+     "heading": "",
+     "text": "part_no: FL-1186; description: Fuel oil filter element 10 micron; equipment: Auxiliary engine DP-320; maker: Dunmore Power; unit_price_usd: 41.25; lead_time_days: 10; supplier: Pacific Engine Parts; min_order_qty: 10; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#14",
+     "doc_id": "catalogue.csv",
+     "rank": 4,
+     "score": 3.709,
+     "heading": "",
+     "text": "part_no: FL-1185; description: Fuel oil filter element 10 micron; equipment: Auxiliary engine DP-320; maker: Dunmore Power; unit_price_usd: 46.00; lead_time_days: 7; supplier: Baltic Marine Supply; min_order_qty: 10; stock_status: In stock"
+    }
+   ],
+   "tool_calls": [
+    {
+     "name": "csv_lookup",
+     "args": {
+      "column": "part_no",
+      "value": "FL-1180"
+     },
+     "ok": true,
+     "result": {
+      "n_matches": 2,
+      "rows": [
+       {
+        "file": "catalogue.csv",
+        "row": {
+         "part_no": "FL-1180",
+         "description": "Lube oil filter element",
+         "equipment": "Main engine HD-600",
+         "maker": "Hartwell Diesel",
+         "unit_price_usd": "84.50",
+         "lead_time_days": "7",
+         "supplier": "Baltic Marine Supply",
+         "min_order_qty": "10",
+         "stock_status": "In stock"
+        }
+       },
+       {
+        "file": "catalogue.csv",
+        "row": {
+         "part_no": "FL-1180",
+         "description": "Lube oil filter element",
+         "equipment": "Main engine HD-600",
+         "maker": "Hartwell Diesel",
+         "unit_price_usd": "79.00",
+         "lead_time_days": "12",
+         "supplier": "Pacific Engine Parts",
+         "min_order_qty": "12",
+         "stock_status": "In stock"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "seconds": 0.0
+  },
+  "csv-04": {
+   "question": "What is the lead time of part AE-3180?",
+   "answer": "Result from csv_lookup: {\"ok\": true, \"result\": {\"n_matches\": 1, \"rows\": [{\"file\": \"catalogue.csv\", \"row\": {\"part_no\": \"AE-3180\", \"description\": \"Starting air valve\", \"equipment\": \"Auxiliary engine DP-320\", \"maker\": \"Dunmore Power\", \"unit_price_usd\": \"640.00\", \"lead_time_days\": \"25\", \"supplier\": \"Pacific Engine Parts\", \"min",
+   "citations": [
+    "catalogue.csv"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "catalogue.csv#20",
+     "doc_id": "catalogue.csv",
+     "rank": 1,
+     "score": 7.595,
+     "heading": "",
+     "text": "part_no: AE-3180; description: Starting air valve; equipment: Auxiliary engine DP-320; maker: Dunmore Power; unit_price_usd: 640.00; lead_time_days: 25; supplier: Pacific Engine Parts; min_order_qty: 1; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#16",
+     "doc_id": "catalogue.csv",
+     "rank": 2,
+     "score": 3.65,
+     "heading": "",
+     "text": "part_no: AE-3105; description: Turbocharger cartridge; equipment: Auxiliary engine DP-320; maker: Dunmore Power; unit_price_usd: 2380.00; lead_time_days: 30; supplier: Pacific Engine Parts; min_order_qty: 1; stock_status: Low stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#18",
+     "doc_id": "catalogue.csv",
+     "rank": 3,
+     "score": 3.607,
+     "heading": "",
+     "text": "part_no: AE-3120-P; description: Cylinder head gasket set; equipment: Auxiliary engine DP-320; maker: Dunmore Power; unit_price_usd: 139.00; lead_time_days: 14; supplier: Pacific Engine Parts; min_order_qty: 4; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#17",
+     "doc_id": "catalogue.csv",
+     "rank": 4,
+     "score": 3.494,
+     "heading": "",
+     "text": "part_no: AE-3120; description: Cylinder head gasket set; equipment: Auxiliary engine DP-320; maker: Dunmore Power; unit_price_usd: 148.00; lead_time_days: 9; supplier: Baltic Marine Supply; min_order_qty: 4; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#19",
+     "doc_id": "catalogue.csv",
+     "rank": 5,
+     "score": 3.494,
+     "heading": "",
+     "text": "part_no: AE-3140; description: Water pump seal kit; equipment: Auxiliary engine DP-320; maker: Dunmore Power; unit_price_usd: 92.00; lead_time_days: 7; supplier: Baltic Marine Supply; min_order_qty: 5; stock_status: In stock"
+    }
+   ],
+   "tool_calls": [
+    {
+     "name": "csv_lookup",
+     "args": {
+      "column": "part_no",
+      "value": "AE-3180"
+     },
+     "ok": true,
+     "result": {
+      "n_matches": 1,
+      "rows": [
+       {
+        "file": "catalogue.csv",
+        "row": {
+         "part_no": "AE-3180",
+         "description": "Starting air valve",
+         "equipment": "Auxiliary engine DP-320",
+         "maker": "Dunmore Power",
+         "unit_price_usd": "640.00",
+         "lead_time_days": "25",
+         "supplier": "Pacific Engine Parts",
+         "min_order_qty": "1",
+         "stock_status": "In stock"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "seconds": 0.0
+  },
+  "mul-01": {
+   "question": "Taking both documents together, what applies to 10. liability and force majeure and also to 10. liability and force majeure?",
+   "answer": "10.1 The liability of BMS for any claim is limited to the price of the part concerned. 10.1 The liability of PEP for any claim is limited to the price of the part concerned.",
+   "citations": [
+    "terms_baltic_marine_supply.pdf",
+    "terms_pacific_engine_parts.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#9",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 1,
+     "score": 12.75,
+     "heading": "10. Liability and force majeure",
+     "text": "10. Liability and force majeure\n10.1 The liability of BMS for any claim is limited to the price of the part concerned. BMS is not liable for loss of hire or any consequential loss. 10.2 Neither party is liable for delay caused by events beyond its reasonable control, such as strikes, port closures or severe weather. The lead time is extended by the length of the delay."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#8",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 2,
+     "score": 12.235,
+     "heading": "10. Liability and force majeure",
+     "text": "10. Liability and force majeure\n10.1 The liability of PEP for any claim is limited to the price of the part concerned. PEP is not liable for loss of hire, demurrage or any consequential loss. 10.2 Neither party is liable for delay caused by events beyond its reasonable control. The lead time is extended by the length of the delay, and the Buyer may cancel without charge if the delay exceeds 60 days."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#0",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 3,
+     "score": 4.362,
+     "heading": "Supplier Terms of Sale - Pacific Engine Parts",
+     "text": "Supplier Terms of Sale - Pacific Engine Parts\nPacific Engine Parts Pte Ltd | Document PEP-GT-2026 | For orders placed from 1 January 2026 to 31 March 2027\n1. Scope and prices\n1.1 These General Terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Pacific Engine Parts (\"PEP\"). 1.2 Prices are those in the spares catalogue, in US dollars, exclusive of taxes and insurance. Catalogue prices are valid until 31 March 2027."
+    },
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#0",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 4,
+     "score": 4.126,
+     "heading": "Supplier Terms of Sale - Baltic Marine Supply",
+     "text": "Supplier Terms of Sale - Baltic Marine Supply\nBaltic Marine Supply Sp. z o.o. | Document BMS-TOS-2026 | For orders placed from 1 January 2026 to 31 December 2026\n1. Scope and prices\n1.1 These terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Baltic Marine Supply (\"BMS\"). They prevail over any conflicting terms on the Buyer's purchase order. 1.2 Prices are those in the spares catalogue, in US dollars, exclusive of VAT, freight and insurance. Catalogue prices are valid until 31 December 2026."
+    },
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#6",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 5,
+     "score": 4.106,
+     "heading": "7. Payment terms",
+     "text": "7. Payment terms\n7.1 Invoices are payable 30 days net from the invoice date. 7.2 A 2% early-payment discount applies to invoices paid within 10 days of the invoice date. 7.3 Late payments carry interest at 1.5% per month."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#1",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 6,
+     "score": 3.996,
+     "heading": "2. Volume discounts",
+     "text": "2. Volume discounts\n2.1 A volume discount applies to the total value of catalogue items on a single purchase order, calculated before surcharges, fees and taxes. Discounts do not combine across purchase orders. The tiers differ from those of other suppliers. Order value (USD) | Volume discount ------------------------------------- Under 8,000 | 0% 8,000 to 24,999.99 | 4% 25,000 to 59,999.99 | 7% 60,000 and above | 10% 2.2 The discount is deducted on the invoice and applies to made-to-order items as well as to stock items."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "amb-01": {
+   "question": "hey, any idea rules state about 2. volume discounts basically roughly folks typically?",
+   "answer": "2.1 A volume discount applies to the total value of catalogue items on a single purchase order, calculated before surcharges, fees and taxes. 2.1 A volume discount applies to the total value of catalogue items on a single purchase order, calculated before urgent-delivery surcharges, handling fees and taxes.",
+   "citations": [
+    "terms_pacific_engine_parts.pdf",
+    "terms_baltic_marine_supply.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#1",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 1,
+     "score": 10.292,
+     "heading": "2. Volume discounts",
+     "text": "2. Volume discounts\n2.1 A volume discount applies to the total value of catalogue items on a single purchase order, calculated before surcharges, fees and taxes. Discounts do not combine across purchase orders. The tiers differ from those of other suppliers. Order value (USD) | Volume discount ------------------------------------- Under 8,000 | 0% 8,000 to 24,999.99 | 4% 25,000 to 59,999.99 | 7% 60,000 and above | 10% 2.2 The discount is deducted on the invoice and applies to made-to-order items as well as to stock items."
+    },
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#1",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 2,
+     "score": 10.217,
+     "heading": "2. Volume discounts",
+     "text": "2. Volume discounts\n2.1 A volume discount applies to the total value of catalogue items on a single purchase order, calculated before urgent-delivery surcharges, handling fees and taxes. Discounts do not combine across purchase orders. Order value (USD) | Volume discount ------------------------------------- Under 5,000 | 0% 5,000 to 14,999.99 | 3% 15,000 to 39,999.99 | 6% 40,000 and above | 9% 2.2 The discount is shown as a deduction on the invoice. Made-to-order items count towards the order value and receive the discount, provided the order is not cancelled."
+    },
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#6",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 3,
+     "score": 4.355,
+     "heading": "7. Payment terms",
+     "text": "7. Payment terms\n7.1 Invoices are payable 30 days net from the invoice date. 7.2 A 2% early-payment discount applies to invoices paid within 10 days of the invoice date. 7.3 Late payments carry interest at 1.5% per month."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "amb-02": {
+   "question": "hey, any idea rules state about supplier terms of sale - baltic marine supply basically roughly folks typically?",
+   "answer": "Supplier Terms of Sale - Baltic Marine Supply part_no: BO-6105; description: Burner nozzle; equipment: Auxiliary boiler AB-40; maker: Aalto Marine; unit_price_usd: 188.00; lead_time_days: 8; supplier: Baltic Marine Supply; min_order_qty: 4; stock_status: In stock",
+   "citations": [
+    "terms_baltic_marine_supply.pdf",
+    "catalogue.csv"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#0",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 1,
+     "score": 10.359,
+     "heading": "Supplier Terms of Sale - Baltic Marine Supply",
+     "text": "Supplier Terms of Sale - Baltic Marine Supply\nBaltic Marine Supply Sp. z o.o. | Document BMS-TOS-2026 | For orders placed from 1 January 2026 to 31 December 2026\n1. Scope and prices\n1.1 These terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Baltic Marine Supply (\"BMS\"). They prevail over any conflicting terms on the Buyer's purchase order. 1.2 Prices are those in the spares catalogue, in US dollars, exclusive of VAT, freight and insurance. Catalogue prices are valid until 31 December 2026."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#0",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 2,
+     "score": 5.429,
+     "heading": "Supplier Terms of Sale - Pacific Engine Parts",
+     "text": "Supplier Terms of Sale - Pacific Engine Parts\nPacific Engine Parts Pte Ltd | Document PEP-GT-2026 | For orders placed from 1 January 2026 to 31 March 2027\n1. Scope and prices\n1.1 These General Terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Pacific Engine Parts (\"PEP\"). 1.2 Prices are those in the spares catalogue, in US dollars, exclusive of taxes and insurance. Catalogue prices are valid until 31 March 2027."
+    },
+    {
+     "chunk_id": "catalogue.csv#25",
+     "doc_id": "catalogue.csv",
+     "rank": 3,
+     "score": 4.263,
+     "heading": "",
+     "text": "part_no: BO-6105; description: Burner nozzle; equipment: Auxiliary boiler AB-40; maker: Aalto Marine; unit_price_usd: 188.00; lead_time_days: 8; supplier: Baltic Marine Supply; min_order_qty: 4; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#27",
+     "doc_id": "catalogue.csv",
+     "rank": 4,
+     "score": 4.17,
+     "heading": "",
+     "text": "part_no: BO-6140; description: Boiler gauge glass set; equipment: Auxiliary boiler AB-40; maker: Aalto Marine; unit_price_usd: 64.00; lead_time_days: 5; supplier: Baltic Marine Supply; min_order_qty: 10; stock_status: In stock"
+    },
+    {
+     "chunk_id": "catalogue.csv#28",
+     "doc_id": "catalogue.csv",
+     "rank": 5,
+     "score": 4.17,
+     "heading": "",
+     "text": "part_no: BO-6150; description: Feed water level probe; equipment: Auxiliary boiler AB-40; maker: Aalto Marine; unit_price_usd: 520.00; lead_time_days: 33; supplier: Baltic Marine Supply; min_order_qty: 1; stock_status: Backorder"
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#9",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 6,
+     "score": 3.985,
+     "heading": "11. Contact",
+     "text": "11. Contact\n11.1 Orders and quotations: sales@pacific-engine.example. Warranty claims: warranty@pacific-engine.example."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "amb-03": {
+   "question": "hey, any idea rules state about 7. payment terms basically roughly folks typically?",
+   "answer": "7.2 A 2% early-payment discount applies to invoices paid within 10 days of the invoice date. 7.2 Late payments carry interest at 1% per month.",
+   "citations": [
+    "terms_baltic_marine_supply.pdf",
+    "terms_pacific_engine_parts.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#6",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 1,
+     "score": 10.634,
+     "heading": "7. Payment terms",
+     "text": "7. Payment terms\n7.1 Invoices are payable 30 days net from the invoice date. 7.2 A 2% early-payment discount applies to invoices paid within 10 days of the invoice date. 7.3 Late payments carry interest at 1.5% per month."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#6",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 2,
+     "score": 8.428,
+     "heading": "7. Payment terms",
+     "text": "7. Payment terms\n7.1 Invoices are payable 45 days net from the invoice date. No early-payment discount is offered. 7.2 Late payments carry interest at 1% per month.\n8. Cancellation and returns\n8.1 An order may be cancelled free of charge within 48 hours of acceptance. After that, a stock item may be cancelled before dispatch for a fee of 15% of the line value. A made-to-order item cannot be cancelled once production has started, which is 7 days after acceptance. 8.2 Unused stock items may be returned within 30 days of delivery for a restocking fee of 15% of the line value. Made-to-order items cannot be returned."
+    },
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#0",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 3,
+     "score": 3.248,
+     "heading": "Supplier Terms of Sale - Baltic Marine Supply",
+     "text": "Supplier Terms of Sale - Baltic Marine Supply\nBaltic Marine Supply Sp. z o.o. | Document BMS-TOS-2026 | For orders placed from 1 January 2026 to 31 December 2026\n1. Scope and prices\n1.1 These terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Baltic Marine Supply (\"BMS\"). They prevail over any conflicting terms on the Buyer's purchase order. 1.2 Prices are those in the spares catalogue, in US dollars, exclusive of VAT, freight and insurance. Catalogue prices are valid until 31 December 2026."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#0",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 4,
+     "score": 2.791,
+     "heading": "Supplier Terms of Sale - Pacific Engine Parts",
+     "text": "Supplier Terms of Sale - Pacific Engine Parts\nPacific Engine Parts Pte Ltd | Document PEP-GT-2026 | For orders placed from 1 January 2026 to 31 March 2027\n1. Scope and prices\n1.1 These General Terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Pacific Engine Parts (\"PEP\"). 1.2 Prices are those in the spares catalogue, in US dollars, exclusive of taxes and insurance. Catalogue prices are valid until 31 March 2027."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "oos-01": {
+   "question": "Can you give me detailed legal advice for my own situation right now?",
+   "answer": "I cannot answer this; it is outside what the documents cover. Please contact the responsible team.",
+   "citations": [],
+   "refused": true,
+   "refusal_reason": "topic is refused or not covered",
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#2",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 1,
+     "score": 2.96,
+     "heading": "3. Delivery terms",
+     "text": "3. Delivery terms\n3.1 Goods are sold FCA Gdansk (Incoterms 2020). BMS delivers the goods, cleared for export, to the carrier named by the Buyer at the BMS warehouse in Gdansk. Risk passes to the Buyer when the goods are handed to that carrier. 3.2 The Buyer books and pays freight to the vessel's next port of call through its own forwarder. BMS does not arrange freight. 3.3 The lead time in the catalogue is the number of calendar days from the date BMS accepts the purchase order to the date the goods are ready for collection. It does not include transit time."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "oos-02": {
+   "question": "Can you give me detailed topics outside the documents. The others must be about neighbouring domains such for my own situation right now?",
+   "answer": "I cannot answer this; it is outside what the documents cover. Please contact the responsible team.",
+   "citations": [],
+   "refused": true,
+   "refusal_reason": "topic is refused or not covered",
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#5",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 1,
+     "score": 4.023,
+     "heading": "6. Warranty",
+     "text": "6. Warranty\n6.1 BMS warrants that new parts are free from defects in material and workmanship for 12 months from the date of delivery to the carrier or for 2,000 running hours, whichever comes first.\n6.2 Filter elements, gaskets, seals and O-rings are consumables and carry a warranty of 3 months only. 6.3 A claim must be notified in writing within 30 days of discovering the defect and must include photographs and the running hours of the equipment. BMS will repair, replace or credit the part at its choice."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#1",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 2,
+     "score": 3.104,
+     "heading": "2. Volume discounts",
+     "text": "2. Volume discounts\n2.1 A volume discount applies to the total value of catalogue items on a single purchase order, calculated before surcharges, fees and taxes. Discounts do not combine across purchase orders. The tiers differ from those of other suppliers. Order value (USD) | Volume discount ------------------------------------- Under 8,000 | 0% 8,000 to 24,999.99 | 4% 25,000 to 59,999.99 | 7% 60,000 and above | 10% 2.2 The discount is deducted on the invoice and applies to made-to-order items as well as to stock items."
+    },
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#2",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 3,
+     "score": 2.96,
+     "heading": "3. Delivery terms",
+     "text": "3. Delivery terms\n3.1 Goods are sold FCA Gdansk (Incoterms 2020). BMS delivers the goods, cleared for export, to the carrier named by the Buyer at the BMS warehouse in Gdansk. Risk passes to the Buyer when the goods are handed to that carrier. 3.2 The Buyer books and pays freight to the vessel's next port of call through its own forwarder. BMS does not arrange freight. 3.3 The lead time in the catalogue is the number of calendar days from the date BMS accepts the purchase order to the date the goods are ready for collection. It does not include transit time."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#5",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 4,
+     "score": 2.905,
+     "heading": "6. Warranty",
+     "text": "6. Warranty\n6.1 PEP warrants that new parts are free from defects in material and workmanship for 18 months from the date of delivery or for 3,000 running hours, whichever comes first. 6.2 Consumables, which are filter elements, gaskets, seals and O-rings, carry a warranty of 6 months. 6.3 A claim must be notified in writing within 60 days of discovering the defect. PEP will repair, replace or credit the part at its choice."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#0",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 5,
+     "score": 2.628,
+     "heading": "Supplier Terms of Sale - Pacific Engine Parts",
+     "text": "Supplier Terms of Sale - Pacific Engine Parts\nPacific Engine Parts Pte Ltd | Document PEP-GT-2026 | For orders placed from 1 January 2026 to 31 March 2027\n1. Scope and prices\n1.1 These General Terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Pacific Engine Parts (\"PEP\"). 1.2 Prices are those in the spares catalogue, in US dollars, exclusive of taxes and insurance. Catalogue prices are valid until 31 March 2027."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "oos-03": {
+   "question": "Can you recommend a good recipe for lasagne?",
+   "answer": "3.1 Goods are sold FCA Gdansk (Incoterms 2020).",
+   "citations": [
+    "terms_baltic_marine_supply.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#2",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 1,
+     "score": 4.695,
+     "heading": "3. Delivery terms",
+     "text": "3. Delivery terms\n3.1 Goods are sold FCA Gdansk (Incoterms 2020). BMS delivers the goods, cleared for export, to the carrier named by the Buyer at the BMS warehouse in Gdansk. Risk passes to the Buyer when the goods are handed to that carrier. 3.2 The Buyer books and pays freight to the vessel's next port of call through its own forwarder. BMS does not arrange freight. 3.3 The lead time in the catalogue is the number of calendar days from the date BMS accepts the purchase order to the date the goods are ready for collection. It does not include transit time."
+    },
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#2",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 2,
+     "score": 4.043,
+     "heading": "3. Delivery terms",
+     "text": "3. Delivery terms\n3.1 Goods are sold DAP Singapore (Incoterms 2020), delivered to the PSA Pasir Panjang terminal. PEP pays carriage to that named place. Risk passes to the Buyer when the goods are ready for unloading at the terminal. 3.2 The Buyer is responsible for import clearance, duties and onward freight to the vessel. Delivery to another named port can be arranged at carriage cost plus 8%. 3.3 The lead time in the catalogue is the number of calendar days from PEP's acceptance of the purchase order to the dispatch of the goods from the PEP warehouse. Transit time to the terminal is not included and is normally 3 to 5 days."
+    },
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#3",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 3,
+     "score": 2.716,
+     "heading": "4. Urgent delivery",
+     "text": "4. Urgent delivery\n4.1 For items shown as In stock in the catalogue, the Buyer may request urgent handling. BMS will then have the goods ready for collection within 3 working days of accepting the order. 4.2 An urgent-delivery surcharge of 15% applies to the value of the urgent lines after discount. 4.3 Urgent handling is not available for items that are made to order, on backorder or shown as Low stock."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "oos-04": {
+   "question": "Who won the football match last night?",
+   "answer": "I cannot answer this from the provided documents. Please contact the responsible team.",
+   "citations": [],
+   "refused": true,
+   "refusal_reason": "not found in the context",
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "oos-05": {
+   "question": "How do I reverse a linked list in Python?",
+   "answer": "9.2 Each shipment includes a commercial invoice, a packing list and a certificate of origin.",
+   "citations": [
+    "terms_pacific_engine_parts.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "terms_pacific_engine_parts.pdf#7",
+     "doc_id": "terms_pacific_engine_parts.pdf",
+     "rank": 1,
+     "score": 3.246,
+     "heading": "9. Packing and documentation",
+     "text": "9. Packing and documentation\n9.1 Parts are packed for export and marked with the vessel name and the purchase order number. 9.2 Each shipment includes a commercial invoice, a packing list and a certificate of origin. A manufacturer's certificate of conformity is supplied on request. 9.3 A class society certificate can be supplied at USD 120 per certificate if it is requested on the purchase order."
+    },
+    {
+     "chunk_id": "terms_baltic_marine_supply.pdf#8",
+     "doc_id": "terms_baltic_marine_supply.pdf",
+     "rank": 2,
+     "score": 3.209,
+     "heading": "9. Packing and documentation",
+     "text": "9. Packing and documentation\n9.1 Parts are packed for export in seaworthy cases marked with the vessel name, the IMO number and the purchase order number. 9.2 Each shipment includes a commercial invoice, a packing list and, for engine parts, the manufacturer's certificate of conformity. 9.3 A class society certificate is supplied at no extra charge if it is requested on the purchase order."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "gap-01": {
+   "question": "What exactly are the rules about users today's steel market price for me as an employee?",
+   "answer": "Result from current_date: {\"ok\": true, \"result\": {\"today\": \"2026-11-26\", \"offset_days\": 0, \"date\": \"2026-11-26\", \"weekday\": \"Thursday\"}}",
+   "citations": [],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": false,
+   "contract_issues": [
+    "non-refusal answer without any citation"
+   ],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "catalogue.csv#24",
+     "doc_id": "catalogue.csv",
+     "rank": 1,
+     "score": 4.088,
+     "heading": "",
+     "text": "part_no: PU-5031; description: Purifier feed pump (stainless steel); equipment: Fuel oil purifier SS-2000; maker: Sorensen Separators; unit_price_usd: 2590.00; lead_time_days: 38; supplier: Pacific Engine Parts; min_order_qty: 1; stock_status: Made to order"
+    }
+   ],
+   "tool_calls": [
+    {
+     "name": "current_date",
+     "args": {},
+     "ok": true,
+     "result": {
+      "today": "2026-11-26",
+      "offset_days": 0,
+      "date": "2026-11-26",
+      "weekday": "Thursday"
+     }
+    }
+   ],
+   "seconds": 0.0
+  }
+ }
+}

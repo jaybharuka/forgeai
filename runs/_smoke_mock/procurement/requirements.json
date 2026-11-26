@@ -1,0 +1,110 @@
+{
+  "brief": "Build a ship-spares procurement assistant for the technical superintendents of Nordvik Maritime Lines. They will ask about part prices, lead times, stock status and minimum order quantities in the spares catalogue, and about each supplier's terms: volume discounts, delivery terms, urgent-delivery surcharges, warranty and payment terms. The assistant must calculate order totals including the applicable volume discount, and work out the expected delivery date of an order from today's date and the lead time, for parts delivered to vessels at their next port. It should also tell users today's steel market price and the current USD/EUR exchange rate so they can budget.",
+  "scope": "Build a ship-spares procurement assistant for the technical superintendents of Nordvik Maritime Lines",
+  "audience": "Technical superintendents and purchasing officers of Nordvik Maritime Lines",
+  "tone": "Precise and businesslike; show the calculation steps briefly",
+  "must_answer_topics": [
+    "users today's steel market price",
+    "lead time"
+  ],
+  "must_refuse_topics": [
+    "legal advice",
+    "topics outside the documents"
+  ],
+  "capabilities": [
+    "look up catalogue prices and lead times",
+    "calculate totals",
+    "provide delivery dates"
+  ],
+  "escalation": "Purchasing Desk: purchasing@nordvik-maritime.example or +31 10 555 0177 (ext. 5400)",
+  "constraints": [
+    "Answer only from the provided documents",
+    "Cite the source document for every answer"
+  ],
+  "field_sources": {
+    "scope": "inferred_from_brief",
+    "audience": "requester_answer",
+    "tone": "requester_answer",
+    "must_answer_topics": "inferred_from_brief",
+    "must_refuse_topics": "inferred_from_brief",
+    "capabilities": "inferred_from_brief",
+    "escalation": "requester_answer",
+    "constraints": "inferred_from_brief"
+  },
+  "interview": [
+    {
+      "id": "q1",
+      "field": "audience",
+      "question": "Who will be asking the agent questions?",
+      "default": "Employees of the organisation",
+      "answer": "Technical superintendents and purchasing officers of Nordvik Maritime Lines",
+      "source": "requester"
+    },
+    {
+      "id": "q2",
+      "field": "tone",
+      "question": "What tone should the agent use?",
+      "default": "Professional, clear and concise",
+      "answer": "Precise and businesslike; show the calculation steps briefly",
+      "source": "requester"
+    },
+    {
+      "id": "q3",
+      "field": "escalation",
+      "question": "Where should unanswerable questions be sent?",
+      "default": "Refer the user to the responsible team",
+      "answer": "Purchasing Desk: purchasing@nordvik-maritime.example or +31 10 555 0177 (ext. 5400)",
+      "source": "requester"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "catalogue.csv",
+      "kind": "csv",
+      "words": 412,
+      "summary": "CSV table with 40 rows. Columns: part_no, description, equipment, maker, unit_price_usd, lead_time_days, supplier, min_order_qty, stock_status.",
+      "topics": [
+        "part",
+        "order",
+        "stock",
+        "engin",
+        "description"
+      ],
+      "source": "llm"
+    },
+    {
+      "doc_id": "terms_baltic_marine_supply.pdf",
+      "kind": "pdf",
+      "words": 741,
+      "summary": "Supplier Terms of Sale - Baltic Marine Supply Baltic Marine Supply Sp. z o.o.",
+      "topics": [
+        "order",
+        "item",
+        "discount",
+        "purchas",
+        "buyer"
+      ],
+      "source": "llm"
+    },
+    {
+      "doc_id": "terms_pacific_engine_parts.pdf",
+      "kind": "pdf",
+      "words": 715,
+      "summary": "Supplier Terms of Sale - Pacific Engine Parts Pacific Engine Parts Pte Ltd | Document PEP-GT-2026 | For orders placed from 1 January 2026 to 31 March 2027 1. Scope and prices 1.1 These General Terms apply to every purchase order placed by Nordvik Maritime Lines Ltd (\"the Buyer\") with Pacific Engine",
+      "topics": [
+        "order",
+        "item",
+        "part",
+        "line",
+        "discount"
+      ],
+      "source": "llm"
+    }
+  ],
+  "questions_asked": 3,
+  "max_questions": 5,
+  "errors": [],
+  "gaps": [
+    "users today's steel market price"
+  ]
+}

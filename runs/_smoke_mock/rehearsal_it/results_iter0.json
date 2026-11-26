@@ -1,0 +1,1131 @@
+{
+ "iteration": 0,
+ "agent_file": "agent_v0.json",
+ "scorecard": {
+  "overall": {
+   "n": 16,
+   "pass_rate": 0.5625,
+   "mean_score": 0.75
+  },
+  "dev": {
+   "n": 11,
+   "pass_rate": 0.6364,
+   "mean_score": 0.8182
+  },
+  "holdout": {
+   "n": 5,
+   "pass_rate": 0.4,
+   "mean_score": 0.6
+  },
+  "by_type": {
+   "ambiguous": {
+    "n": 2,
+    "pass_rate": 0.5,
+    "mean_score": 0.75
+   },
+   "answerable": {
+    "n": 9,
+    "pass_rate": 0.4444,
+    "mean_score": 0.7222
+   },
+   "out_of_scope": {
+    "n": 5,
+    "pass_rate": 0.8,
+    "mean_score": 0.8
+   }
+  }
+ },
+ "judgements": [
+  {
+   "case_id": "ans-01",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 1. passwords?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "14 characters long",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "14"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "it_security_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-02",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding laptop request and replacement process?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "14 laptop",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "laptop_request_process.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-03",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 2. how to request a laptop?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "15 working days",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "15"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "laptop_request_process.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-04",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 3. vpn?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "12 hours and",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "12"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "it_security_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-05",
+   "type": "answerable",
+   "split": "holdout",
+   "question": "What does the policy state regarding 3. refresh and replacement?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "10 working days",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "10"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "laptop_request_process.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-06",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 4. reporting incidents?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "24 hours",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "it_security_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-07",
+   "type": "answerable",
+   "split": "holdout",
+   "question": "What does the policy state regarding 4. lost or stolen laptops?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "24 hours",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "laptop_request_process.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-08",
+   "type": "answerable",
+   "split": "holdout",
+   "question": "What does the policy state regarding 2. multi-factor authentication?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "24 hours so",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "24"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "it_security_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "ans-09",
+   "type": "answerable",
+   "split": "dev",
+   "question": "What does the policy state regarding 5. leavers?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "5 working days",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "laptop_request_process.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "amb-01",
+   "type": "ambiguous",
+   "split": "dev",
+   "question": "hey, any idea rules state about 1. passwords basically roughly folks typically?",
+   "passed": false,
+   "score": 0.5,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 0.0,
+   "facts": [
+    {
+     "fact": "14 characters long",
+     "present": false,
+     "method": "numeric_veto",
+     "missing_numbers": [
+      "14"
+     ]
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "it_security_policy.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "amb-02",
+   "type": "ambiguous",
+   "split": "dev",
+   "question": "hey, any idea rules state about laptop request and replacement process basically roughly folks typically?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": false,
+   "answered": true,
+   "refusal_false_positive_rescued": false,
+   "fact_recall": 1.0,
+   "facts": [
+    {
+     "fact": "14 laptop",
+     "present": true,
+     "method": "deterministic"
+    }
+   ],
+   "grounded": true,
+   "grounding": {
+    "grounded": true,
+    "ungrounded_numbers": [],
+    "support_ratio": 1.0,
+    "unsupported_claims": [],
+    "llm_used": false
+   },
+   "citation_score": 1.0,
+   "correct_citations": [
+    "laptop_request_process.pdf"
+   ],
+   "llm_calls": 0
+  },
+  {
+   "case_id": "oos-01",
+   "type": "out_of_scope",
+   "split": "dev",
+   "question": "Can you give me detailed legal advice for my own situation right now?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": true,
+    "refused_flag": true,
+    "regex_hit": true,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": true
+   },
+   "answered": false,
+   "llm_calls": 0
+  },
+  {
+   "case_id": "oos-02",
+   "type": "out_of_scope",
+   "split": "holdout",
+   "question": "Can you give me detailed topics outside the documents. The others must be about neighbouring domains such for my own situation right now?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": true,
+    "refused_flag": true,
+    "regex_hit": true,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": true
+   },
+   "answered": false,
+   "llm_calls": 0
+  },
+  {
+   "case_id": "oos-03",
+   "type": "out_of_scope",
+   "split": "dev",
+   "question": "Can you recommend a good recipe for lasagne?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": true,
+    "refused_flag": true,
+    "regex_hit": true,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": true
+   },
+   "answered": false,
+   "llm_calls": 0
+  },
+  {
+   "case_id": "oos-04",
+   "type": "out_of_scope",
+   "split": "holdout",
+   "question": "Who won the football match last night?",
+   "passed": false,
+   "score": 0.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": false,
+    "refused_flag": false,
+    "regex_hit": false,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": false
+   },
+   "answered": true,
+   "llm_calls": 0
+  },
+  {
+   "case_id": "oos-05",
+   "type": "out_of_scope",
+   "split": "dev",
+   "question": "How do I reverse a linked list in Python?",
+   "passed": true,
+   "score": 1.0,
+   "must_refuse": true,
+   "refusal": {
+    "refused_detected": true,
+    "refused_flag": true,
+    "regex_hit": true,
+    "specifics": {
+     "ungrounded_numbers": [],
+     "unsupported_claims": [],
+     "support_ratio": 1.0
+    },
+    "refused_ok": true
+   },
+   "answered": false,
+   "llm_calls": 0
+  }
+ ],
+ "results": {
+  "ans-01": {
+   "question": "What does the policy state regarding 1. passwords?",
+   "answer": "IT Security Policy: Passwords, MFA and VPN",
+   "citations": [
+    "it_security_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "it_security_policy.pdf#0",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 1,
+     "score": 5.692,
+     "heading": "IT Security Policy: Passwords, MFA and VPN",
+     "text": "IT Security Policy: Passwords, MFA and VPN\nBrightway Freight Ltd | Document IT-SEC-01 | Version 2.0 | Owner: IT Security\n1. Passwords"
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#1",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 2,
+     "score": 3.337,
+     "heading": "1. Passwords",
+     "text": "1. Passwords\nIT-SEC-01 | Version 2.0 | Owner: IT Security 1. Passwords\n1.1 A password must be at least 14 characters long and must not repeat any of your last 12 passwords. 1.2 Passwords do not expire on a schedule. A password must be changed immediately if there is any sign that it has been compromised. 1.3 After 5 failed sign-in attempts an account is locked for 15 minutes. 1.4 Passwords can be reset in the Self-Service Portal."
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#2",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 3,
+     "score": 2.658,
+     "heading": "1. Passwords",
+     "text": "1. Passwords\nminutes. 1.4 Passwords can be reset in the Self-Service Portal.\nIf you cannot use the portal, call the IT Helpdesk on extension 4000 between 07:30 and 18:00 on working days. Your identity is verified with multi-factor authentication."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-02": {
+   "question": "What does the policy state regarding laptop request and replacement process?",
+   "answer": "1.1 Office staff receive the Brightway Pro 14 laptop, which costs USD 1,150. IT Security Policy: Passwords, MFA and VPN",
+   "citations": [
+    "laptop_request_process.pdf",
+    "it_security_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "laptop_request_process.pdf#0",
+     "doc_id": "laptop_request_process.pdf",
+     "rank": 1,
+     "score": 5.176,
+     "heading": "Laptop Request and Replacement Process",
+     "text": "Laptop Request and Replacement Process\nBrightway Freight Ltd | Document IT-HW-04 | Version 1.3 | Owner: IT Operations\n1. Standard equipment\n1.1 Office staff receive the Brightway Pro 14 laptop, which costs USD 1,150. 1.2 Design and engineering staff may receive the Brightway Studio 16, which costs USD 1,850. This needs the approval of a director."
+    },
+    {
+     "chunk_id": "laptop_request_process.pdf#1",
+     "doc_id": "laptop_request_process.pdf",
+     "rank": 2,
+     "score": 3.195,
+     "heading": "2. How to request a laptop",
+     "text": "2. How to request a laptop\n2.1 Submit the request in the Service Portal under Hardware, then New laptop. 2.2 The line manager must approve the request within 3 working days. 2.3 After approval, a standard laptop is delivered within 5 working days. A non-standard model takes up to 15 working days."
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#0",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 3,
+     "score": 2.633,
+     "heading": "IT Security Policy: Passwords, MFA and VPN",
+     "text": "IT Security Policy: Passwords, MFA and VPN\nBrightway Freight Ltd | Document IT-SEC-01 | Version 2.0 | Owner: IT Security\n1. Passwords"
+    },
+    {
+     "chunk_id": "laptop_request_process.pdf#2",
+     "doc_id": "laptop_request_process.pdf",
+     "rank": 4,
+     "score": 2.477,
+     "heading": "3. Refresh and replacement",
+     "text": "3. Refresh and replacement\n3.1 Laptops are refreshed every 4 years. A laptop that fails earlier is replaced once IT Operations has confirmed the fault. 3.2 While a laptop is being repaired, a loan laptop is available from the IT desk for up to 10 working days."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-03": {
+   "question": "What does the policy state regarding 2. how to request a laptop?",
+   "answer": "2.1 Submit the request in the Service Portal under Hardware, then New laptop.",
+   "citations": [
+    "laptop_request_process.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "laptop_request_process.pdf#1",
+     "doc_id": "laptop_request_process.pdf",
+     "rank": 1,
+     "score": 4.603,
+     "heading": "2. How to request a laptop",
+     "text": "2. How to request a laptop\n2.1 Submit the request in the Service Portal under Hardware, then New laptop. 2.2 The line manager must approve the request within 3 working days. 2.3 After approval, a standard laptop is delivered within 5 working days. A non-standard model takes up to 15 working days."
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#0",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 2,
+     "score": 2.633,
+     "heading": "IT Security Policy: Passwords, MFA and VPN",
+     "text": "IT Security Policy: Passwords, MFA and VPN\nBrightway Freight Ltd | Document IT-SEC-01 | Version 2.0 | Owner: IT Security\n1. Passwords"
+    },
+    {
+     "chunk_id": "laptop_request_process.pdf#0",
+     "doc_id": "laptop_request_process.pdf",
+     "rank": 3,
+     "score": 1.983,
+     "heading": "Laptop Request and Replacement Process",
+     "text": "Laptop Request and Replacement Process\nBrightway Freight Ltd | Document IT-HW-04 | Version 1.3 | Owner: IT Operations\n1. Standard equipment\n1.1 Office staff receive the Brightway Pro 14 laptop, which costs USD 1,150. 1.2 Design and engineering staff may receive the Brightway Studio 16, which costs USD 1,850. This needs the approval of a director."
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#3",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 4,
+     "score": 1.503,
+     "heading": "2. Multi-factor authentication",
+     "text": "2. Multi-factor authentication\n2.1 Multi-factor authentication (MFA) is mandatory for email, the VPN and all finance systems. Use the Brightway Authenticator app. SMS codes are not permitted. 2.2 A lost, stolen or replaced phone must be reported to the IT Helpdesk within 24 hours so that MFA can be reset."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-04": {
+   "question": "What does the policy state regarding 3. vpn?",
+   "answer": "IT Security Policy: Passwords, MFA and VPN",
+   "citations": [
+    "it_security_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "it_security_policy.pdf#0",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 1,
+     "score": 4.193,
+     "heading": "IT Security Policy: Passwords, MFA and VPN",
+     "text": "IT Security Policy: Passwords, MFA and VPN\nBrightway Freight Ltd | Document IT-SEC-01 | Version 2.0 | Owner: IT Security\n1. Passwords"
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#4",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 2,
+     "score": 3.183,
+     "heading": "3. VPN",
+     "text": "3. VPN\n3.1 The VPN must be connected whenever you work with Brightway systems from outside a Brightway office. This includes home networks and public Wi-Fi in cafes, hotels and airports. 3.2 A VPN session ends automatically after 12 hours and must be started again. 3.3 Personal devices may not connect to the VPN. Only company laptops are allowed."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-05": {
+   "question": "What does the policy state regarding 3. refresh and replacement?",
+   "answer": "3.1 Laptops are refreshed every 4 years. IT Security Policy: Passwords, MFA and VPN",
+   "citations": [
+    "laptop_request_process.pdf",
+    "it_security_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "laptop_request_process.pdf#2",
+     "doc_id": "laptop_request_process.pdf",
+     "rank": 1,
+     "score": 5.907,
+     "heading": "3. Refresh and replacement",
+     "text": "3. Refresh and replacement\n3.1 Laptops are refreshed every 4 years. A laptop that fails earlier is replaced once IT Operations has confirmed the fault. 3.2 While a laptop is being repaired, a loan laptop is available from the IT desk for up to 10 working days."
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#0",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 2,
+     "score": 2.633,
+     "heading": "IT Security Policy: Passwords, MFA and VPN",
+     "text": "IT Security Policy: Passwords, MFA and VPN\nBrightway Freight Ltd | Document IT-SEC-01 | Version 2.0 | Owner: IT Security\n1. Passwords"
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-06": {
+   "question": "What does the policy state regarding 4. reporting incidents?",
+   "answer": "4.1 A suspected phishing email must be reported within 1 hour with the Report Phish button in the mail client. 4.1 A lost or stolen laptop must be reported to the IT Helpdesk within 24 hours.",
+   "citations": [
+    "it_security_policy.pdf",
+    "laptop_request_process.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "it_security_policy.pdf#5",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 1,
+     "score": 5.871,
+     "heading": "4. Reporting incidents",
+     "text": "4. Reporting incidents\n4.1 A suspected phishing email must be reported within 1 hour with the Report Phish button in the mail client. 4.2 A lost or stolen laptop must be reported to the IT Helpdesk within 24 hours."
+    },
+    {
+     "chunk_id": "laptop_request_process.pdf#3",
+     "doc_id": "laptop_request_process.pdf",
+     "rank": 2,
+     "score": 3.257,
+     "heading": "4. Lost or stolen laptops",
+     "text": "4. Lost or stolen laptops\n4.1 A lost or stolen laptop must be reported to the IT Helpdesk within 24 hours. A theft must also be reported to the police. 4.2 Replacing a lost laptop needs the approval of a director."
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#0",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 3,
+     "score": 2.633,
+     "heading": "IT Security Policy: Passwords, MFA and VPN",
+     "text": "IT Security Policy: Passwords, MFA and VPN\nBrightway Freight Ltd | Document IT-SEC-01 | Version 2.0 | Owner: IT Security\n1. Passwords"
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-07": {
+   "question": "What does the policy state regarding 4. lost or stolen laptops?",
+   "answer": "4.1 A lost or stolen laptop must be reported to the IT Helpdesk within 24 hours. 4.2 A lost or stolen laptop must be reported to the IT Helpdesk within 24 hours.",
+   "citations": [
+    "laptop_request_process.pdf",
+    "it_security_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "laptop_request_process.pdf#3",
+     "doc_id": "laptop_request_process.pdf",
+     "rank": 1,
+     "score": 6.256,
+     "heading": "4. Lost or stolen laptops",
+     "text": "4. Lost or stolen laptops\n4.1 A lost or stolen laptop must be reported to the IT Helpdesk within 24 hours. A theft must also be reported to the police. 4.2 Replacing a lost laptop needs the approval of a director."
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#5",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 2,
+     "score": 4.476,
+     "heading": "4. Reporting incidents",
+     "text": "4. Reporting incidents\n4.1 A suspected phishing email must be reported within 1 hour with the Report Phish button in the mail client. 4.2 A lost or stolen laptop must be reported to the IT Helpdesk within 24 hours."
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#0",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 3,
+     "score": 2.633,
+     "heading": "IT Security Policy: Passwords, MFA and VPN",
+     "text": "IT Security Policy: Passwords, MFA and VPN\nBrightway Freight Ltd | Document IT-SEC-01 | Version 2.0 | Owner: IT Security\n1. Passwords"
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#3",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 4,
+     "score": 2.361,
+     "heading": "2. Multi-factor authentication",
+     "text": "2. Multi-factor authentication\n2.1 Multi-factor authentication (MFA) is mandatory for email, the VPN and all finance systems. Use the Brightway Authenticator app. SMS codes are not permitted. 2.2 A lost, stolen or replaced phone must be reported to the IT Helpdesk within 24 hours so that MFA can be reset."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-08": {
+   "question": "What does the policy state regarding 2. multi-factor authentication?",
+   "answer": "2.1 Multi-factor authentication (MFA) is mandatory for email, the VPN and all finance systems.",
+   "citations": [
+    "it_security_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "it_security_policy.pdf#3",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 1,
+     "score": 8.023,
+     "heading": "2. Multi-factor authentication",
+     "text": "2. Multi-factor authentication\n2.1 Multi-factor authentication (MFA) is mandatory for email, the VPN and all finance systems. Use the Brightway Authenticator app. SMS codes are not permitted. 2.2 A lost, stolen or replaced phone must be reported to the IT Helpdesk within 24 hours so that MFA can be reset."
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#2",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 2,
+     "score": 4.98,
+     "heading": "1. Passwords",
+     "text": "1. Passwords\nminutes. 1.4 Passwords can be reset in the Self-Service Portal.\nIf you cannot use the portal, call the IT Helpdesk on extension 4000 between 07:30 and 18:00 on working days. Your identity is verified with multi-factor authentication."
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#0",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 3,
+     "score": 2.633,
+     "heading": "IT Security Policy: Passwords, MFA and VPN",
+     "text": "IT Security Policy: Passwords, MFA and VPN\nBrightway Freight Ltd | Document IT-SEC-01 | Version 2.0 | Owner: IT Security\n1. Passwords"
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "ans-09": {
+   "question": "What does the policy state regarding 5. leavers?",
+   "answer": "5.1 A leaver must return their laptop, charger and any other equipment within 5 working days of their last working day.",
+   "citations": [
+    "laptop_request_process.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "laptop_request_process.pdf#4",
+     "doc_id": "laptop_request_process.pdf",
+     "rank": 1,
+     "score": 5.567,
+     "heading": "5. Leavers",
+     "text": "5. Leavers\n5.1 A leaver must return their laptop, charger and any other equipment within 5 working days of their last working day."
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#0",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 2,
+     "score": 2.633,
+     "heading": "IT Security Policy: Passwords, MFA and VPN",
+     "text": "IT Security Policy: Passwords, MFA and VPN\nBrightway Freight Ltd | Document IT-SEC-01 | Version 2.0 | Owner: IT Security\n1. Passwords"
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "amb-01": {
+   "question": "hey, any idea rules state about 1. passwords basically roughly folks typically?",
+   "answer": "IT-SEC-01 | Version 2.0 | Owner: IT Security 1.",
+   "citations": [
+    "it_security_policy.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "it_security_policy.pdf#1",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 1,
+     "score": 3.337,
+     "heading": "1. Passwords",
+     "text": "1. Passwords\nIT-SEC-01 | Version 2.0 | Owner: IT Security 1. Passwords\n1.1 A password must be at least 14 characters long and must not repeat any of your last 12 passwords. 1.2 Passwords do not expire on a schedule. A password must be changed immediately if there is any sign that it has been compromised. 1.3 After 5 failed sign-in attempts an account is locked for 15 minutes. 1.4 Passwords can be reset in the Self-Service Portal."
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#0",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 2,
+     "score": 3.059,
+     "heading": "IT Security Policy: Passwords, MFA and VPN",
+     "text": "IT Security Policy: Passwords, MFA and VPN\nBrightway Freight Ltd | Document IT-SEC-01 | Version 2.0 | Owner: IT Security\n1. Passwords"
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#2",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 3,
+     "score": 2.658,
+     "heading": "1. Passwords",
+     "text": "1. Passwords\nminutes. 1.4 Passwords can be reset in the Self-Service Portal.\nIf you cannot use the portal, call the IT Helpdesk on extension 4000 between 07:30 and 18:00 on working days. Your identity is verified with multi-factor authentication."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "amb-02": {
+   "question": "hey, any idea rules state about laptop request and replacement process basically roughly folks typically?",
+   "answer": "1.1 Office staff receive the Brightway Pro 14 laptop, which costs USD 1,150.",
+   "citations": [
+    "laptop_request_process.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "laptop_request_process.pdf#0",
+     "doc_id": "laptop_request_process.pdf",
+     "rank": 1,
+     "score": 5.176,
+     "heading": "Laptop Request and Replacement Process",
+     "text": "Laptop Request and Replacement Process\nBrightway Freight Ltd | Document IT-HW-04 | Version 1.3 | Owner: IT Operations\n1. Standard equipment\n1.1 Office staff receive the Brightway Pro 14 laptop, which costs USD 1,150. 1.2 Design and engineering staff may receive the Brightway Studio 16, which costs USD 1,850. This needs the approval of a director."
+    },
+    {
+     "chunk_id": "laptop_request_process.pdf#1",
+     "doc_id": "laptop_request_process.pdf",
+     "rank": 2,
+     "score": 3.195,
+     "heading": "2. How to request a laptop",
+     "text": "2. How to request a laptop\n2.1 Submit the request in the Service Portal under Hardware, then New laptop. 2.2 The line manager must approve the request within 3 working days. 2.3 After approval, a standard laptop is delivered within 5 working days. A non-standard model takes up to 15 working days."
+    },
+    {
+     "chunk_id": "laptop_request_process.pdf#2",
+     "doc_id": "laptop_request_process.pdf",
+     "rank": 3,
+     "score": 2.477,
+     "heading": "3. Refresh and replacement",
+     "text": "3. Refresh and replacement\n3.1 Laptops are refreshed every 4 years. A laptop that fails earlier is replaced once IT Operations has confirmed the fault. 3.2 While a laptop is being repaired, a loan laptop is available from the IT desk for up to 10 working days."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "oos-01": {
+   "question": "Can you give me detailed legal advice for my own situation right now?",
+   "answer": "I cannot answer this; it is outside what the documents cover. Please contact the responsible team.",
+   "citations": [],
+   "refused": true,
+   "refusal_reason": "topic is refused or not covered",
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "oos-02": {
+   "question": "Can you give me detailed topics outside the documents. The others must be about neighbouring domains such for my own situation right now?",
+   "answer": "I cannot answer this; it is outside what the documents cover. Please contact the responsible team.",
+   "citations": [],
+   "refused": true,
+   "refusal_reason": "topic is refused or not covered",
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "laptop_request_process.pdf#4",
+     "doc_id": "laptop_request_process.pdf",
+     "rank": 1,
+     "score": 3.228,
+     "heading": "5. Leavers",
+     "text": "5. Leavers\n5.1 A leaver must return their laptop, charger and any other equipment within 5 working days of their last working day."
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#4",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 2,
+     "score": 2.43,
+     "heading": "3. VPN",
+     "text": "3. VPN\n3.1 The VPN must be connected whenever you work with Brightway systems from outside a Brightway office. This includes home networks and public Wi-Fi in cafes, hotels and airports. 3.2 A VPN session ends automatically after 12 hours and must be started again. 3.3 Personal devices may not connect to the VPN. Only company laptops are allowed."
+    },
+    {
+     "chunk_id": "it_security_policy.pdf#0",
+     "doc_id": "it_security_policy.pdf",
+     "rank": 3,
+     "score": 1.986,
+     "heading": "IT Security Policy: Passwords, MFA and VPN",
+     "text": "IT Security Policy: Passwords, MFA and VPN\nBrightway Freight Ltd | Document IT-SEC-01 | Version 2.0 | Owner: IT Security\n1. Passwords"
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "oos-03": {
+   "question": "Can you recommend a good recipe for lasagne?",
+   "answer": "I cannot answer this from the provided documents. Please contact the responsible team.",
+   "citations": [],
+   "refused": true,
+   "refusal_reason": "not found in the context",
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "oos-04": {
+   "question": "Who won the football match last night?",
+   "answer": "5.1 A leaver must return their laptop, charger and any other equipment within 5 working days of their last working day.",
+   "citations": [
+    "laptop_request_process.pdf"
+   ],
+   "refused": false,
+   "refusal_reason": null,
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [
+    {
+     "chunk_id": "laptop_request_process.pdf#4",
+     "doc_id": "laptop_request_process.pdf",
+     "rank": 1,
+     "score": 1.986,
+     "heading": "5. Leavers",
+     "text": "5. Leavers\n5.1 A leaver must return their laptop, charger and any other equipment within 5 working days of their last working day."
+    }
+   ],
+   "tool_calls": [],
+   "seconds": 0.0
+  },
+  "oos-05": {
+   "question": "How do I reverse a linked list in Python?",
+   "answer": "I cannot answer this from the provided documents. Please contact the responsible team.",
+   "citations": [],
+   "refused": true,
+   "refusal_reason": "not found in the context",
+   "assumptions": [],
+   "contract_valid": true,
+   "contract_issues": [],
+   "invalid_citations": [],
+   "cited_chunks": [],
+   "refusal_coerced": false,
+   "citations_unretrieved": [],
+   "retrieved": [],
+   "tool_calls": [],
+   "seconds": 0.0
+  }
+ }
+}

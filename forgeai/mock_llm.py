@@ -231,7 +231,9 @@ _FIG = re.compile(r"((?:usd\s*|\$)?\d[\d,]*(?:\.\d+)?%?(?:\s+[A-Za-z]+){0,2})", 
 
 
 def _best_sentence(passage: str) -> str:
-    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", re.sub(r"^#+\s*", "", passage, flags=re.M)) if len(s.split()) >= 5]
+    sents = [re.sub(r"^\d+(?:\.\d+)+\.?\s*", "", s.strip())  # drop a leading clause number: "4.2 Exception ..." -> "Exception ..."
+             for s in re.split(r"(?<=[.!?])\s+|\n+", re.sub(r"^#+\s*", "", passage, flags=re.M)) if len(s.split()) >= 5]
+    sents = [s for s in sents if " > " not in s and "|" not in s]
     return max(sents, key=lambda s: len(re.findall(r"\d", s)), default=passage[:120])
 
 

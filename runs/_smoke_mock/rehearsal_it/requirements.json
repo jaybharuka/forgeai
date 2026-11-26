@@ -1,0 +1,90 @@
+{
+  "brief": "Build an IT helpdesk assistant for the employees of Brightway Freight Ltd, a mid-size logistics company. It should answer questions about password rules, multi-factor authentication, using the VPN from home or on public Wi-Fi, and how to request or replace a laptop. It should also tell employees the current status of their open support tickets. Answers should be short and friendly and should point to the right portal or phone extension.",
+  "scope": "Build an IT helpdesk assistant for the employees of Brightway Freight Ltd, a mid-size logistics company",
+  "audience": "Employees",
+  "tone": "Professional",
+  "must_answer_topics": [
+    "password rules",
+    "multi-factor authentication"
+  ],
+  "must_refuse_topics": [
+    "legal advice",
+    "topics outside the documents"
+  ],
+  "capabilities": [],
+  "escalation": "Refer the user to the responsible team",
+  "constraints": [
+    "Answer only from the provided documents",
+    "Cite the source document for every answer"
+  ],
+  "field_sources": {
+    "scope": "inferred_from_brief",
+    "audience": "assumed_default",
+    "tone": "assumed_default",
+    "must_answer_topics": "inferred_from_brief",
+    "must_refuse_topics": "inferred_from_brief",
+    "capabilities": "fallback_default",
+    "escalation": "assumed_default",
+    "constraints": "inferred_from_brief"
+  },
+  "interview": [
+    {
+      "id": "q1",
+      "field": "audience",
+      "question": "Who will be asking the agent questions?",
+      "default": "Employees of the organisation",
+      "answer": "Employees of the organisation",
+      "source": "assumed"
+    },
+    {
+      "id": "q2",
+      "field": "tone",
+      "question": "What tone should the agent use?",
+      "default": "Professional, clear and concise",
+      "answer": "Professional, clear and concise",
+      "source": "assumed"
+    },
+    {
+      "id": "q3",
+      "field": "escalation",
+      "question": "Where should unanswerable questions be sent?",
+      "default": "Refer the user to the responsible team",
+      "answer": "Refer the user to the responsible team",
+      "source": "assumed"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "it_security_policy.pdf",
+      "kind": "pdf",
+      "words": 263,
+      "summary": "IT Security Policy: Passwords, MFA and VPN Brightway Freight Ltd | Document IT-SEC-01 | Version 2.0 | Owner: IT Security 1. Passwords 1.1 A password must be at least 14 characters long and must not repeat any of your last 12 passwords.",
+      "topics": [
+        "must",
+        "password",
+        "report",
+        "brightway",
+        "hour"
+      ],
+      "source": "llm"
+    },
+    {
+      "doc_id": "laptop_request_process.pdf",
+      "kind": "pdf",
+      "words": 219,
+      "summary": "Laptop Request and Replacement Process Brightway Freight Ltd | Document IT-HW-04 | Version 1.3 | Owner: IT Operations 1. Standard equipment 1.1 Office staff receive the Brightway Pro 14 laptop, which costs USD 1,150.",
+      "topics": [
+        "laptop",
+        "work",
+        "request",
+        "must",
+        "within"
+      ],
+      "source": "llm"
+    }
+  ],
+  "questions_asked": 3,
+  "max_questions": 5,
+  "errors": [],
+  "gaps": []
+}
