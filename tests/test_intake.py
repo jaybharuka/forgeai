@@ -284,3 +284,18 @@ def test_generation_seed_in_definition_reaches_the_backend(kb_dir, tmp_path):
             return R()
     Agent.load(tmp_path / "run" / "agent.json", LLM("ollama", "m", session=S(), seed=7)).ask("annual leave?")
     assert seen["seed"] == 99
+
+
+def test_unattended_with_an_answers_file_uses_the_file_and_never_prompts(tmp_path, monkeypatch):
+    import builtins
+
+    def boom(*a, **k):
+        raise AssertionError("input() called")
+    monkeypatch.setattr(builtins, "input", boom)
+    ans = tmp_path / "answers.json"
+    ans.write_text(json.dumps({"audience": "Shore staff", "tone": "Short and precise"}))
+    req = run_intake(LLM("mock"), BRIEF, docs(), answers_path=ans, unattended=True, interactive=True)
+    src = {r["field"]: (r["source"], r["answer"]) for r in req["interview"]}
+    assert src["audience"] == ("requester", "Shore staff") and src["tone"] == ("requester", "Short and precise")
+    assert src["escalation"][0] == "assumed"                                    # not in the file -> default, no prompt
+    assert req["field_sources"]["audience"] == "requester_answer"

@@ -288,3 +288,55 @@ def test_one_retrieval_change_even_with_mixed_diagnoses(tmp_path):
     cases = {f"c{i}": {"id": f"c{i}", "question": "travel allowance claim", "key_facts": ["f"]} for i in range(4)}
     ch = plan_retrieval_change(agent, [mk(0, "rank_just_below_topk"), mk(1, "rank_just_below_topk"), mk(2, "min_score_floor")], cases, set())
     assert ch["diagnosis"] == "rank_just_below_topk" and ch["targeted_case_ids"] == ["c0", "c1"]   # the most common wins
+
+
+# ---- single-fix mode (the iteration right after a revert) -----------------------------------------------
+def _agent_and_def(kb_dir, tmp_path):
+    from conftest import GROUND, REQ
+    from forgeai.docs import load_documents
+    from forgeai.generator import generate_agent
+    d = generate_agent(LLM("mock"), REQ, GROUND, load_documents(kb_dir), tmp_path / "r")
+    return d, Agent(d, tmp_path / "r", LLM("mock"))
+
+
+def test_single_mode_applies_only_the_next_best_untried_fix(kb_dir, tmp_path):
+    d, agent = _agent_and_def(kb_dir, tmp_path)
+    fails = ([{**FAILS[0], "case_id": f"w{i}", "category": "wrong_refusal", "why": "refused"} for i in range(2)]
+             + [{**FAILS[0], "case_id": f"p{i}", "category": "prompt_defect", "why": "missed facts"} for i in range(3)])
+    results = {f["case_id"]: res() for f in fails}
+    rule_a, rule_b = GOOD_RULE, "Decline requests outside the documented scope and name the escalation contact."
+    critic, _ = critic_with([rule_a, rule_b])
+    both, _ = critic.propose(d, agent, fails, results, set(), set(), single=False)
+    assert sorted(c["category"] for c in both) == ["prompt_defect", "wrong_refusal"]
+    critic, _ = critic_with([rule_a, rule_b])
+    one, _ = critic.propose(d, agent, fails, results, set(), set(), single=True)
+    assert len(one) == 1 and one[0]["category"] == "prompt_defect"            # the category with the most failures goes first
+
+
+def test_single_mode_falls_through_to_the_next_category_when_the_best_has_nothing_untried(kb_dir, tmp_path):
+    from forgeai.critic import norm_rule
+    d, agent = _agent_and_def(kb_dir, tmp_path)
+    fails = ([{**FAILS[0], "case_id": f"w{i}", "category": "wrong_refusal", "why": "refused"} for i in range(2)]
+             + [{**FAILS[0], "case_id": f"p{i}", "category": "prompt_defect", "why": "missed facts"} for i in range(3)])
+    results = {f["case_id"]: res() for f in fails}
+    other = "Refuse only when none of the retrieved passages addresses the question at all."
+    # prompt_defect keeps proposing the rule that was already reverted (twice) -> nothing untried; wrong_refusal gets its turn
+    critic, _ = critic_with([GOOD_RULE, GOOD_RULE, other])
+    one, log = critic.propose(d, agent, fails, results, set(), {norm_rule(GOOD_RULE)}, single=True)
+    assert len(one) == 1 and one[0]["category"] == "wrong_refusal" and one[0]["rule"] == other
+    assert any(l["category"] == "prompt_defect" and "no acceptable rule" in l["reason"] for l in log)
+
+
+def test_single_mode_retrieval_fix_already_reverted_is_skipped(tmp_path):
+    agent = mk_agent(tmp_path, ranked_corpus(), top_k=1)
+    case, r = failing(agent, "travel allowance claim", ["USD 180 per night"])
+    fail = {"case_id": "c1", "category": "retrieval_miss", "question": case["question"], "why": "x", "score": 0}
+    target = next(c for c in agent.chunks if "USD 180" in c.text)
+    rank, _ = agent.index.rank_and_score(case["question"], target.chunk_id)
+    agent.d["retrieval"]["top_k"] = rank - 1
+    case, r = failing(agent, "travel allowance claim", ["USD 180 per night"])
+    critic = Critic(LLM("mock"), [case])
+    first, _ = critic.propose(agent.d, agent, [fail], {"c1": r}, set(), set(), single=True)
+    assert first[0]["type"] == "top_k"
+    second, log = critic.propose(agent.d, agent, [fail], {"c1": r}, {first[0]["signature"]}, set(), single=True)
+    assert second == [] and "no applicable untried retrieval change" in log[0]["reason"]

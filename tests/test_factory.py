@@ -214,8 +214,9 @@ def test_cli_build_and_eval(tmp_path, capsys):
     assert main(["build", "--brief", str(FIX / "brief.txt"), "--docs", str(FIX / "docs"), "--out", str(out),
                  "--backend", "mock", "--unattended"]) == 1                              # refuses to clobber without --resume/--force
     assert "--resume" in capsys.readouterr().err
-    with pytest.raises(SystemExit):                                                       # --answers and --unattended are alternatives
-        main(["build", "--brief", "b", "--docs", "d", "--out", "o", "--answers", "a.json", "--unattended"])
+    from forgeai.cli import build_parser
+    a = build_parser().parse_args(["build", "--brief", "b", "--docs", "d", "--out", "o", "--answers", "a.json", "--unattended"])
+    assert a.answers == "a.json" and a.unattended is True                                  # the two flags combine
 
 
 # ---- report honesty -----------------------------------------------------------------------------------------------

@@ -165,9 +165,11 @@ def _answers_from_file(path: str | Path | None) -> dict[str, Any]:
 class Interviewer:
     """Collects answers and records where each came from.
 
-    mode: ``cli`` (ask on the terminal), ``file`` (answers.json keyed by field
-    name or question id), ``unattended`` (always the default).  An answer is
-    ``source = "requester"`` only if a person/file really supplied it.
+    Answers come from ``answers.json`` (keyed by field name or question id) or,
+    when interactive, the terminal; anything unanswered takes the question's
+    default.  ``unattended`` only forbids prompting: answers given in a file
+    are still used.  An answer is ``source = "requester"`` only if a person or
+    file really supplied it.
     """
 
     def __init__(self, answers: dict[str, Any] | None = None, unattended: bool = False,
@@ -195,7 +197,7 @@ class Interviewer:
             except EOFError:
                 typed = ""
             given = typed or None
-        if self.unattended or given in (None, "", [], {}):
+        if given in (None, "", [], {}):  # unattended never prompts, but still honours an answers file
             return {**rec, "answer": q["default"], "source": "assumed"}
         if isinstance(given, list):
             given = "; ".join(str(g) for g in given)

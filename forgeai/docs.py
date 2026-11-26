@@ -267,7 +267,7 @@ def _is_heading(line: str, md: bool) -> str | None:
     if md and s.startswith("#"):
         return s.lstrip("#").strip() or None
     words = s.split()
-    if not words or len(words) > 12 or s[-1] in ".;,:!?" or _BULLET.match(s):
+    if not words or len(words) > 12 or s[-1] in ".;,:!?" or _BULLET.match(s) or "|" in s:
         return None
     if _NUMBERED_HEAD.match(s):
         # "2. Annual Leave" yes; "30 days of leave" no (lowercase second word)

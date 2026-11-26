@@ -186,3 +186,10 @@ def test_tiny_sections_merged_into_one_chunk_keep_their_own_heading_words():
     chunks = chunk_document(mk("p.md", text), chunk_size=80, overlap=0)
     assert len(chunks) == 1 and "Policy > Bribery" in chunks[0].text
     assert BM25Index(chunks).search("bribery", top_k=1)
+
+
+def test_table_rows_are_not_mistaken_for_headings():
+    text = "Leave Policy\nLength of service | Annual leave | Carry-over\nUnder 1 year | 2 days per month | 2 days\n5 to 9 years | 27 days | 5 days\n"
+    chunks = chunk_document(mk("p.pdf", text, "pdf"), 100, 0)
+    assert len(chunks) == 1 and "5 to 9 years | 27 days | 5 days" in chunks[0].text
+    assert chunks[0].heading == "Leave Policy"                                  # only the title is a heading

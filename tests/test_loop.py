@@ -53,7 +53,7 @@ def setup(tmp_path, monkeypatch, scores, script, holdout=None, cost=0, **llm_kw)
     """script: list of change-lists returned by successive propose() calls."""
     d0 = {"system_prompt": "x", "knowledge_dir": "knowledge", "retrieval": {"top_k": 1}, "prompt_patches": []}
     (tmp_path / "agent_v0.json").write_text(json.dumps(d0))
-    calls = {"propose": 0, "evaluate": 0, "reverted_seen": []}
+    calls = {"propose": 0, "evaluate": 0, "reverted_seen": [], "single": []}
     monkeypatch.setattr(critic, "Agent", StubAgent)
     ev = world(scores, holdout, cost)
 
@@ -63,8 +63,9 @@ def setup(tmp_path, monkeypatch, scores, script, holdout=None, cost=0, **llm_kw)
     monkeypatch.setattr(critic, "evaluate", counting_eval)
     it = iter(script)
 
-    def propose(self, definition, agent, failures, results, reverted_sigs, reverted_patches):
+    def propose(self, definition, agent, failures, results, reverted_sigs, reverted_patches, single=False):
         calls["propose"] += 1
+        calls["single"].append(single)
         calls["reverted_seen"].append(set(reverted_sigs))
         return next(it, []), []
     monkeypatch.setattr(Critic, "propose", propose)
@@ -102,8 +103,50 @@ def test_a_dev_drop_over_tolerance_is_reverted_and_best_is_not_the_last(tmp_path
     assert [r["action"] for r in recs][:3] == ["baseline", "accepted", "reverted"]
     assert recs[2]["changes"][0]["status"] == "reverted" and recs[2]["dev_after"] == 0.5 and recs[2]["dev_before"] == 0.7
     assert out["best_iteration"] == 1 and json.loads((tmp_path / "agent.json").read_text())["retrieval"]["top_k"] == 3  # not the last
-    assert "DEV gain -0.200" in out["stop_reason"]
-    assert (tmp_path / "agent_v2.json").exists()          # the rejected candidate stays on disk for inspection
+    assert "DEV gain" not in out["stop_reason"]              # a revert never triggers the gain stop
+    assert (tmp_path / "agent_v2.json").exists()             # the rejected candidate stays on disk for inspection
+
+
+def test_a_revert_does_not_stop_the_loop_the_next_iteration_tries_the_next_untried_fix(tmp_path, monkeypatch):
+    d0, llm, calls = setup(tmp_path, monkeypatch, {1: 0.4, 3: 0.7, 5: 0.5, 7: 0.95},
+                           [[set_topk(3)], [set_topk(5)], [set_topk(7)]])
+    out = go(tmp_path, d0, llm, max_iters=3)
+    recs = lines(tmp_path)
+    assert [r["action"] for r in recs] == ["baseline", "accepted", "reverted", "accepted", "stop"]
+    assert calls["single"] == [False, False, True]           # right after a revert only ONE (the next-best) fix is applied
+    assert "retrieval:top_k=5" in calls["reverted_seen"][2] and "retrieval:top_k=5" not in calls["reverted_seen"][1]
+    assert out["best_iteration"] == 3 and out["stop_reason"] == "all DEV cases pass"
+    assert recs[2]["changes"][0]["status"] == "reverted" and recs[3]["changes"][0]["status"] == "kept"
+    assert json.loads((tmp_path / "agent.json").read_text())["retrieval"]["top_k"] == 7
+
+
+def test_two_consecutive_reverts_stop_the_run(tmp_path, monkeypatch):
+    d0, llm, calls = setup(tmp_path, monkeypatch, {1: 0.7, 3: 0.4, 5: 0.3, 7: 0.99}, [[set_topk(3)], [set_topk(5)], [set_topk(7)]])
+    out = go(tmp_path, d0, llm, max_iters=3)
+    assert [r["action"] for r in lines(tmp_path)] == ["baseline", "reverted", "reverted", "stop"]
+    assert out["stop_reason"] == "two consecutive reverts" and calls["propose"] == 2 and out["best_iteration"] == 0
+
+
+def test_reverts_must_be_consecutive_an_accepted_iteration_resets_the_count(tmp_path, monkeypatch):
+    d0, llm, calls = setup(tmp_path, monkeypatch, {1: 0.5, 3: 0.3, 5: 0.6, 7: 0.2, 9: 0.9},
+                           [[set_topk(3)], [set_topk(5)], [set_topk(7)]])
+    out = go(tmp_path, d0, llm, max_iters=3)
+    assert [r["action"] for r in lines(tmp_path)][:4] == ["baseline", "reverted", "accepted", "reverted"]
+    assert "two consecutive" not in out["stop_reason"] and out["stop_reason"] == "reached max iterations (3)" and out["best_iteration"] == 2
+
+
+def test_low_gain_stop_applies_after_a_kept_iteration_that_followed_a_revert(tmp_path, monkeypatch):
+    d0, llm, calls = setup(tmp_path, monkeypatch, {1: 0.5, 3: 0.2, 5: 0.51, 7: 0.9}, [[set_topk(3)], [set_topk(5)], [set_topk(7)]])
+    out = go(tmp_path, d0, llm, max_iters=3)
+    assert [r["action"] for r in lines(tmp_path)] == ["baseline", "reverted", "accepted", "stop"]
+    assert "DEV gain +0.010 < 0.02" in out["stop_reason"] and calls["propose"] == 2
+
+
+def test_after_a_revert_with_nothing_left_to_try_the_loop_stops_cleanly(tmp_path, monkeypatch):
+    d0, llm, _ = setup(tmp_path, monkeypatch, {1: 0.7, 3: 0.4}, [[set_topk(3)], []])
+    out = go(tmp_path, d0, llm)
+    assert [r["action"] for r in lines(tmp_path)] == ["baseline", "reverted", "no_change", "stop"]
+    assert "no applicable change" in out["stop_reason"]
 
 
 def test_drop_within_tolerance_is_kept_but_best_stays_the_higher_dev_version(tmp_path, monkeypatch):
@@ -185,7 +228,7 @@ def test_decisions_use_dev_only_never_holdout(tmp_path, monkeypatch):
 
 def test_resume_after_a_crash_continues_and_remembers_what_was_reverted(tmp_path, monkeypatch):
     d0, llm, calls = setup(tmp_path, monkeypatch, {1: 0.4, 3: 0.7, 5: 0.5, 7: 0.9}, [[set_topk(3)], [set_topk(5)]])
-    go(tmp_path, d0, llm, max_iters=3)
+    go(tmp_path, d0, llm, max_iters=2)                       # baseline, accepted, reverted -> stops at max iterations
     recs = lines(tmp_path)
     assert [r["action"] for r in recs][-2:] == ["reverted", "stop"]
     # simulate a crash right after the reverted iteration: drop the stop record, then resume with more room
@@ -193,6 +236,7 @@ def test_resume_after_a_crash_continues_and_remembers_what_was_reverted(tmp_path
     d0, llm, calls = setup(tmp_path, monkeypatch, {1: 0.4, 3: 0.7, 5: 0.5, 7: 0.9}, [[set_topk(7)]])
     out = go(tmp_path, d0, llm, max_iters=5, resume=True)
     assert calls["propose"] == 1 and "retrieval:top_k=5" in calls["reverted_seen"][0]     # revert memory survived the crash
+    assert calls["single"] == [True]                                                         # ... and so did "one fix at a time"
     assert calls["evaluate"] == 1                                                            # baseline/earlier evals were not repeated
     assert [r["action"] for r in lines(tmp_path)][:3] == ["baseline", "accepted", "reverted"] and out["best_iteration"] == 3
 
@@ -202,7 +246,7 @@ def test_resume_of_a_finished_loop_does_no_work(tmp_path, monkeypatch):
     first = go(tmp_path, d0, llm)
     d0, llm, calls = setup(tmp_path, monkeypatch, {1: 0.4, 3: 0.95}, [[set_topk(9)]])
     again = go(tmp_path, d0, llm, resume=True)
-    assert calls == {"propose": 0, "evaluate": 0, "reverted_seen": []}
+    assert (calls["propose"], calls["evaluate"]) == (0, 0)
     assert again["best_iteration"] == first["best_iteration"] and again["stop_reason"] == first["stop_reason"]
     assert len(lines(tmp_path)) == 3          # baseline, iteration 1, stop: nothing was appended
 

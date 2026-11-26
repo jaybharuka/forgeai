@@ -20,7 +20,8 @@ only map question terms to corpus terms.  Patches are deduplicated, capped at 6,
 and a reverted patch/change cannot come back verbatim.
 
 Decisions use DEV only.  If DEV mean score drops by more than 0.01 the
-iteration is reverted.  The final agent is the best-DEV version (tie: fewer
+iteration is reverted; that fix is marked tried and the next iteration applies the
+next-best untried fix (a reverted iteration never triggers the gain stop; two in a row do).  The final agent is the best-DEV version (tie: fewer
 changes), not the last.  Holdout is measured every iteration but never used.
 """
 from __future__ import annotations
@@ -329,46 +330,60 @@ class Critic:
         return None, rejected
 
     def propose(self, definition: dict, agent: Agent, failures: list[dict], results: dict[str, dict],
-                reverted_sigs: set[str], reverted_patches: set[str]) -> tuple[list[dict], list[dict]]:
-        """At most one change per category.  Returns (changes, rejected/skipped log)."""
+                reverted_sigs: set[str], reverted_patches: set[str], single: bool = False) -> tuple[list[dict], list[dict]]:
+        """At most one change per category.  Returns (changes, rejected/skipped log).
+
+        ``single=True`` (used right after a reverted iteration): return only the NEXT-BEST UNTRIED fix - the one for
+        the category with the most DEV failures that has an applicable change not yet tried - so the next attempt
+        is attributable instead of re-bundling everything that was just reverted."""
         changes: list[dict] = []
         log: list[dict] = []
         cases_by_id = {c["id"]: c for c in self.cases}
         by_cat: dict[str, list[dict]] = {}
         for f in failures:
             by_cat.setdefault(f["category"], []).append(f)
-        if by_cat.get("retrieval_miss"):
-            diags = [d for f in by_cat["retrieval_miss"] if (d := diagnose_retrieval(agent, cases_by_id[f["case_id"]], results[f["case_id"]]))]
-            ch = plan_retrieval_change(agent, diags, cases_by_id, reverted_sigs)
-            if ch:
-                changes.append(ch)
-            else:
-                log.append({"category": "retrieval_miss", "reason": "skipped: no applicable retrieval change "
-                            f"(diagnoses: {sorted({d['diagnosis'] for d in diags}) or 'none'}; caps/reverts exhausted)"})
         patches = list(definition.get("prompt_patches") or [])
-        for cat in ("wrong_refusal", "hallucination", "prompt_defect"):
-            fs = by_cat.get(cat)
-            if not fs:
-                continue
-            if len(patches) + sum(1 for c in changes if c["type"] == "prompt_patch") >= MAX_PATCHES:
+
+        def retrieval_change() -> dict | None:
+            diags = [d for f in by_cat["retrieval_miss"]
+                     if (d := diagnose_retrieval(agent, cases_by_id[f["case_id"]], results[f["case_id"]]))]
+            ch = plan_retrieval_change(agent, diags, cases_by_id, reverted_sigs)
+            if not ch:
+                log.append({"category": "retrieval_miss", "reason": "skipped: no applicable untried retrieval change "
+                            f"(diagnoses: {sorted({d['diagnosis'] for d in diags}) or 'none'}; caps/reverts exhausted)"})
+            return ch
+
+        def patch_change(cat: str) -> dict | None:
+            fs = by_cat[cat]
+            pending = [c["rule"] for c in changes if c["type"] == "prompt_patch"]
+            if len(patches) + len(pending) >= MAX_PATCHES:
                 log.append({"category": cat, "reason": f"skipped: patch cap ({MAX_PATCHES}) reached"})
-                continue
-            rule, rej = self.propose_rule(cat, fs, results, patches + [c["rule"] for c in changes if c["type"] == "prompt_patch"],
-                                          reverted_patches)
-            log += rej
+                return None
+            rule, rej = self.propose_rule(cat, fs, results, patches + pending, reverted_patches)
+            log.extend(rej)
             if rule is None:
                 log.append({"category": cat, "reason": "skipped: no acceptable rule proposed"})
-                continue
+                return None
             gen = definition.get("generation", {})
             sets: dict[str, Any] = {}
             before: dict[str, Any] = {}
             if cat == "hallucination" and gen.get("temperature", 0) != 0:
                 sets["generation.temperature"], before["generation.temperature"] = 0.0, gen.get("temperature")
-            changes.append({"category": cat, "type": "prompt_patch", "rule": rule, "set": sets, "before": before,
-                            "after": {"prompt_patches+": rule, **sets},
-                            "summary": f"+ rule: {rule}" + (f"; temperature {before['generation.temperature']} -> 0.0" if sets else ""),
-                            "rationale": f"{len(fs)} DEV case(s) failed as {cat}: {fs[0]['why']}",
-                            "signature": "patch:" + norm_rule(rule), "targeted_case_ids": sorted({f['case_id'] for f in fs})})
+            return {"category": cat, "type": "prompt_patch", "rule": rule, "set": sets, "before": before,
+                    "after": {"prompt_patches+": rule, **sets},
+                    "summary": f"+ rule: {rule}" + (f"; temperature {before['generation.temperature']} -> 0.0" if sets else ""),
+                    "rationale": f"{len(fs)} DEV case(s) failed as {cat}: {fs[0]['why']}",
+                    "signature": "patch:" + norm_rule(rule), "targeted_case_ids": sorted({f['case_id'] for f in fs})}
+
+        cats = [c for c in CATEGORIES if by_cat.get(c)]
+        if single:  # most failing cases first; ties keep the retrieval-first precedence
+            cats.sort(key=lambda c: (-len(by_cat[c]), CATEGORIES.index(c)))
+        for cat in cats:
+            ch = retrieval_change() if cat == "retrieval_miss" else patch_change(cat)
+            if ch:
+                changes.append(ch)
+                if single:
+                    break
         return changes, log
 
 
@@ -461,9 +476,14 @@ def optimise(llm: LLM, run_dir: str | Path, definition: dict, evalset: dict, jud
     reverted_patches: set[str] = set()
     stop_reason = ""
     cur_def, cur_eval, cur_it, next_it = definition, None, 0, 1
+    consecutive_reverts = 0
 
     # ---- rebuild state when resuming ----
     for r in records:
+        if r["action"] == "reverted":
+            consecutive_reverts += 1
+        elif r["action"] in ("accepted", "baseline"):
+            consecutive_reverts = 0
         if r["action"] in ("baseline", "accepted"):
             versions[r["iteration"]] = {"dev": r["dev_after"], "n_changes": r["n_changes"], "file": r["agent_file"]}
             cur_it = r["iteration"]
@@ -508,7 +528,8 @@ def optimise(llm: LLM, run_dir: str | Path, definition: dict, evalset: dict, jud
         t0 = _usage(llm.budget)
         try:
             agent = Agent(cur_def, run, llm)
-            changes, rejected = critic.propose(cur_def, agent, dev_fail, cur_eval["results"], reverted_sigs, reverted_patches)
+            changes, rejected = critic.propose(cur_def, agent, dev_fail, cur_eval["results"], reverted_sigs, reverted_patches,
+                                               single=consecutive_reverts > 0)
             if not changes:
                 write({"iteration": it, "action": "no_change", "agent_file": None, "changes": [], "rejected": rejected,
                        "dev_before": _dev(cur_eval["scorecard"]), "dev_after": _dev(cur_eval["scorecard"]),
@@ -542,18 +563,25 @@ def optimise(llm: LLM, run_dir: str | Path, definition: dict, evalset: dict, jud
         last_cost = records[-1]["cost"]
         gain = (a["dev"] or 0.0) - (b["dev"] or 0.0)
         if reverted:
-            log(f"  iteration {it}: DEV {b['dev']} -> {a['dev']}: REVERTED")
+            # a revert does NOT stop the loop on the gain rule: mark the fix as tried, and the next iteration
+            # picks the next-best untried one.  Only two reverts in a row end the run.
+            consecutive_reverts += 1
+            log(f"  iteration {it}: DEV {b['dev']} -> {a['dev']}: REVERTED (marked as tried)")
             for c in changes:
                 (reverted_patches.add(c["signature"][6:]) if c["type"] == "prompt_patch" else reverted_sigs.add(c["signature"]))
+            if consecutive_reverts >= 2:
+                stop_reason = "two consecutive reverts"
         else:
+            consecutive_reverts = 0
             log(f"  iteration {it}: DEV {b['dev']} -> {a['dev']} (holdout {b['holdout']} -> {a['holdout']}): kept")
             versions[it] = {"dev": a["dev"] or 0.0, "n_changes": n_changes, "file": fname}
             cur_def, cur_eval, cur_it = cand, new_eval, it
+            if gain < MIN_GAIN:
+                stop_reason = f"DEV gain {gain:+.3f} < {MIN_GAIN}"
         next_it = it + 1
-        if gain < MIN_GAIN:
-            stop_reason = f"DEV gain {gain:+.3f} < {MIN_GAIN}"
     if not stop_reason:
-        stop_reason = f"reached max iterations ({max_iters})"
+        done = not classify_failures(cases, cur_eval["judgements"], cur_eval["results"], "dev")
+        stop_reason = "all DEV cases pass" if done else f"reached max iterations ({max_iters})"
     if not (records and records[-1]["action"] == "stop"):
         write({"iteration": records[-1]["iteration"] if records else 0, "action": "stop", "reason": stop_reason})
 

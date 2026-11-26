@@ -36,9 +36,9 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--brief", required=True, help="text file with the one-paragraph brief")
     b.add_argument("--docs", required=True, help="folder of documents (pdf, md, txt, csv, docx)")
     b.add_argument("--out", required=True, help="run folder, e.g. runs/hr")
-    g = b.add_mutually_exclusive_group()
-    g.add_argument("--answers", help="answers.json for the intake questions (keys = field names)")
-    g.add_argument("--unattended", action="store_true", help="use default assumptions; never reads stdin")
+    b.add_argument("--answers", help="answers.json for the intake questions (keys = field names)")
+    b.add_argument("--unattended", action="store_true",
+                   help="never read stdin: unanswered questions take their default (answers from --answers are still used)")
     b.add_argument("--checkpoint", action="store_true", help="pause so you can edit requirements.json (ignored if --unattended)")
     b.add_argument("--candidates", type=int, default=1, help="prompt candidates for the tournament (stretch goal)")
     b.add_argument("--max-iters", type=int, default=3)
