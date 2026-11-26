@@ -10,7 +10,7 @@ import sys
 
 from . import __version__
 
-_PENDING = {"regress": "Phase 8"}
+_PENDING: dict[str, str] = {}  # sub-commands not implemented yet (none)
 
 
 def add_llm_args(p: argparse.ArgumentParser) -> None:
@@ -52,6 +52,16 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("agent")
     e.add_argument("--split", choices=["dev", "holdout", "all"], default="all")
     add_llm_args(e)
+    r = sub.add_parser("regress", help="rebuild from an old run's requirements on changed documents and report broke/fixed per case")
+    r.add_argument("--old", required=True, help="a finished run folder, e.g. runs/hr")
+    r.add_argument("--docs", required=True, help="the NEW document folder")
+    r.add_argument("--out", help="folder for the rebuilt run + regression report (default: <old>_regress)")
+    r.add_argument("--max-iters", type=int, default=3)
+    r.add_argument("--candidates", type=int, default=3)
+    r.add_argument("--budget-tokens", type=int, default=None)
+    r.add_argument("--resume", action="store_true")
+    r.add_argument("--force", action="store_true")
+    add_llm_args(r)
     c = sub.add_parser("chat", help="chat with any agent.json")
     c.add_argument("agent", help="path to agent.json (its knowledge/ folder must sit next to it)")
     c.add_argument("--debug", action="store_true", help="start with :debug on")
@@ -136,6 +146,28 @@ def cmd_build(args: argparse.Namespace) -> int:
     return 0 if sc.get("final") else 3
 
 
+def cmd_regress(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from .factory import FactoryError
+    from .llm import Budget
+    from .regression import run_regression
+
+    out = Path(args.out) if args.out else Path(str(args.old).rstrip("/\\") + "_regress")
+    out.mkdir(parents=True, exist_ok=True)
+    llm = llm_from_args(args, budget=Budget(max_tokens=args.budget_tokens), log_path=out / "llm_calls.jsonl")
+    try:
+        s = run_regression(args.old, args.docs, out, llm, max_iters=args.max_iters, candidates=args.candidates,
+                           resume=args.resume, force=args.force, seed=args.seed)
+    except FactoryError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    c = s["counts"]
+    print(f"REGRESSION broke={c['broke']} fixed={c['fixed']} invalidated={c['invalidated']} still_passing={c['still_passing']} "
+          f"still_failing={c['still_failing']} | report: {out / 'regression.md'}")
+    return 0
+
+
 def cmd_eval(args: argparse.Namespace) -> int:
     import json
     from pathlib import Path
@@ -174,6 +206,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_build(args)
     if args.command == "eval":
         return cmd_eval(args)
+    if args.command == "regress":
+        return cmd_regress(args)
     print(f"`{args.command}` is not implemented yet (arrives in {_PENDING[args.command]}).", file=sys.stderr)
     return 2
 
