@@ -41,19 +41,19 @@
     },
     {
       "kind": "reference",
+      "case_id": "amb-03",
+      "expected": "pass",
+      "passed": true
+    },
+    {
+      "kind": "reference",
       "case_id": "ans-04",
       "expected": "pass",
       "passed": true
     },
     {
       "kind": "reference",
-      "case_id": "ans-05",
-      "expected": "pass",
-      "passed": true
-    },
-    {
-      "kind": "reference",
-      "case_id": "ans-06",
+      "case_id": "amb-04",
       "expected": "pass",
       "passed": true
     },
@@ -112,6 +112,13 @@
     },
     {
       "kind": "borrowed",
+      "case_id": "amb-03",
+      "donor_id": "ans-02",
+      "expected": "fail",
+      "passed": false
+    },
+    {
+      "kind": "borrowed",
       "case_id": "ans-04",
       "donor_id": "ans-02",
       "expected": "fail",
@@ -119,14 +126,7 @@
     },
     {
       "kind": "borrowed",
-      "case_id": "ans-05",
-      "donor_id": "ans-01",
-      "expected": "fail",
-      "passed": false
-    },
-    {
-      "kind": "borrowed",
-      "case_id": "ans-06",
+      "case_id": "amb-04",
       "donor_id": "ans-02",
       "expected": "fail",
       "passed": false

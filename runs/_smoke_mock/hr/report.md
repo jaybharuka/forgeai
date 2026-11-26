@@ -1,6 +1,6 @@
 # ForgeAI report: Build an HR policy assistant for the shore-based staff of Nordvik Maritime Lines
 
-_Backend `mock` / model `mock` (judge: `mock`), seed 7, 2026-11-26 06:51_
+_Backend `mock` / model `mock` (judge: `mock`), seed 7, 2026-11-26T13:50:38+00:00 | code: git `8c15a462a8` (claude/modest-shannon-olhgjh), forgeai 0.1.0_
 
 > **MOCK BACKEND - smoke run only.** The model is a deterministic heuristic stub. These numbers show that the pipeline runs end to end; they say nothing about model quality.
 
@@ -27,6 +27,20 @@ By type (final agent):
 | gap | 1 | 1/1 (100%) | 1.000 |
 
 ## 2. Per-iteration scorecard
+
+### Prompt tournament (chosen before iteration 0)
+
+3 prompt variants were scored on the 17 DEV cases only (holdout untouched). Winner: **strict** - a tie between strict, helpful, concise, which goes to strict.
+
+| variant | DEV mean score | DEV pass rate | prompt words | rules appended by code | winner |
+|---|---|---|---|---|---|
+| strict | 0.735 | 9/17 | 188 | 7 | **yes** |
+| helpful | 0.735 | 9/17 | 188 | 7 |  |
+| concise | 0.735 | 9/17 | 192 | 7 |  |
+
+_One DEV case moves a variant's score by up to 0.06, so close scores are not a meaningful difference between prompts. Rule: highest DEV mean score; ties go to strict, then helpful, then concise._
+
+### Critic iterations
 
 | iter | status | DEV | holdout | overall | answerable | multi_doc | ambiguous | out_of_scope | gap |
 |---|---|---|---|---|---|---|---|---|---|
@@ -119,16 +133,17 @@ Drops by reason: near-duplicate of ans-01 x1; key fact '7 of the' has no word, o
 
 ## 9. Budget used
 
-Total: 79733 tokens, 0.06 s of LLM time, 91 calls.
+Total: 140582 tokens, 0.1 s of LLM time, 142 calls.
 
 | stage | wall seconds | LLM tokens | LLM calls | status |
 |---|---|---|---|---|
-| load_documents | 0.09 | 0 | 0 | ok |
+| load_documents | 0.08 | 0 | 0 | ok |
 | intake | 0.01 | 6015 | 5 | ok |
 | groundability | 0.01 | 0 | 0 | ok |
 | generate | 0.01 | 2312 | 4 | ok |
-| evalgen | 0.08 | 7100 | 23 | ok |
-| calibrate_judge | 0.02 | 2775 | 8 | ok |
+| evalgen | 0.07 | 7100 | 23 | ok |
+| calibrate_judge | 0.01 | 2775 | 8 | ok |
+| prompt_tournament | 0.16 | 60849 | 51 | ok |
 | baseline_and_optimise | 0.22 | 61531 | 51 | ok |
 
 ## 10. Caveats

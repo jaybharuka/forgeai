@@ -49,7 +49,7 @@
     "chunk_size": 80,
     "overlap": 10,
     "top_k": 4,
-    "min_score": 1.45,
+    "min_score": 0.0,
     "diversify": true,
     "query_expansions": {},
     "stats": {

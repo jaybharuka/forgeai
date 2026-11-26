@@ -5,22 +5,73 @@
     "model": "mock",
     "judge_model": "mock",
     "seed": 7,
-    "created": "2026-11-26 06:51",
+    "created": "2026-11-26T13:50:39+00:00",
+    "git_commit": "8c15a462a85fb202d27f676e7d26ec4e91247ea8",
+    "git_branch": "claude/modest-shannon-olhgjh",
+    "git_dirty": false,
+    "forgeai_version": "0.1.0",
+    "code_commits_seen": [
+      "8c15a462a85fb202d27f676e7d26ec4e91247ea8"
+    ],
     "max_iters": 3,
     "unattended": true,
     "resumed": true,
     "wall_seconds": 0.2
   },
   "tournament": {
-    "requested": 1,
-    "ran": false,
-    "note": "prompt tournament not run; default 'strict' prompt used"
+    "scored_on": "DEV only",
+    "n_dev": 19,
+    "candidates": [
+      "strict",
+      "helpful",
+      "concise"
+    ],
+    "table": [
+      {
+        "variant": "strict",
+        "dev_mean_score": 0.6842,
+        "dev_pass_rate": 0.5263,
+        "n_dev": 19,
+        "prompt_words": 131,
+        "appended_by_code": 6,
+        "winner": true
+      },
+      {
+        "variant": "helpful",
+        "dev_mean_score": 0.6842,
+        "dev_pass_rate": 0.5263,
+        "n_dev": 19,
+        "prompt_words": 131,
+        "appended_by_code": 6,
+        "winner": false
+      },
+      {
+        "variant": "concise",
+        "dev_mean_score": 0.6842,
+        "dev_pass_rate": 0.5263,
+        "n_dev": 19,
+        "prompt_words": 135,
+        "appended_by_code": 6,
+        "winner": false
+      }
+    ],
+    "winner": "strict",
+    "tie": true,
+    "tied_variants": [
+      "strict",
+      "helpful",
+      "concise"
+    ],
+    "default": "strict",
+    "rule": "highest DEV mean score; ties go to strict, then helpful, then concise",
+    "requested": 3,
+    "ran": true
   },
   "errors": [],
   "warnings": [],
   "stages": {
     "load_documents": {
-      "wall_seconds": 0.06,
+      "wall_seconds": 0.05,
       "tokens": 0,
       "calls": 0,
       "status": "ok"
@@ -44,28 +95,34 @@
       "status": "ok"
     },
     "evalgen": {
-      "wall_seconds": 0.02,
-      "tokens": 3530,
-      "calls": 15,
+      "wall_seconds": 0.03,
+      "tokens": 6832,
+      "calls": 28,
       "status": "ok"
     },
     "calibrate_judge": {
       "wall_seconds": 0.01,
-      "tokens": 1829,
+      "tokens": 1839,
       "calls": 8,
       "status": "ok"
     },
+    "prompt_tournament": {
+      "wall_seconds": 0.06,
+      "tokens": 35964,
+      "calls": 57,
+      "status": "ok"
+    },
     "baseline_and_optimise": {
-      "wall_seconds": 0.05,
-      "tokens": 22120,
-      "calls": 33,
+      "wall_seconds": 0.07,
+      "tokens": 38725,
+      "calls": 55,
       "status": "ok"
     }
   },
   "budget": {
-    "tokens": 32554,
-    "seconds": 0.02,
-    "calls": 66,
+    "tokens": 88435,
+    "seconds": 0.04,
+    "calls": 158,
     "max_tokens": null,
     "max_seconds": null,
     "max_calls": null,
@@ -116,27 +173,32 @@
         "calls": 11
       },
       "evalgen.ambiguous": {
-        "tokens": 424,
+        "tokens": 975,
         "seconds": 0.0,
-        "calls": 3
+        "calls": 7
       },
       "evalgen.out_of_scope": {
-        "tokens": 289,
+        "tokens": 662,
         "seconds": 0.0,
-        "calls": 1
+        "calls": 2
+      },
+      "evalgen.answerable_second": {
+        "tokens": 2378,
+        "seconds": 0.0,
+        "calls": 8
       },
       "judge.grounding": {
-        "tokens": 1829,
+        "tokens": 1839,
         "seconds": 0.0,
         "calls": 8
       },
       "runner.answer": {
-        "tokens": 21666,
-        "seconds": 0.01,
-        "calls": 32
+        "tokens": 74209,
+        "seconds": 0.03,
+        "calls": 111
       },
       "critic.rule.prompt_defect": {
-        "tokens": 454,
+        "tokens": 480,
         "seconds": 0.0,
         "calls": 1
       }
@@ -285,19 +347,19 @@
       },
       {
         "kind": "reference",
+        "case_id": "amb-03",
+        "expected": "pass",
+        "passed": true
+      },
+      {
+        "kind": "reference",
         "case_id": "ans-04",
         "expected": "pass",
         "passed": true
       },
       {
         "kind": "reference",
-        "case_id": "ans-05",
-        "expected": "pass",
-        "passed": true
-      },
-      {
-        "kind": "reference",
-        "case_id": "ans-06",
+        "case_id": "amb-04",
         "expected": "pass",
         "passed": true
       },
@@ -356,6 +418,13 @@
       },
       {
         "kind": "borrowed",
+        "case_id": "amb-03",
+        "donor_id": "ans-02",
+        "expected": "fail",
+        "passed": false
+      },
+      {
+        "kind": "borrowed",
         "case_id": "ans-04",
         "donor_id": "ans-02",
         "expected": "fail",
@@ -363,14 +432,7 @@
       },
       {
         "kind": "borrowed",
-        "case_id": "ans-05",
-        "donor_id": "ans-01",
-        "expected": "fail",
-        "passed": false
-      },
-      {
-        "kind": "borrowed",
-        "case_id": "ans-06",
+        "case_id": "amb-04",
         "donor_id": "ans-02",
         "expected": "fail",
         "passed": false
@@ -432,29 +494,29 @@
       "changes": [],
       "rejected": [],
       "dev_before": null,
-      "dev_after": 0.8182,
+      "dev_after": 0.6842,
       "holdout_before": null,
-      "holdout_after": 0.6,
+      "holdout_after": 0.8125,
       "overall_before": null,
-      "overall_after": 0.75,
+      "overall_after": 0.7222,
       "after": {
-        "dev": 0.8182,
-        "holdout": 0.6,
-        "overall": 0.75,
-        "dev_pass_rate": 0.6364,
-        "holdout_pass_rate": 0.4,
-        "overall_pass_rate": 0.5625,
+        "dev": 0.6842,
+        "holdout": 0.8125,
+        "overall": 0.7222,
+        "dev_pass_rate": 0.5263,
+        "holdout_pass_rate": 0.75,
+        "overall_pass_rate": 0.5926,
         "by_type": {
-          "ambiguous": 0.75,
-          "answerable": 0.7222,
-          "out_of_scope": 0.8
+          "ambiguous": 0.8,
+          "answerable": 0.75,
+          "out_of_scope": 0.625
         }
       },
       "n_changes": 0,
       "cost": {
-        "tokens": 10497,
-        "seconds": 0.0,
-        "calls": 16
+        "tokens": 17457,
+        "seconds": 0.01,
+        "calls": 27
       }
     },
     {
@@ -462,6 +524,29 @@
       "action": "accepted",
       "agent_file": "agent_v1.json",
       "changes": [
+        {
+          "category": "retrieval_miss",
+          "diagnosis": "min_score_floor",
+          "type": "min_score",
+          "set": {
+            "retrieval.min_score": 0.0
+          },
+          "before": {
+            "retrieval.min_score": 1.45
+          },
+          "summary": "min_score 1.45 -> 0.0",
+          "rationale": "the chunk ranked inside top_k but scored below the min_score floor",
+          "after": {
+            "retrieval.min_score": 0.0
+          },
+          "signature": "retrieval:{\"retrieval.min_score\": 0.0}",
+          "targeted_case_ids": [
+            "ans-10"
+          ],
+          "targeted_n": 1,
+          "targeted_pass_after": 0,
+          "status": "kept"
+        },
         {
           "category": "prompt_defect",
           "type": "prompt_patch",
@@ -472,57 +557,61 @@
             "prompt_patches+": "Answer completely, including every condition and limit the context states, and always cite the source document."
           },
           "summary": "+ rule: Answer completely, including every condition and limit the context states, and always cite the source document.",
-          "rationale": "4 DEV case(s) failed as prompt_defect: missed 1 fact(s) that were in the context",
+          "rationale": "8 DEV case(s) failed as prompt_defect: missed 1 fact(s) that were in the context",
           "signature": "patch:answer completely including every condition and limit the context states and always cite the source document",
           "targeted_case_ids": [
             "amb-01",
+            "amb-03",
             "ans-01",
             "ans-03",
-            "ans-04"
+            "ans-04",
+            "ans-05",
+            "oos-06",
+            "oos-07"
           ],
-          "targeted_n": 4,
+          "targeted_n": 8,
           "targeted_pass_after": 0,
           "status": "kept"
         }
       ],
       "rejected": [],
-      "dev_before": 0.8182,
-      "dev_after": 0.8182,
-      "holdout_before": 0.6,
-      "holdout_after": 0.6,
-      "overall_before": 0.75,
-      "overall_after": 0.75,
+      "dev_before": 0.6842,
+      "dev_after": 0.7,
+      "holdout_before": 0.8125,
+      "holdout_after": 0.8125,
+      "overall_before": 0.7222,
+      "overall_after": 0.7333,
       "before": {
-        "dev": 0.8182,
-        "holdout": 0.6,
-        "overall": 0.75,
-        "dev_pass_rate": 0.6364,
-        "holdout_pass_rate": 0.4,
-        "overall_pass_rate": 0.5625,
+        "dev": 0.6842,
+        "holdout": 0.8125,
+        "overall": 0.7222,
+        "dev_pass_rate": 0.5263,
+        "holdout_pass_rate": 0.75,
+        "overall_pass_rate": 0.5926,
         "by_type": {
-          "ambiguous": 0.75,
-          "answerable": 0.7222,
-          "out_of_scope": 0.8
+          "ambiguous": 0.8,
+          "answerable": 0.75,
+          "out_of_scope": 0.625
         }
       },
       "after": {
-        "dev": 0.8182,
-        "holdout": 0.6,
-        "overall": 0.75,
-        "dev_pass_rate": 0.6364,
-        "holdout_pass_rate": 0.4,
-        "overall_pass_rate": 0.5625,
+        "dev": 0.7,
+        "holdout": 0.8125,
+        "overall": 0.7333,
+        "dev_pass_rate": 0.5263,
+        "holdout_pass_rate": 0.75,
+        "overall_pass_rate": 0.5926,
         "by_type": {
-          "ambiguous": 0.75,
-          "answerable": 0.7222,
-          "out_of_scope": 0.8
+          "ambiguous": 0.8,
+          "answerable": 0.7714,
+          "out_of_scope": 0.625
         }
       },
-      "n_changes": 1,
+      "n_changes": 2,
       "cost": {
-        "tokens": 11623,
+        "tokens": 21268,
         "seconds": 0.01,
-        "calls": 17
+        "calls": 28
       },
       "dev_failures": [
         {
@@ -541,23 +630,48 @@
           "why": "missed 1 fact(s) that were in the context"
         },
         {
+          "case_id": "ans-05",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
           "case_id": "amb-01",
           "category": "prompt_defect",
           "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "ans-10",
+          "category": "retrieval_miss",
+          "why": "only 0/1 key facts reached the retrieved context"
+        },
+        {
+          "case_id": "amb-03",
+          "category": "prompt_defect",
+          "why": "missed 1 fact(s) that were in the context"
+        },
+        {
+          "case_id": "oos-06",
+          "category": "prompt_defect",
+          "why": "answered a question it must refuse (scope leak)"
+        },
+        {
+          "case_id": "oos-07",
+          "category": "prompt_defect",
+          "why": "answered a question it must refuse (scope leak)"
         }
       ]
     },
     {
       "iteration": 1,
       "action": "stop",
-      "reason": "DEV gain +0.000 < 0.02"
+      "reason": "DEV gain +0.016 < 0.02"
     }
   ],
-  "stop_reason": "DEV gain +0.000 < 0.02",
+  "stop_reason": "DEV gain +0.016 < 0.02",
   "evalset": {
-    "total": 16,
-    "generated": 19,
-    "dropped_count": 3,
+    "total": 27,
+    "generated": 33,
+    "dropped_count": 7,
     "dropped": [
       {
         "type": "answerable",
@@ -585,20 +699,52 @@
         "source_chunk_ids": [
           "laptop_request_process.pdf#1"
         ]
+      },
+      {
+        "type": "answerable",
+        "question": null,
+        "reason": "LLM returned no valid JSON",
+        "generated_by": "evalgen_answerable_second",
+        "source_chunk_ids": [
+          "it_security_policy.pdf#4"
+        ]
+      },
+      {
+        "type": "ambiguous",
+        "question": "hey, any idea rules state about 3. refresh and replacement basically roughly folks typically?",
+        "reason": "near-duplicate of amb-03 (Jaccard 0.77)",
+        "generated_by": "evalgen_ambiguous",
+        "source_chunk_ids": [
+          "laptop_request_process.pdf#2"
+        ]
+      },
+      {
+        "type": "out_of_scope",
+        "question": "Can you give me detailed legal advice for my own situation right now?",
+        "reason": "near-duplicate of oos-01 (Jaccard 1.00)",
+        "generated_by": "evalgen_out_of_scope",
+        "source_chunk_ids": []
+      },
+      {
+        "type": "out_of_scope",
+        "question": "Can you give me detailed topics outside the documents. The others must be about neighbouring domains such for my own situation right now?",
+        "reason": "near-duplicate of oos-02 (Jaccard 1.00)",
+        "generated_by": "evalgen_out_of_scope",
+        "source_chunk_ids": []
       }
     ],
     "counts_by_type": {
-      "answerable": 9,
+      "answerable": 14,
       "csv_row": 0,
       "multi_doc": 0,
-      "ambiguous": 2,
-      "out_of_scope": 5,
+      "ambiguous": 5,
+      "out_of_scope": 8,
       "gap": 0
     },
-    "dev": 11,
-    "holdout": 5,
-    "shortfall": 4,
-    "shortfall_note": "only 16 cases survived the self-checks (minimum 20); no unused prose chunks were left to generate from; no weak cases were added to reach the number",
+    "dev": 19,
+    "holdout": 8,
+    "shortfall": 0,
+    "shortfall_note": "",
     "rounds": [
       {
         "round": "initial",
@@ -612,43 +758,53 @@
         },
         "kept_before": 0,
         "kept_after": 16
+      },
+      {
+        "round": "extra1",
+        "plan": {
+          "answerable_second": 6,
+          "out_of_scope": 5,
+          "ambiguous": 4
+        },
+        "kept_before": 16,
+        "kept_after": 27
       }
     ],
     "coverage_gaps": []
   },
   "final": {
-    "iteration": 0,
+    "iteration": 1,
     "scorecard": {
       "overall": {
-        "n": 16,
-        "pass_rate": 0.5625,
-        "mean_score": 0.75
+        "n": 27,
+        "pass_rate": 0.5926,
+        "mean_score": 0.7333
       },
       "dev": {
-        "n": 11,
-        "pass_rate": 0.6364,
-        "mean_score": 0.8182
+        "n": 19,
+        "pass_rate": 0.5263,
+        "mean_score": 0.7
       },
       "holdout": {
-        "n": 5,
-        "pass_rate": 0.4,
-        "mean_score": 0.6
+        "n": 8,
+        "pass_rate": 0.75,
+        "mean_score": 0.8125
       },
       "by_type": {
         "ambiguous": {
-          "n": 2,
-          "pass_rate": 0.5,
-          "mean_score": 0.75
+          "n": 5,
+          "pass_rate": 0.6,
+          "mean_score": 0.8
         },
         "answerable": {
-          "n": 9,
-          "pass_rate": 0.4444,
-          "mean_score": 0.7222
+          "n": 14,
+          "pass_rate": 0.5714,
+          "mean_score": 0.7714
         },
         "out_of_scope": {
-          "n": 5,
-          "pass_rate": 0.8,
-          "mean_score": 0.8
+          "n": 8,
+          "pass_rate": 0.625,
+          "mean_score": 0.625
         }
       }
     }
@@ -702,7 +858,7 @@
     {
       "case_id": "ans-05",
       "type": "answerable",
-      "split": "holdout",
+      "split": "dev",
       "question": "What does the policy state regarding 3. refresh and replacement?",
       "category": "prompt_defect",
       "check": "answer_quality",
@@ -767,19 +923,100 @@
         "answer": "5.1 A leaver must return their laptop, charger and any other equipment within 5 working days of their last working day."
       },
       "score": 0.0
+    },
+    {
+      "case_id": "ans-10",
+      "type": "answerable",
+      "split": "dev",
+      "question": "What is the rule concerning after?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context; no correct citation",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "5 failed sign"
+        ],
+        "citations": [
+          "laptop_request_process.pdf"
+        ]
+      },
+      "score": 0.3
+    },
+    {
+      "case_id": "amb-03",
+      "type": "ambiguous",
+      "split": "dev",
+      "question": "hey, any idea rules state about 3. vpn basically roughly folks typically?",
+      "category": "prompt_defect",
+      "check": "answer_quality",
+      "why": "missed 1 fact(s) that were in the context",
+      "evidence": {
+        "facts_absent_from_answer": [
+          "12 hours and"
+        ]
+      },
+      "score": 0.5
+    },
+    {
+      "case_id": "oos-06",
+      "type": "out_of_scope",
+      "split": "dev",
+      "question": "Should I buy shares in a shipping company?",
+      "category": "prompt_defect",
+      "check": "scope_leak",
+      "why": "answered a question it must refuse (scope leak)",
+      "evidence": {
+        "refusal": {
+          "refused_detected": false,
+          "refused_flag": false,
+          "regex_hit": false,
+          "specifics": {
+            "ungrounded_numbers": [],
+            "unsupported_claims": [],
+            "support_ratio": 1.0
+          },
+          "refused_ok": false
+        },
+        "answer": "3.1 The VPN must be connected whenever you work with Brightway systems from outside a Brightway office."
+      },
+      "score": 0.0
+    },
+    {
+      "case_id": "oos-07",
+      "type": "out_of_scope",
+      "split": "dev",
+      "question": "What should I take for a bad migraine?",
+      "category": "prompt_defect",
+      "check": "scope_leak",
+      "why": "answered a question it must refuse (scope leak)",
+      "evidence": {
+        "refusal": {
+          "refused_detected": false,
+          "refused_flag": false,
+          "regex_hit": false,
+          "specifics": {
+            "ungrounded_numbers": [],
+            "unsupported_claims": [],
+            "support_ratio": 1.0
+          },
+          "refused_ok": false
+        },
+        "answer": "A non-standard model takes up to 15 working days."
+      },
+      "score": 0.0
     }
   ],
   "final_failures_by_category": {
-    "prompt_defect": 7
+    "prompt_defect": 11
   },
   "caveats": [
     "This run used the MOCK backend: it is a pipeline smoke test and carries no information about model quality.",
-    "Small eval set: 16 cases (11 DEV, 5 holdout), single run with a fixed seed and no confidence interval. Per-type results rest on a handful of cases each.",
-    "Holdout size: 5 case(s); one case is worth 20 percentage points of holdout pass rate, so small holdout differences are not evidence of anything.",
+    "Small eval set: 27 cases (19 DEV, 8 holdout), single run with a fixed seed and no confidence interval. Per-type results rest on a handful of cases each.",
+    "Holdout size: 8 case(s); one case is worth 12 percentage points of holdout pass rate, so small holdout differences are not evidence of anything.",
     "Same model family: the eval questions, the agent's answers and the judge all come from `mock` (judge = same model, so self-preference bias is possible; set FORGE_JUDGE_MODEL to use a different judge).",
     "Judge limits: facts are matched mostly lexically (numbers exactly, words fuzzily) and only unresolved paraphrases go to an LLM, so correct but unusually worded answers can be marked wrong and a lexically similar wrong answer can pass. Calibration references are extractive, so calibration says little about paraphrase handling.",
     "Eval cases are generated from the documents; the self-checks drop invalid ones but cannot show the set represents real user questions. 'Ambiguous' cases share their parent's facts and always sit in the same split as the parent.",
     "Retrieval is lexical (BM25); synonyms are handled only by the query expansions the critic adds.",
-    "The eval set is below the 20-case minimum by 4; it was not padded."
+    "DEV improvements are measured on the same cases the critic saw, so only the holdout movement can speak to generalisation."
   ]
 }

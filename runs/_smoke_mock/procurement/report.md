@@ -1,6 +1,6 @@
 # ForgeAI report: Build a ship-spares procurement assistant for the technical superintendents of N
 
-_Backend `mock` / model `mock` (judge: `mock`), seed 7, 2026-11-26 06:51_
+_Backend `mock` / model `mock` (judge: `mock`), seed 7, 2026-11-26T13:50:38+00:00 | code: git `8c15a462a8` (claude/modest-shannon-olhgjh), forgeai 0.1.0_
 
 > **MOCK BACKEND - smoke run only.** The model is a deterministic heuristic stub. These numbers show that the pipeline runs end to end; they say nothing about model quality.
 
@@ -28,6 +28,20 @@ By type (final agent):
 | gap | 1 | 0/1 (0%) | 0.000 |
 
 ## 2. Per-iteration scorecard
+
+### Prompt tournament (chosen before iteration 0)
+
+3 prompt variants were scored on the 15 DEV cases only (holdout untouched). Winner: **strict** - a tie between strict, helpful, concise, which goes to strict.
+
+| variant | DEV mean score | DEV pass rate | prompt words | rules appended by code | winner |
+|---|---|---|---|---|---|
+| strict | 0.617 | 5/15 | 166 | 7 | **yes** |
+| helpful | 0.617 | 5/15 | 166 | 7 |  |
+| concise | 0.617 | 5/15 | 170 | 7 |  |
+
+_One DEV case moves a variant's score by up to 0.07, so close scores are not a meaningful difference between prompts. Rule: highest DEV mean score; ties go to strict, then helpful, then concise._
+
+### Critic iterations
 
 | iter | status | DEV | holdout | overall | answerable | csv_row | multi_doc | ambiguous | out_of_scope | gap |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -117,7 +131,7 @@ Drops by reason: near-duplicate of ans-01 x1; key fact '2020' has no word, only 
 
 ## 9. Budget used
 
-Total: 80960 tokens, 0.03 s of LLM time, 97 calls.
+Total: 149795 tokens, 0.05 s of LLM time, 157 calls.
 
 | stage | wall seconds | LLM tokens | LLM calls | status |
 |---|---|---|---|---|
@@ -125,9 +139,10 @@ Total: 80960 tokens, 0.03 s of LLM time, 97 calls.
 | intake | 0.01 | 4654 | 5 | ok |
 | groundability | 0.01 | 900 | 2 | ok |
 | generate | 0.01 | 2289 | 4 | ok |
-| evalgen | 0.12 | 6584 | 23 | ok |
-| calibrate_judge | 0.02 | 2466 | 8 | ok |
-| baseline_and_optimise | 0.13 | 64067 | 55 | ok |
+| evalgen | 0.1 | 6584 | 23 | ok |
+| calibrate_judge | 0.01 | 2466 | 8 | ok |
+| prompt_tournament | 0.11 | 68835 | 60 | ok |
+| baseline_and_optimise | 0.11 | 64067 | 55 | ok |
 
 ## 10. Caveats
 

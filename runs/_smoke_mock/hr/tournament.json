@@ -1,0 +1,47 @@
+{
+  "scored_on": "DEV only",
+  "n_dev": 17,
+  "candidates": [
+    "strict",
+    "helpful",
+    "concise"
+  ],
+  "table": [
+    {
+      "variant": "strict",
+      "dev_mean_score": 0.7353,
+      "dev_pass_rate": 0.5294,
+      "n_dev": 17,
+      "prompt_words": 188,
+      "appended_by_code": 7,
+      "winner": true
+    },
+    {
+      "variant": "helpful",
+      "dev_mean_score": 0.7353,
+      "dev_pass_rate": 0.5294,
+      "n_dev": 17,
+      "prompt_words": 188,
+      "appended_by_code": 7,
+      "winner": false
+    },
+    {
+      "variant": "concise",
+      "dev_mean_score": 0.7353,
+      "dev_pass_rate": 0.5294,
+      "n_dev": 17,
+      "prompt_words": 192,
+      "appended_by_code": 7,
+      "winner": false
+    }
+  ],
+  "winner": "strict",
+  "tie": true,
+  "tied_variants": [
+    "strict",
+    "helpful",
+    "concise"
+  ],
+  "default": "strict",
+  "rule": "highest DEV mean score; ties go to strict, then helpful, then concise"
+}

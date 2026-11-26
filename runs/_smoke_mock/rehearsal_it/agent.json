@@ -42,12 +42,14 @@
       ]
     }
   },
-  "prompt_patches": [],
+  "prompt_patches": [
+    "Answer completely, including every condition and limit the context states, and always cite the source document."
+  ],
   "retrieval": {
     "chunk_size": 80,
     "overlap": 10,
     "top_k": 4,
-    "min_score": 1.45,
+    "min_score": 0.0,
     "diversify": true,
     "query_expansions": {},
     "stats": {
@@ -194,9 +196,9 @@
   },
   "generator_errors": [],
   "optimisation": {
-    "best_iteration": 0,
-    "dev_score": 0.8182,
-    "n_changes": 0,
-    "stop_reason": "DEV gain +0.000 < 0.02"
+    "best_iteration": 1,
+    "dev_score": 0.7,
+    "n_changes": 2,
+    "stop_reason": "DEV gain +0.016 < 0.02"
   }
 }

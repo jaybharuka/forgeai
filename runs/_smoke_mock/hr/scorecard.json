@@ -5,22 +5,73 @@
     "model": "mock",
     "judge_model": "mock",
     "seed": 7,
-    "created": "2026-11-26 06:51",
+    "created": "2026-11-26T13:50:38+00:00",
+    "git_commit": "8c15a462a85fb202d27f676e7d26ec4e91247ea8",
+    "git_branch": "claude/modest-shannon-olhgjh",
+    "git_dirty": false,
+    "forgeai_version": "0.1.0",
+    "code_commits_seen": [
+      "8c15a462a85fb202d27f676e7d26ec4e91247ea8"
+    ],
     "max_iters": 3,
     "unattended": true,
     "resumed": true,
-    "wall_seconds": 0.4
+    "wall_seconds": 0.6
   },
   "tournament": {
-    "requested": 1,
-    "ran": false,
-    "note": "prompt tournament not run; default 'strict' prompt used"
+    "scored_on": "DEV only",
+    "n_dev": 17,
+    "candidates": [
+      "strict",
+      "helpful",
+      "concise"
+    ],
+    "table": [
+      {
+        "variant": "strict",
+        "dev_mean_score": 0.7353,
+        "dev_pass_rate": 0.5294,
+        "n_dev": 17,
+        "prompt_words": 188,
+        "appended_by_code": 7,
+        "winner": true
+      },
+      {
+        "variant": "helpful",
+        "dev_mean_score": 0.7353,
+        "dev_pass_rate": 0.5294,
+        "n_dev": 17,
+        "prompt_words": 188,
+        "appended_by_code": 7,
+        "winner": false
+      },
+      {
+        "variant": "concise",
+        "dev_mean_score": 0.7353,
+        "dev_pass_rate": 0.5294,
+        "n_dev": 17,
+        "prompt_words": 192,
+        "appended_by_code": 7,
+        "winner": false
+      }
+    ],
+    "winner": "strict",
+    "tie": true,
+    "tied_variants": [
+      "strict",
+      "helpful",
+      "concise"
+    ],
+    "default": "strict",
+    "rule": "highest DEV mean score; ties go to strict, then helpful, then concise",
+    "requested": 3,
+    "ran": true
   },
   "errors": [],
   "warnings": [],
   "stages": {
     "load_documents": {
-      "wall_seconds": 0.09,
+      "wall_seconds": 0.08,
       "tokens": 0,
       "calls": 0,
       "status": "ok"
@@ -44,15 +95,21 @@
       "status": "ok"
     },
     "evalgen": {
-      "wall_seconds": 0.08,
+      "wall_seconds": 0.07,
       "tokens": 7100,
       "calls": 23,
       "status": "ok"
     },
     "calibrate_judge": {
-      "wall_seconds": 0.02,
+      "wall_seconds": 0.01,
       "tokens": 2775,
       "calls": 8,
+      "status": "ok"
+    },
+    "prompt_tournament": {
+      "wall_seconds": 0.16,
+      "tokens": 60849,
+      "calls": 51,
       "status": "ok"
     },
     "baseline_and_optimise": {
@@ -63,9 +120,9 @@
     }
   },
   "budget": {
-    "tokens": 79733,
-    "seconds": 0.06,
-    "calls": 91,
+    "tokens": 140582,
+    "seconds": 0.1,
+    "calls": 142,
     "max_tokens": null,
     "max_seconds": null,
     "max_calls": null,
@@ -136,9 +193,9 @@
         "calls": 8
       },
       "runner.answer": {
-        "tokens": 60642,
-        "seconds": 0.05,
-        "calls": 48
+        "tokens": 121491,
+        "seconds": 0.09,
+        "calls": 99
       },
       "judge.fact": {
         "tokens": 316,
