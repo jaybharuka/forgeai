@@ -15,9 +15,9 @@ The `ollama` backend still works wherever Ollama runs (your laptop); `mock` is f
 
 1. Push the repository to GitHub (the `runs/` folder and `demos/` are used by the "bundled example" and the chat picker).
 2. share.streamlit.io -> **New app** -> pick the repo, branch, and `app.py` as the main file.
-3. **Advanced settings**: choose a recent Python (the code needs 3.10+; it is developed and tested on 3.13 only - other versions are unverified); paste the secrets from
+3. **Advanced settings**: choose a recent Python (the code needs 3.10+; the test suite was run on 3.11.9 - other versions are unverified); paste the secrets from
    `.streamlit/secrets.toml.example` with your own key.
-4. Deploy. Dependencies come from `requirements.txt` (`requests`, `pypdf`, `reportlab`, `pydantic`, `streamlit`, `pytest`).
+4. Deploy. Dependencies come from `requirements.txt` (`requests`, `pypdf`, `streamlit`); the test-only packages are in `requirements-dev.txt`, which the host does not need.
 
 ## Hugging Face Spaces (Streamlit SDK)
 
@@ -29,7 +29,7 @@ The `ollama` backend still works wherever Ollama runs (your laptop); `mock` is f
    title: ForgeAI
    sdk: streamlit
    app_file: app.py
-   python_version: "3.12"        # unverified: the code is developed and tested on 3.13; it needs 3.10+
+   python_version: "3.11"        # the test suite was run on 3.11.9; the code needs 3.10+
    ---
    ```
 3. Settings -> **Variables and secrets**: add `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `FORGE_MODEL`, `FORGE_BACKEND=openai`
@@ -50,7 +50,7 @@ The `ollama` backend still works wherever Ollama runs (your laptop); `mock` is f
 ## Running it locally
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt        # add requirements-dev.txt only if you also want to run the tests
 cp .streamlit/secrets.toml.example .streamlit/secrets.toml   # optional; or just pick "ollama" in the sidebar
 streamlit run app.py
 ```
