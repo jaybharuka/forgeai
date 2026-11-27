@@ -19,6 +19,7 @@ import ast
 import csv
 import math
 import operator
+import warnings
 import re
 from dataclasses import dataclass, field
 from datetime import date, timedelta
@@ -66,6 +67,8 @@ def _eval(node: ast.AST) -> float:
     if isinstance(node, ast.Constant):
         if isinstance(node.value, bool) or not isinstance(node.value, (int, float)):
             raise CalcError("only numeric literals are allowed")
+        if abs(node.value) > _MAX_ABS:
+            raise CalcError("result out of range")
         return node.value
     if isinstance(node, ast.BinOp) and type(node.op) in _BIN:
         a, b = _eval(node.left), _eval(node.right)
@@ -105,8 +108,10 @@ def safe_calculate(expression: str) -> float:
     expr = _percent(expression.replace(",", "").replace("$", "").replace("^", "**").replace("x", "*")
                     if re.fullmatch(r"[\d\s.,$x*+\-/()%^]+", expression) else expression)
     try:
-        tree = ast.parse(expr.strip(), mode="eval")
-    except SyntaxError as e:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")  # "1e" / "1x" style literals warn before they fail
+            tree = ast.parse(expr.strip(), mode="eval")
+    except (SyntaxError, ValueError) as e:
         raise CalcError(f"syntax error: {e.msg}") from None
     return _eval(tree)
 
