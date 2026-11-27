@@ -21,6 +21,7 @@ import shutil
 from pathlib import Path
 from typing import Any, Callable
 
+from .fsutil import write_atomic
 from .critic import classify_failure
 from .docs import BM25Index, chunk_documents, fact_in_text, load_documents
 from .evalgen import ANSWERABLE_COVERAGE_LIMIT
@@ -166,9 +167,9 @@ def run_regression(old_dir: str | Path, new_docs: str | Path, out_dir: str | Pat
 
     # 2. pre-seed the run folder so the normal pipeline resumes past intake and eval generation
     req = {k: v for k, v in old["requirements"].items() if k != "gaps"}
-    (out / "brief.txt").write_text(req.get("brief", ""), encoding="utf-8")
+    write_atomic(out / "brief.txt", req.get("brief", ""))
     if not (out / "requirements.json").exists():
-        (out / "requirements.json").write_text(json.dumps(req, indent=2, ensure_ascii=False), encoding="utf-8")
+        write_atomic(out / "requirements.json", json.dumps(req, indent=2, ensure_ascii=False))
     if not (out / "evalset.json").exists():
         counts = {t: sum(1 for c in valid_cases if c["type"] == t) for t in old["evalset"]["counts_by_type"]}
         audit = {**old["evalset"]["audit"], "kept": len(valid_cases), "shortfall": max(0, old["evalset"]["audit"]["min_cases"] - len(valid_cases)),
@@ -179,8 +180,7 @@ def run_regression(old_dir: str | Path, new_docs: str | Path, out_dir: str | Pat
                              "holdout": [c["id"] for c in valid_cases if c["split"] == "holdout"],
                              "counts": {"dev": sum(1 for c in valid_cases if c["split"] == "dev"),
                                         "holdout": sum(1 for c in valid_cases if c["split"] == "holdout")}, "holdout_fraction": 0.3}}
-        (out / "evalset.json").write_text(json.dumps(seed_ev, indent=2, ensure_ascii=False), encoding="utf-8")
-
+        write_atomic(out / "evalset.json", json.dumps(seed_ev, indent=2, ensure_ascii=False))
     # 3. rebuild + re-evaluate with the unmodified pipeline
     factory = Factory(out / "brief.txt", new_docs, out, llm, unattended=True, max_iters=max_iters, resume=True, force=False,
                       candidates=candidates, seed=seed, out=log)
@@ -218,8 +218,8 @@ def run_regression(old_dir: str | Path, new_docs: str | Path, out_dir: str | Pat
         "verdicts": verdicts, "stage_errors": sc.get("errors", []), "new_run_final": (sc.get("final") or {}).get("iteration"),
         "backend": llm.backend, "model": llm.model, "git_commit": sc["run"]["git_commit"],
     }
-    (out / "regression.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
-    (out / "regression.md").write_text(render_regression(summary), encoding="utf-8")
+    write_atomic(out / "regression.json", json.dumps(summary, indent=2, ensure_ascii=False))
+    write_atomic(out / "regression.md", render_regression(summary))
     return summary
 
 

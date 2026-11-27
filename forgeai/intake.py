@@ -25,6 +25,7 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
+from .fsutil import write_atomic
 from .docs import BM25Index, Doc, fact_in_text, tokenize
 from .llm import LLM, BudgetExceeded, LLMError, render_prompt
 
@@ -464,7 +465,7 @@ def write_intake_artifacts(run_dir: str | Path, req: dict, ground: dict | None) 
     run = Path(run_dir)
     run.mkdir(parents=True, exist_ok=True)
     req = {**req, "gaps": (ground or {}).get("gaps", [])}
-    (run / "requirements.json").write_text(json.dumps(req, indent=2, ensure_ascii=False), encoding="utf-8")
-    (run / "requirements.md").write_text(render_requirements_md(req, ground), encoding="utf-8")
+    write_atomic(run / "requirements.json", json.dumps(req, indent=2, ensure_ascii=False))
+    write_atomic(run / "requirements.md", render_requirements_md(req, ground))
     if ground is not None:
-        (run / "groundability.json").write_text(json.dumps(ground, indent=2, ensure_ascii=False), encoding="utf-8")
+        write_atomic(run / "groundability.json", json.dumps(ground, indent=2, ensure_ascii=False))

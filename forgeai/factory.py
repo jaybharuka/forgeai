@@ -21,6 +21,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 
+from .fsutil import write_atomic
 from . import __version__
 
 from .critic import classify_failures, optimise
@@ -114,7 +115,7 @@ class Factory:
         except ValueError:
             hist = []
         hist.append({**self.prov, "resumed": self.resume})
-        path.write_text(json.dumps(hist, indent=2), encoding="utf-8")
+        write_atomic(path, json.dumps(hist, indent=2))
         return hist
 
     def _prepare(self) -> None:
@@ -227,7 +228,7 @@ class Factory:
             return "resumed"
         agent = Agent(self.agent0, self.run, self.llm)
         self.evalset = generate_evalset(self.llm, self.req, (self.ground or {}).get("gaps", []), agent.docs, agent.chunks, self.seed)
-        (self.run / "evalset.json").write_text(json.dumps(self.evalset, indent=2, ensure_ascii=False), encoding="utf-8")
+        write_atomic(self.run / "evalset.json", json.dumps(self.evalset, indent=2, ensure_ascii=False))
         return None
 
     def _judge(self) -> Judge:
@@ -240,7 +241,7 @@ class Factory:
             self.calibration = cached
             return "resumed"
         self.calibration = self._judge().calibrate(self.evalset["cases"], (self.req or {}).get("escalation", ""))
-        (self.run / "calibration.json").write_text(json.dumps(self.calibration, indent=2), encoding="utf-8")
+        write_atomic(self.run / "calibration.json", json.dumps(self.calibration, indent=2))
         if not self.calibration["reliable"]:
             self.log("WARNING: judge calibration below threshold - the report will mark this run's scores unreliable")
         return None
@@ -309,8 +310,8 @@ class Factory:
 
     def finish(self) -> dict:
         sc = self.assemble()
-        (self.run / "scorecard.json").write_text(json.dumps(sc, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
-        (self.run / "report.md").write_text(render_report(sc), encoding="utf-8")
+        write_atomic(self.run / "scorecard.json", json.dumps(sc, indent=2, ensure_ascii=False, default=str))
+        write_atomic(self.run / "report.md", render_report(sc))
         return sc
 
     def summary_line(self, sc: dict) -> str:

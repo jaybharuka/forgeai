@@ -32,6 +32,7 @@ import re
 from pathlib import Path
 from typing import Any, Callable
 
+from .fsutil import write_atomic
 from .docs import STOPWORDS, Chunk, fact_in_text, jaccard, numbers_in, stem, tokenize
 from .judge import RECALL_PASS, Judge, evaluate, normalize_text
 from .llm import LLM, Budget, BudgetExceeded, LLMError, render_prompt
@@ -440,9 +441,8 @@ def _fmt(sc: dict) -> dict:
 
 
 def save_eval(path: Path, iteration: int, agent_file: str, ev: dict) -> None:
-    path.write_text(json.dumps({"iteration": iteration, "agent_file": agent_file, "scorecard": ev["scorecard"],
-                                "judgements": ev["judgements"], "results": ev["results"]}, indent=1, ensure_ascii=False),
-                    encoding="utf-8")
+    write_atomic(path, json.dumps({"iteration": iteration, "agent_file": agent_file, "scorecard": ev["scorecard"],
+                                   "judgements": ev["judgements"], "results": ev["results"]}, indent=1, ensure_ascii=False))
 
 
 def load_eval(path: Path) -> dict:
@@ -451,7 +451,26 @@ def load_eval(path: Path) -> dict:
 
 
 def _read_records(path: Path) -> list[dict]:
-    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()] if path.exists() else []
+    if not path.exists():
+        return []
+    lines = [x for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+    try:
+        return [json.loads(x) for x in lines]
+    except ValueError:  # a crash mid-append leaves a torn LAST line: drop it, the iteration it describes is redone
+        return [json.loads(x) for x in lines[:-1]]
+
+
+def _resume_files_ok(run: Path, records: list[dict]) -> bool:
+    """The last kept iteration's agent file and results must still load, else resuming from the log would crash."""
+    kept = [r for r in records if r["action"] in ("baseline", "accepted")]
+    if not kept:
+        return False
+    try:
+        json.loads((run / kept[-1]["agent_file"]).read_text(encoding="utf-8"))
+        load_eval(run / f"results_iter{kept[-1]['iteration']}.json")
+    except (OSError, ValueError, KeyError):
+        return False
+    return True
 
 
 def optimise(llm: LLM, run_dir: str | Path, definition: dict, evalset: dict, judge: Judge, *, max_iters: int = 3,
@@ -464,6 +483,10 @@ def optimise(llm: LLM, run_dir: str | Path, definition: dict, evalset: dict, jud
     critic = Critic(llm, cases)
     records: list[dict] = _read_records(itfile) if resume else []
     if not resume and itfile.exists():
+        itfile.unlink()
+    if records and not _resume_files_ok(run, records):
+        log("  resume: a file of the last kept iteration is unreadable; redoing the loop from the baseline")
+        records = []
         itfile.unlink()
 
     def write(rec: dict) -> None:
@@ -539,7 +562,7 @@ def optimise(llm: LLM, run_dir: str | Path, definition: dict, evalset: dict, jud
                 break
             cand = apply_changes(cur_def, changes)
             fname = f"agent_v{it}.json"
-            (run / fname).write_text(json.dumps(cand, indent=2, ensure_ascii=False), encoding="utf-8")
+            write_atomic(run / fname, json.dumps(cand, indent=2, ensure_ascii=False))
             log(f"  iteration {it}: " + "; ".join(f"[{c['category']}] {c['summary'][:90]}" for c in changes))
             new_eval = evaluate(Agent(cand, run, llm), cases, judge)
         except BudgetExceeded as e:
@@ -589,7 +612,7 @@ def optimise(llm: LLM, run_dir: str | Path, definition: dict, evalset: dict, jud
     best_def = json.loads((run / versions[best]["file"]).read_text(encoding="utf-8"))
     best_def["optimisation"] = {"best_iteration": best, "dev_score": versions[best]["dev"],
                                 "n_changes": versions[best]["n_changes"], "stop_reason": stop_reason}
-    (run / "agent.json").write_text(json.dumps(best_def, indent=2, ensure_ascii=False), encoding="utf-8")
+    write_atomic(run / "agent.json", json.dumps(best_def, indent=2, ensure_ascii=False))
     best_eval = load_eval(run / f"results_iter{best}.json")
     return {"records": records, "best_iteration": best, "best_definition": best_def, "best_eval": best_eval,
             "versions": versions, "stop_reason": stop_reason}

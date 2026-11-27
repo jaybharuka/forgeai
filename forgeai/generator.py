@@ -23,6 +23,7 @@ import statistics
 from pathlib import Path
 from typing import Any
 
+from .fsutil import write_atomic
 from .docs import BM25Index, Doc, chunk_documents, paragraph_word_counts, tokenize, numbers_in
 from .intake import _record
 from .llm import LLM, BudgetExceeded, LLMError, render_prompt
@@ -282,4 +283,4 @@ def generate_agent(llm: LLM, req: dict, ground: dict | None, docs: list[Doc], ru
 def save_agent(agent: dict, path: str | Path) -> None:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(agent, indent=2, ensure_ascii=False), encoding="utf-8")
+    write_atomic(p, json.dumps(agent, indent=2, ensure_ascii=False))

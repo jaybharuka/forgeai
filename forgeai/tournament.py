@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 from typing import Callable
 
+from .fsutil import write_atomic
 from .judge import Judge, evaluate
 from .llm import LLM
 from .runner import Agent
@@ -49,5 +50,5 @@ def run_tournament(llm: LLM, run_dir: str | Path, definition: dict, cases: list[
     result = {"scored_on": "DEV only", "n_dev": len(dev), "candidates": styles, "table": rows, "winner": winner,
               "tie": len(tied) > 1, "tied_variants": tied, "default": "strict",
               "rule": "highest DEV mean score; ties go to strict, then helpful, then concise"}
-    (Path(run_dir) / "tournament.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    write_atomic(Path(run_dir) / "tournament.json", json.dumps(result, indent=2))
     return result, with_prompt(definition, winner)
