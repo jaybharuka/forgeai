@@ -48,6 +48,20 @@ def render_prompt(name: str, /, prompt_dir: Path | None = None, **variables: Any
 
 
 # --------------------------------------------------------------------------- #
+# secrets
+# --------------------------------------------------------------------------- #
+_SECRET_SHAPES = re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._~+/=-]{6,}|\bgsk_[A-Za-z0-9]{10,}|\bsk-[A-Za-z0-9_-]{10,}")
+
+
+def redact(text: str, *secrets: str) -> str:
+    """Remove the configured key (if echoed) and anything shaped like an API key / bearer token."""
+    for s in secrets:
+        if s and len(s) >= 6:
+            text = text.replace(s, "[REDACTED]")
+    return _SECRET_SHAPES.sub("[REDACTED]", text)
+
+
+# --------------------------------------------------------------------------- #
 # errors + budget
 # --------------------------------------------------------------------------- #
 class LLMError(RuntimeError):
@@ -339,7 +353,7 @@ class LLM:
                 self._sleep(wait)
                 continue
             if r.status_code >= 400:
-                raise LLMError(f"HTTP {r.status_code} from {url}: {r.text[:300]}")
+                raise LLMError(redact(f"HTTP {r.status_code} from {url}: {r.text[:300]}", self.api_key))
             try:
                 return r.json()
             except ValueError as e:
@@ -386,7 +400,8 @@ class LLM:
         try:
             self.log_path.parent.mkdir(parents=True, exist_ok=True)
             with self.log_path.open("a", encoding="utf-8") as f:
-                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                clean = {k: redact(v, self.api_key) if isinstance(v, str) else v for k, v in rec.items()}
+                f.write(json.dumps(clean, ensure_ascii=False) + "\n")
         except OSError:
             pass  # logging must never break a run
 

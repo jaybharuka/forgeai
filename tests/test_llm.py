@@ -146,3 +146,36 @@ def test_render_prompt_template_and_json_braces(tmp_path):
     assert render_prompt("t", prompt_dir=tmp_path, name="x", n=3) == 'Return {"name": "x", "n": 3}'
     with pytest.raises(KeyError):
         render_prompt("t", prompt_dir=tmp_path, name="x")
+
+
+# ---- secrets never reach llm_calls.jsonl or error messages ----------------------------------------------------------------------
+class _Resp:
+    def __init__(self, status, text):
+        self.status_code, self.text, self.headers = status, text, {}
+
+    def json(self):
+        raise ValueError("no json")
+
+
+def test_api_key_echoed_by_the_provider_is_redacted_in_the_error_and_the_log(tmp_path):
+    key = "gsk_SECRETSECRETSECRET123456"
+
+    class Sess:
+        def post(self, url, json=None, headers=None, timeout=None):
+            return _Resp(401, f'{{"error":"Incorrect API key provided: {key}. Authorization: Bearer {key}"}}')
+
+    log = tmp_path / "calls.jsonl"
+    llm = LLM("openai", api_key=key, session=Sess(), log_path=log, sleep=lambda s: None)
+    with pytest.raises(LLMError) as ei:
+        llm.complete("hi", task="t")
+    assert key not in str(ei.value)
+    assert key not in log.read_text(encoding="utf-8")
+
+
+def test_key_shaped_strings_in_prompts_and_replies_are_redacted_in_the_log(tmp_path):
+    log = tmp_path / "calls.jsonl"
+    leak = "sk-abcdefghijklmnopqrstuvwx and gsk_abcdefghijklmnopqrstuvwx and Bearer abc.def-123"
+    t = lambda m, j, temp, mt: (f"you said {leak}", 1, 1)  # noqa: E731
+    LLM("mock", transport=t, log_path=log).complete(f"my key is {leak}", task="t")
+    text = log.read_text(encoding="utf-8")
+    assert "abcdefghijklmnopqrstuvwx" not in text and "abc.def-123" not in text
