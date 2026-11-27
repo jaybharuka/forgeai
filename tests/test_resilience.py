@@ -144,3 +144,21 @@ def test_calculator_hostile_inputs_are_calcerrors_not_crashes_or_hangs(expr):
     except CalcError:
         pass
     assert time.time() - t0 < 0.5
+
+
+# ---- human-baseline scaffold ---------------------------------------------------------------------------------------------------------------
+def test_human_baseline_refuses_the_todo_prompt_then_scores_a_real_one(tmp_path, finished_run, capsys):
+    import sys
+    sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
+    import human_baseline as hb
+    run = tmp_path / "run"
+    shutil.copytree(finished_run, run)
+    prompt = tmp_path / "p.md"
+    prompt.write_text("TODO(human): write it", encoding="utf-8")
+    assert hb.main(["--run", str(run), "--prompt", str(prompt), "--backend", "mock"]) == 2
+    prompt.write_text("Answer only from the documents, cite the file, refuse otherwise.", encoding="utf-8")
+    assert hb.main(["--run", str(run), "--prompt", str(prompt), "--backend", "mock"]) == 0
+    d = json.loads((run / "baseline" / "agent.json").read_text(encoding="utf-8"))
+    base = json.loads((run / "agent.json").read_text(encoding="utf-8"))
+    assert d["system_prompt"].startswith("Answer only") and d["prompt_patches"] == [] and d["retrieval"] == base["retrieval"]
+    assert "| dev |" in (run / "baseline" / "comparison.md").read_text(encoding="utf-8")
