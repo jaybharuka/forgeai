@@ -44,7 +44,7 @@ The `ollama` backend still works wherever Ollama runs (your laptop); `mock` is f
 - **Privacy.** Documents and briefs are sent to the model provider you configured. Do not upload confidential files to a public demo.
 - **Persistence.** The filesystem is ephemeral and per session: download the zip (agent.json + knowledge + report) after a build.
   Chat can load that zip again later through "upload a run zip".
-- **Uploads** are limited to 20 files, 10 MB each, types pdf / md / txt / csv / docx; zip uploads are extracted with a path-traversal check.
+- **Uploads** are limited to 20 files, 10 MB each, types pdf / md / txt / csv / docx; zip uploads are extracted with a path-traversal check and limited to 200 files / 60 MB expanded.
 - **Scanned PDFs** (images of text) have no extractable text and are reported as such; there is no OCR.
 
 ## Running it locally

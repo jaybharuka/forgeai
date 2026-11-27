@@ -20,7 +20,7 @@ from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parent
 ALLOWED_EXT = {".pdf", ".md", ".txt", ".csv", ".docx"}
-MAX_FILES, MAX_FILE_MB, MAX_ZIP_MB = 20, 10, 60
+MAX_FILES, MAX_FILE_MB, MAX_ZIP_MB, MAX_ZIP_FILES = 20, 10, 60, 200
 SECRET_KEYS = ["OPENAI_API_KEY", "GROQ_API_KEY", "OPENAI_BASE_URL", "OLLAMA_HOST", "FORGE_MODEL", "FORGE_JUDGE_MODEL"]
 LOCAL_DEFAULT_BACKEND, HOSTED_DEFAULT_BACKEND = "ollama", "openai"
 
@@ -148,6 +148,8 @@ def unzip_agent(data: bytes, dest: Path) -> Path:
     """Extract a run zip safely (no path traversal, size-limited); returns the folder holding agent.json."""
     dest.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(io.BytesIO(data)) as z:
+        if len(z.infolist()) > MAX_ZIP_FILES:
+            raise UploadError(f"The zip has more than {MAX_ZIP_FILES} files.")
         if sum(i.file_size for i in z.infolist()) > MAX_ZIP_MB * 1024 * 1024:
             raise UploadError(f"The zip expands to more than {MAX_ZIP_MB} MB.")
         base = dest.resolve()

@@ -163,3 +163,17 @@ def test_app_builds_an_example_with_the_mock_backend_then_chats_with_it(monkeypa
     assert "laptop" in msgs[-1].markdown[0].value.lower() or "Sources" in msgs[-1].markdown[0].value
     at.toggle[0].set_value(True).run()                                                 # debug view shows retrieval
     assert any("retrieved:" in c.value for c in at.code)
+
+
+@pytest.mark.parametrize("evil", ["../evil.txt", "/abs/evil.txt", "..\evil.txt", "C:\evil.txt", "a/../../evil.txt", "knowledge/../../evil.txt"])
+def test_unzip_blocks_every_traversal_form_and_writes_nothing_outside(tmp_path, evil):
+    dest = tmp_path / "x" / "dest"
+    with pytest.raises(forge_app.UploadError, match="Unsafe path"):
+        forge_app.unzip_agent(zip_of({"agent.json": b"{}", "knowledge/a.md": b"x", evil: b"pwn"}), dest)
+    assert not [p for p in tmp_path.rglob("*") if p.name == "evil.txt"]
+
+
+def test_unzip_caps_the_number_of_files(tmp_path):
+    entries = {"agent.json": b"{}", "knowledge/a.md": b"x"} | {f"f{i}.txt": b"x" for i in range(forge_app.MAX_ZIP_FILES)}
+    with pytest.raises(forge_app.UploadError, match="more than"):
+        forge_app.unzip_agent(zip_of(entries), tmp_path / "d")
