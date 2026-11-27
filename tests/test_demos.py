@@ -3,6 +3,7 @@ real briefs, reproducibility of the PDFs, the run script, and that no mock outpu
 import csv
 import json
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -15,6 +16,7 @@ from pypdf import PdfReader
 from forgeai.docs import load_documents
 from forgeai.tools import build_requester_fields, corpus_info, gate_tools
 
+BASH = shutil.which("bash") or "bash"  # PATH order: Git bash, not the WSL stub that CreateProcess finds first
 ROOT = Path(__file__).resolve().parent.parent
 DEMOS = ROOT / "demos"
 ALL_TOOLS = [{"name": n, "reason": "seems useful for the brief"} for n in ("csv_lookup", "calculator", "weather", "current_date")]
@@ -159,7 +161,7 @@ def test_committed_pdfs_match_their_markdown_sources():
 def run_script(env_extra: dict, timeout=180):
     import os
     env = {**os.environ, "PYTHON": sys.executable, **env_extra}
-    return subprocess.run(["bash", str(ROOT / "scripts" / "run_demos.sh")], capture_output=True, text=True, env=env, cwd=ROOT, timeout=timeout)
+    return subprocess.run([BASH, (ROOT / "scripts" / "run_demos.sh").as_posix()], capture_output=True, text=True, env=env, cwd=ROOT, timeout=timeout)
 
 
 class FakeOllama(BaseHTTPRequestHandler):
@@ -229,14 +231,14 @@ def test_quick_runs_only_the_rehearsal_demo_with_explicit_three_iterations_and_t
     import os
     out = tmp_path / "q"
     env = {**os.environ, "PYTHON": sys.executable, "BACKEND": "mock", "OUT_ROOT": str(out)}
-    r = subprocess.run(["bash", str(ROOT / "scripts" / "run_demos.sh"), "quick"], capture_output=True, text=True, env=env, cwd=ROOT, timeout=180)
+    r = subprocess.run([BASH, (ROOT / "scripts" / "run_demos.sh").as_posix(), "quick"], capture_output=True, text=True, env=env, cwd=ROOT, timeout=180)
     assert r.returncode == 0, r.stdout + r.stderr
     assert [p.name for p in out.iterdir()] == ["rehearsal_it"] and "################ hr" not in r.stdout
     sc = json.loads((out / "rehearsal_it" / "scorecard.json").read_text())
     assert sc["run"]["max_iters"] == 3 and sc["tournament"]["ran"] and len(sc["tournament"]["table"]) == 3
     assert "--max-iters 3 --candidates 3" in (ROOT / "scripts" / "run_demos.sh").read_text()
     assert run_script({"BACKEND": "mock", "OUT_ROOT": str(tmp_path / "x")}.copy() | {"DEMOS": "none"}).returncode == 0
-    bad = subprocess.run(["bash", str(ROOT / "scripts" / "run_demos.sh"), "bogus"], capture_output=True, text=True, cwd=ROOT)
+    bad = subprocess.run([BASH, (ROOT / "scripts" / "run_demos.sh").as_posix(), "bogus"], capture_output=True, text=True, cwd=ROOT)
     assert bad.returncode == 2
 
 
