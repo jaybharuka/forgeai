@@ -55,10 +55,6 @@ class Chunk:
     def words(self) -> int:
         return len(self.text.split())
 
-    def to_dict(self) -> dict:
-        return {"chunk_id": self.chunk_id, "doc_id": self.doc_id, "heading": self.heading,
-                "kind": self.kind, "text": self.text}
-
 
 @dataclass
 class Hit:

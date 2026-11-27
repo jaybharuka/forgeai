@@ -1,16 +1,10 @@
-"""Command line entry point: ``python -m forgeai <build|chat|eval|regress>``.
-
-``chat`` works now; the other sub-commands are wired up phase by phase and say
-so clearly until then.
-"""
+"""Command line entry point: ``python -m forgeai <build|chat|eval|regress>``."""
 from __future__ import annotations
 
 import argparse
 import sys
 
 from . import __version__
-
-_PENDING: dict[str, str] = {}  # sub-commands not implemented yet (none)
 
 
 def add_llm_args(p: argparse.ArgumentParser) -> None:
@@ -30,8 +24,6 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="forgeai", description="ForgeAI: the agent that builds agents")
     p.add_argument("--version", action="version", version=f"forgeai {__version__}")
     sub = p.add_subparsers(dest="command")
-    for name, phase in _PENDING.items():
-        sub.add_parser(name, help=f"(arrives in {phase})")
     b = sub.add_parser("build", help="build, test and improve an agent from a brief and a folder of documents")
     b.add_argument("--brief", required=True, help="text file with the one-paragraph brief")
     b.add_argument("--docs", required=True, help="folder of documents (pdf, md, txt, csv, docx)")

@@ -30,11 +30,9 @@ DEV case ever hints at a HOLDOUT case's passage or facts.
 """
 from __future__ import annotations
 
-import json
 import math
 import random
 import re
-from pathlib import Path
 from typing import Any
 
 from .docs import BM25Index, Chunk, Doc, fact_in_text, jaccard, numbers_in, tokenize
@@ -572,7 +570,3 @@ class EvalGenerator:
 def generate_evalset(llm: LLM, req: dict, gaps: list[str], docs: list[Doc], chunks: list[Chunk], seed: int = 7,
                      target: int = TARGET, min_cases: int = MIN_CASES) -> dict:
     return EvalGenerator(llm, req, gaps, docs, chunks, seed, target, min_cases).run()
-
-
-def save_evalset(evalset: dict, path: str | Path) -> None:
-    Path(path).write_text(json.dumps(evalset, indent=2, ensure_ascii=False), encoding="utf-8")
