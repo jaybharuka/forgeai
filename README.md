@@ -128,7 +128,7 @@ python scripts/fill_readme_results.py                        # fill the Results 
 `requirements.json/.md` (with answer provenance and gaps) | `groundability.json` (both signals per topic) | `knowledge/` (the documents; the agent is
 self-contained) | `agent_v0.json` ... (every candidate) and `agent.json` (the best-DEV one) | `evalset.json` (cases, per-type counts, split,
 **audit of every dropped case**) | `calibration.json` | `tournament.json` | `results_iter{n}.json` (every answer, retrieval and judgement) |
-`iterations.jsonl` (the change log) | `scorecard.json` + `report.md` | `provenance.json` | `llm_calls.jsonl` (every model call) | `run.log`.
+`iterations.jsonl` (the change log) | `scorecard.json` + `report.md` | `provenance.json` | `llm_calls.jsonl` (every model call; API keys and key-shaped strings are redacted, but prompts contain your documents) | `run.log`.
 
 ## The demos
 
@@ -181,14 +181,14 @@ on *those* cases, not that the agent is correct.
 
 `python -m pytest -q` - the whole suite runs offline on the mock backend. It covers calculator safety, the tool gate on the *real* demo briefs, chunking and BM25,
 `fact_in_text`, JSON repair and retries, the 5-question cap, `--unattended` never calling `input()`, the judge's defences (numeric veto, shuffle
-stability, verbosity, refusal false positives), every critic fix and guard, the loop rules (revert, early stop, resume), an end-to-end factory run on a
+stability, verbosity, refusal false positives), every critic fix and guard, the loop rules (revert, early stop, resume), `--resume` after each artifact is truncated mid-write (artifacts are written atomically), 11 unseen-input corpora, calculator fuzzing, zip path-traversal forms, an end-to-end factory run on a
 fixture folder, regression, the web app (through Streamlit's test harness), the run script, and that no mock output can pose as a result.
 
 ## Repository layout
 
 ```
 forgeai/   llm.py mock_llm.py docs.py tools.py intake.py generator.py runner.py evalgen.py judge.py critic.py tournament.py
-           factory.py report.py regression.py cli.py __main__.py  prompts/*.md
+           factory.py report.py regression.py fsutil.py cli.py __main__.py  prompts/*.md
 app.py     Streamlit app            scripts/  run_demos.sh make_demo_docs.py fill_readme_results.py
 demos/     hr  procurement  rehearsal_it   (brief.txt, answers.json, SYNTHESIS.md, source/*.md, docs/*)
 runs/      real runs + _smoke_mock/   tests/   docs/DEPLOY.md   .streamlit/
